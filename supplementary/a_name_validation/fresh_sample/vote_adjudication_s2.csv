@@ -1,0 +1,63 @@
+kind,name,gpt-oss,glm-5,kimi,decision,reason
+drug,[withheld: names a ranked drug pair],yes,unsure,yes,incorrect,[withheld: names a ranked drug pair]
+drug,caffeoylquinic acid (CQAs),unsure,no,no,incorrect,"a class of isomers, mapped to one (chlorogenic acid)"
+drug,granular macrophage colony-stimulating factor (GM-CSF),yes,missing,yes,correct,judged correct
+drug,IBMX (1-isobutyl-3-methylxanthine),yes,yes,missing,correct,judged correct
+drug,"fluticasone, beclomethasone, dexamethasone, mifepristone (Ru486)",yes,no,no,incorrect,"names four drugs, mapped to one"
+drug,CGP39-360 (staurosporine),no,yes,yes,correct,judged correct
+drug,"delta-9-tetrahydrocannabinol (dronabinol, nabiximols)",yes,yes,missing,correct,judged correct
+drug,Glucagon-like peptide (GLP-1),yes,missing,yes,correct,judged correct
+drug,zearalenone (Zeranol),no,missing,no,incorrect,zeranol is a different compound
+drug,"U0126 (1,4-diamino-2,3-dicyano-1,4-bis(methylthio)butadiene)",yes,missing,yes,correct,judged correct
+drug,"PD184352, AZD6244 (ARRY-142886)",yes,missing,no,incorrect,names two different drugs
+drug,3-[1-[3-(amidinothio)propyl-1H-indol-3-yl]-3-(1-methyl-1H-indol-3-yl) maleimide (Ro 31-8220),yes,yes,missing,correct,judged correct
+drug,Cyanidin-3'-O-glucoside (a specific polyphenol metabolite),no,missing,no,incorrect,3'-O- and 3-O-glucoside are different compounds
+drug,Valproic acid (Valpromide or Valproate),unsure,yes,yes,correct,judged correct
+drug,"Pertussis toxin, MEK inhibitor (PD-98059)",no,missing,yes,incorrect,names two different agents
+drug,SNAP (S-Nitrosoglutathione),no,unsure,missing,incorrect,SNAP and S-nitrosoglutathione are different compounds
+drug,Lopinavir-ritonavir (LPV/r),yes,missing,yes,incorrect,"a two-drug product, reported as ritonavir"
+drug,Chenodeoxycholic Acid (CD),yes,missing,yes,incorrect,"merged by structure skeleton with ursodeoxycholic acid (stereoisomers), reported under that name"
+drug,Vanadate (sodium orthovanadate),yes,missing,missing,correct,judged correct
+drug,Dexamethasone (D3),yes,yes,missing,correct,judged correct
+drug,taxanes (chemotherapy),no,no,yes,incorrect,"a drug class, mapped to the taxane skeleton"
+target,"SOS1, EGFR",no,yes,yes,correct,judged correct
+target,ErbB (receptor tyrosine kinase),unsure,yes,no,incorrect,denotes the ErbB family
+target,Endothelial cell growth factor receptor (EGFR),no,missing,yes,incorrect,ambiguous; may denote a VEGF receptor
+target,"LOX, EGFR/LOX pathway",no,yes,yes,correct,judged correct
+target,EGFR/LOX,no,yes,yes,correct,judged correct
+target,Epidermal growth factor receptor (EGFLR),unsure,yes,yes,correct,judged correct
+target,Bax/Bcl-2 protein expression,no,yes,yes,correct,judged correct
+target,Raf-1/ROCK2 pathway,no,yes,yes,correct,judged correct
+target,BCL2 promoter,no,yes,no,correct,judged correct
+target,type I epidermal growth factor receptor (EGF-R),yes,missing,yes,correct,judged correct
+target,EphB4 and EGFR,no,yes,yes,correct,judged correct
+target,ERKs (MAP2K1),no,no,missing,incorrect,"ERKs are MAPK1/MAPK3, not MAP2K1"
+target,"AKT1, AKT2, AKT3 (proteins)",no,yes,yes,correct,judged correct
+target,POMC gene promoter,no,yes,no,correct,judged correct
+target,Src (serine kinase),yes,missing,yes,correct,judged correct
+target,EGFR (ErbB family receptor tyrosine kinase),yes,missing,yes,correct,judged correct
+target,AKT1/AKT3,no,yes,yes,correct,judged correct
+target,HB-EGF and epidermal growth factor receptor,no,yes,yes,correct,judged correct
+target,Estrogen receptor-alpha expression,yes,missing,yes,correct,judged correct
+target,Src (Tyr416),yes,missing,yes,correct,judged correct
+target,PRKCD (protein kinase C delta type),yes,missing,yes,correct,judged correct
+target,"Src (phosphorylation, negative regulation sites)",yes,missing,yes,correct,judged correct
+target,Src-protein tyrosine kinase (Src-PTKs),yes,no,yes,incorrect,denotes the Src family
+target,Epidermal growth factor 1 (EGFR),yes,missing,yes,correct,judged correct
+target,CCN2/EGFR,no,yes,yes,correct,judged correct
+target,Mucolipin-1 receptor (mu-opioid receptor),no,no,missing,incorrect,names two different proteins
+target,cyclin D1 and Bcl-2,no,yes,yes,correct,judged correct
+target,"EGFR, CDK2",no,yes,yes,correct,judged correct
+target,Akt2 and Akt3,no,yes,yes,correct,judged correct
+target,Fyn/Src tyrosine kinase,no,yes,yes,correct,judged correct
+target,SRC (signaling receptor),yes,missing,yes,correct,judged correct
+target,HB-EGF (receptor),no,missing,yes,incorrect,"denotes the receptor of HB-EGF, not HBEGF"
+target,EGFR/IGF1R signaling,no,no,yes,correct,judged correct
+target,BCL2 pathway,no,no,yes,correct,judged correct
+target,EGFR (inhibitor),no,missing,no,correct,judged correct
+target,EGFR and AAK1,no,yes,yes,correct,judged correct
+target,EGFR and ERBB4,no,yes,yes,correct,judged correct
+target,Endocrine growth factor receptor (EGFR),no,yes,yes,correct,judged correct
+target,MAPK1 (MEK),no,yes,missing,incorrect,"MEK is MAP2K, not MAPK1"
+target,EGF and EGFR,no,yes,yes,correct,judged correct
+target,EGFR/ALK genes,no,yes,yes,correct,judged correct

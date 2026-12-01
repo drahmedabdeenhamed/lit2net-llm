@@ -1,0 +1,15 @@
+outs/
+outs_v2/
+docs/
+*.pkl
+*.medline
+data/hsa*.xml
+data/extracted_nct_descriptions.json
+data/reference/drugsfda.zip
+data/reference/hgnc_complete_set.txt
+data/reference/*.tsv
+data/reference/*.obo
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.bak

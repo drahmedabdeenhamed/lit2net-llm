@@ -1,0 +1,2 @@
+(inhibitor*[Title/Abstract]) AND (receptor[Title/Abstract] OR kinase[Title/Abstract] OR enzyme[Title/Abstract])
+Retrieved: Dec 17, 2025 (MEDLINE format)

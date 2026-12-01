@@ -1,0 +1,55 @@
+kind,name,gpt-oss,glm-5,kimi,decision,reason
+drug,Benzyl isothiocyanates,yes,missing,yes,correct,plural of the same compound
+drug,Forskolin plus 3-isobutyl-L-methylxanthine (IBMX),no,yes,no,incorrect,"a combination of two compounds, mapped to one"
+drug,Cyclosporin H (CsH),yes,missing,yes,incorrect,cyclosporin H is a different compound from cyclosporin A; merged by structure skeleton
+drug,Rapamycin (RA-V),yes,missing,yes,correct,names rapamycin (sirolimus); parenthetical is a source error
+drug,Nuvan(R),unsure,no,no,incorrect,"Nuvan is dichlorvos, not L-arginine (trademark mark read as 'R')"
+drug,Tetrahydrobiopterin or folic acid (folate),unsure,no,no,incorrect,"names two alternatives, mapped to one"
+drug,Tipifarnib (Lead tipifarnib analog),no,missing,missing,incorrect,"an analog, not tipifarnib"
+drug,"trans-3,3',4,5'-tetrahydroxystilbene (piceatannol)",no,yes,yes,correct,chemical name of piceatannol
+drug,Sativex (standardized cannabis extract),yes,missing,yes,incorrect,"Sativex is a THC/CBD mixture, not cannabidiol alone"
+drug,ouabain (10(-4) M),yes,missing,yes,correct,names ouabain
+drug,"Metformin (not explicitly mentioned, but acetyl-CoA carboxylase (ACC) is a target)",yes,no,yes,correct,names metformin
+drug,"suramin (1,4-bis(p-aminophenyl)triazene-1,4-bis(6-sulfo-beta-D-fructofuranoside))",yes,missing,missing,correct,names suramin
+drug,Glivec (Iressa),no,missing,no,incorrect,[withheld: names a ranked drug pair]
+drug,Geldanamycin-anasamycin (GA),yes,missing,yes,incorrect,mapped to an unrelated ChEBI entry named GA
+drug,[withheld: names a ranked drug pair],no,missing,yes,incorrect,[withheld: names a ranked drug pair]
+drug,geldanamycin (GA derivative with low affinity for Grp94),no,missing,no,incorrect,"a derivative, not geldanamycin"
+drug,cAMP (membrane-permeant),no,unsure,no,incorrect,"a membrane-permeant cAMP analog, not cAMP"
+drug,PD 98059 (inhibitor of the mitogen-activated protein kinase (MAPK; ERK1/2) signal transduction cascade),no,yes,yes,correct,PD98059 is 2-(2-amino-3-methoxyphenyl)chromen-4-one
+target,EGFR signaling,no,no,yes,correct,gene-level reference to EGFR
+target,Fos and Jun mRNA,no,yes,yes,correct,both genes correct
+target,Beclin 1/Bcl-2,no,yes,yes,correct,both genes correct
+target,SRC/ABL1 tyrosine kinases,no,yes,yes,correct,both genes correct
+target,vascular endothelial growth factor-A/endothelial nitric oxide synthase,no,yes,yes,correct,both genes correct
+target,Src protein tyrosine kinases (PTKs),unsure,no,yes,incorrect,"denotes the Src family, mapped to SRC only"
+target,EGFR/ERBB3-signaling,no,yes,no,correct,both genes correct
+target,"cyclin D1, cyclin E, CDK4/6, Bcl-2, matrix metalloproteinase 2 (MMP2)",no,yes,yes,incorrect,"five targets, mapped to MMP2 only"
+target,Oral epidermal growth factor receptor (EGFR),no,yes,yes,correct,names EGFR
+target,BCL2 promoter,no,yes,no,correct,gene-level reference to BCL2
+target,LRP6 and CTSD,no,yes,yes,correct,both genes correct
+target,JAK3/EGFR tyrosine kinases,no,yes,yes,correct,both genes correct
+target,"Src, LYN, HCK kinases",no,yes,yes,correct,all three genes correct
+target,Estrogen receptor-alpha signaling,no,yes,yes,correct,gene-level reference to ESR1
+target,cyclin D1 and progesterone receptor,no,yes,yes,correct,both genes correct
+target,EGFR and FGFR4,no,yes,yes,correct,both genes correct
+target,"Progesterone receptor (implied, as P4's non-specific inhibitor)",yes,missing,yes,correct,names PGR
+target,Src protein tyrosine kinases,unsure,no,no,incorrect,"denotes the Src family, mapped to SRC only"
+target,Src/Fyn tyrosine kinase,no,yes,yes,correct,both genes correct
+target,HER2 (Epidermal Growth Factor Receptor tyrosine kinase),no,missing,no,incorrect,"HER2 is ERBB2, not EGFR"
+target,"EGFR, PDGFR",unsure,unsure,no,incorrect,"PDGFR denotes PDGFRA and/or PDGFRB, mapped to PDGFRB only"
+target,"EGFR, Rac1",no,yes,yes,correct,both genes correct
+target,SRC/ABL,no,yes,yes,correct,ABL is ABL1
+target,"MET pathway, EGFR pathway",no,missing,yes,correct,gene-level references to MET and EGFR
+target,EGFR (C2 domain),yes,yes,missing,correct,names EGFR
+target,Is an inhibitor of EPIDERMAL GROWTH FACTOR RECEPTOR (EGFR),no,no,yes,correct,the target named is EGFR
+target,G protein-coupled estrogen receptor-1 (G15),no,yes,yes,correct,names GPER1
+target,Epidermal growth factor receptor signalling,no,yes,no,correct,gene-level reference to EGFR
+target,"EGFR, JAK2",no,yes,yes,correct,both genes correct
+target,JAK3/EGFR tyrosine kinase,no,yes,yes,correct,both genes correct
+target,MAP2K1 and MAP2K2,no,yes,yes,correct,both genes correct
+target,ACTH (Corticotropin),no,yes,yes,correct,ACTH is encoded by POMC
+target,MMP-2 and MMP-9,no,yes,yes,correct,both genes correct
+target,Src kinase(s),yes,unsure,yes,incorrect,"may denote the Src family, mapped to SRC only"
+target,BCL-2 (implied through Mcl-1 inhibition),yes,no,yes,correct,names BCL2
+target,Exon 20 insertion mutation (Ins20) of Epidermal growth factor receptor (EGFR),yes,no,yes,correct,a mutation of EGFR

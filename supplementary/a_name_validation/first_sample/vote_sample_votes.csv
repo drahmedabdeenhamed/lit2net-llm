@@ -1,0 +1,401 @@
+kind,name,reference,gpt-oss,glm-5,kimi,majority,agreement
+drug,SNAP (S-nitroso-N-acetylpenicillamin),"S-nitroso-N-acetyl-D-penicillamine (used in this study as ""s-nitroso-n-acetylpenicillamine"")",yes,yes,yes,correct,unanimous
+drug,Human Epo (Erythropoietin),"Erythropoietin (used in this study as ""erythropoietin"")",yes,yes,yes,correct,unanimous
+drug,N6-(3-iodobenzyl) adenosine-5'-N-mehylcarboxamide (IB-MECA),"3-iodobenzyl-5'-N-methylcarboxamidoadenosine (used in this study as ""ib-meca"")",yes,yes,yes,correct,unanimous
+drug,Classical PKC inhibitor (Go 6976),"Goe 6976 (used in this study as ""go6976"")",yes,yes,yes,correct,unanimous
+drug,Simvastatins,"simvastatin (used in this study as ""simvastatin"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,quercetin (4),"quercetin (used in this study as ""quercetin"")",yes,yes,yes,correct,unanimous
+drug,Astragaloside IV (ASIV),"astragaloside IV (used in this study as ""astragaloside iv"")",yes,yes,yes,correct,unanimous
+drug,Di-isopropylphosphorofluoridate (DFP),"diisopropyl fluorophosphate (used in this study as ""diisopropylfluorophosphate"")",yes,yes,yes,correct,unanimous
+drug,8-chloroadenosine cAMP (8-Cl-cAMP),"tocladesine (used in this study as ""8-cl-camp"")",yes,yes,yes,correct,unanimous
+drug,3-Isobutyl-1-methylxanthine (IBMX; phosphodiesterase inhibitor),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",yes,yes,yes,correct,unanimous
+drug,Suberoylanilide hydroxamic acid (HDAC inhibitor),"vorinostat (used in this study as ""vorinostat"")",yes,yes,yes,correct,unanimous
+drug,Sunitinib (implied by PDGFR-alpha/beta tyrosine kinases),"sunitinib (used in this study as ""sunitinib"")",yes,yes,yes,correct,unanimous
+drug,Genistein (G),"genistein (used in this study as ""genistein"")",yes,yes,yes,correct,unanimous
+drug,Captopril (Derapril),"captopril (used in this study as ""captopril"")",yes,yes,yes,correct,unanimous
+drug,Inhibitor of phosphodiesterase for cyclic AMP (cAMP),"3',5'-cyclic AMP (used in this study as ""camp"")",no,no,no,incorrect,unanimous
+drug,Oxaliplatin (OxaPt),"oxaliplatin (used in this study as ""oxaliplatin"")",yes,yes,yes,correct,unanimous
+drug,Benzyl isothiocyanates,"benzyl isothiocyanate (used in this study as ""benzyl isothiocyanate"")",yes,missing,yes,correct,adjudicate
+drug,IBMX (pan-PDE inhibitor),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",yes,yes,yes,correct,unanimous
+drug,entinostat (HDAC1-3 selective inhibitor),"entinostat (used in this study as ""ms-275"")",yes,yes,yes,correct,unanimous
+drug,E2 (17beta-Estradiol),"17beta-estradiol (used in this study as ""17beta-estradiol"")",yes,yes,yes,correct,unanimous
+drug,9-cis retinoic acid (9cRA),"9-cis-retinoic acid (used in this study as ""retinoic acid"")",yes,yes,yes,correct,unanimous
+drug,EP (Epidermal growth factor),"nepidermin (used in this study as ""epidermal growth factor"")",yes,yes,yes,correct,unanimous
+drug,ALK tyrosine kinase inhibitor (crizotinib),"crizotinib (used in this study as ""crizotinib"")",yes,yes,yes,correct,unanimous
+drug,4-hydroxyandrostenedione (4-OHA; formestane),"formestane (used in this study as ""4-hydroxyandrostenedione"")",yes,yes,yes,correct,unanimous
+drug,Stanozolol (ST),"stanozolol (used in this study as ""stanozolol"")",yes,yes,yes,correct,unanimous
+drug,Liothyronine (T3),"3,3',5-triiodo-L-thyronine (used in this study as ""triiodothyronine"")",yes,yes,yes,correct,unanimous
+drug,Adenosine (P1 receptors),"adenosine (used in this study as ""adenosine"")",yes,yes,yes,correct,unanimous
+drug,Asiatic Acid (AA),"asiatic acid (used in this study as ""asiatic acid"")",yes,yes,yes,correct,unanimous
+drug,P(2)-receptor antagonist (suramin),"suramin (used in this study as ""suramin"")",yes,yes,yes,correct,unanimous
+drug,Retinoic acid (R),"all-trans-retinoic acid (used in this study as ""retinoic acid"")",yes,yes,yes,correct,unanimous
+drug,Forskolin plus 3-isobutyl-L-methylxanthine (IBMX),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",no,yes,no,incorrect,adjudicate
+drug,Genistein (GEN),"genistein (used in this study as ""genistein"")",yes,yes,yes,correct,unanimous
+drug,LSZ102 (10),"lsz-102 (used in this study as ""lsz102"")",yes,yes,yes,correct,unanimous
+drug,Tamoxifen citrate (TAM),"tamoxifen citrate (used in this study as ""tamoxifen"")",yes,yes,yes,correct,unanimous
+drug,Sphingosine 1-phosphate (Sph 1-P),"sphingosine 1-phosphate (used in this study as ""sphingosine 1-phosphate"")",yes,yes,yes,correct,unanimous
+drug,"Sorafenib (BAY 43-9006, Nexavar(R))","sorafenib (used in this study as ""sorafenib"")",yes,yes,yes,correct,unanimous
+drug,CLT (clotrimazole),"clotrimazole (used in this study as ""clotrimazole"")",yes,yes,yes,correct,unanimous
+drug,Emodin (4),"emodin (used in this study as ""emodin"")",yes,yes,yes,correct,unanimous
+drug,Cyclosporin H (CsH),"Cyclosporin H (used in this study as ""cyclosporin a"")",yes,missing,yes,correct,adjudicate
+drug,"Cyclosporin A (CsA, Sandimmun, SIM)","cyclosporin A (used in this study as ""cyclosporin a"")",yes,yes,yes,correct,unanimous
+drug,Rapamycin (RA-V),"sirolimus (used in this study as ""rapamycin"")",yes,missing,yes,correct,adjudicate
+drug,Nuvan(R),"L-arginine (used in this study as ""l-arginine"")",unsure,no,no,incorrect,adjudicate
+drug,Diisopropylfluorophosphate (DEP),"diisopropyl fluorophosphate (used in this study as ""diisopropylfluorophosphate"")",yes,yes,yes,correct,unanimous
+drug,Staurosporine (STAURO),"staurosporine (used in this study as ""staurosporine"")",yes,yes,yes,correct,unanimous
+drug,Tetrahydrobiopterin or folic acid (folate),"folic acid (used in this study as ""folic acid"")",unsure,no,no,incorrect,adjudicate
+drug,Donepezil (DNP),"donepezil (used in this study as ""donepezil"")",yes,yes,yes,correct,unanimous
+drug,RU 38486 (mifepristone),"mifepristone (used in this study as ""mifepristone"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,2-(4-Morpholinyl)-8-phenyl-1(4H)-benzopyran-4-one hydrochloride (LY294002),"LY294002 (used in this study as ""ly294002"")",yes,yes,yes,correct,unanimous
+drug,Calcitriol (1alpha-25(OH)2D3),"calcitriol (used in this study as ""calcitriol"")",yes,yes,yes,correct,unanimous
+drug,Hydroxamic acids such as Trichostatin A (TSA) and Suberoyl anilide bishydroxamide (SAHA),"vorinostat (used in this study as ""vorinostat"")",yes,yes,yes,correct,unanimous
+drug,STI571 (Glivec(R)),"imatinib (used in this study as ""imatinib"")",yes,yes,yes,correct,unanimous
+drug,Pyrrolidine dithiocarbamate (NF-kappaB inhibitor),"pyrrolidine dithiocarbamate (used in this study as ""pyrrolidine dithiocarbamate"")",yes,yes,yes,correct,unanimous
+drug,Carboplatin (CP),"carboplatin (used in this study as ""carboplatin"")",yes,yes,yes,correct,unanimous
+drug,Bortezomib (Velcade or PS-341),"bortezomib (used in this study as ""bortezomib"")",yes,yes,yes,correct,unanimous
+drug,High mobility group box 1 inhibitor (glycyrrhizin),"glycyrrhizinic acid (used in this study as ""glycyrrhizin"")",yes,yes,yes,correct,unanimous
+drug,"1alpha,25-dihydroxyvitamin D(3) (1,25(OH)(2)D(3))","calcitriol (used in this study as ""calcitriol"")",yes,yes,yes,correct,unanimous
+drug,Pinostilbene hydrate (PSH) and ERK1/2 inhibitor (U0126),"U0126 (used in this study as ""u0126"")",no,no,no,incorrect,unanimous
+drug,PT (piceatannol),"piceatannol (used in this study as ""piceatannol"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],no,no,no,incorrect,unanimous
+drug,Mifepristone (MF),"mifepristone (used in this study as ""mifepristone"")",yes,yes,yes,correct,unanimous
+drug,cis-diammine-dichloroplatinum (CDDP),"cisplatin (used in this study as ""cisplatin"")",yes,yes,yes,correct,unanimous
+drug,Estradiol (17beta-estradiol),"17beta-estradiol (used in this study as ""17beta-estradiol"")",yes,yes,yes,correct,unanimous
+drug,Tipifarnib (Lead tipifarnib analog),"tipifarnib (used in this study as ""tipifarnib"")",no,missing,missing,undecided,adjudicate
+drug,Doxycycline (DXC),"doxycycline (used in this study as ""doxycycline"")",yes,yes,yes,correct,unanimous
+drug,SP (Substance P),"substance P (used in this study as ""substance p"")",yes,yes,yes,correct,unanimous
+drug,"N6,2'-O-dibutyryladenosine 3',5'-cyclic monophosphate (Bt2cAMP)","bucladesine (used in this study as ""dibutyryl camp"")",yes,yes,yes,correct,unanimous
+drug,Tripterine (also known as Celastrol),"celastrol (used in this study as ""celastrol"")",yes,yes,yes,correct,unanimous
+drug,RU486 (RU),"mifepristone (used in this study as ""mifepristone"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,Exemestane (Aromasin),"exemestane (used in this study as ""exemestane"")",yes,yes,yes,correct,unanimous
+drug,11alpha-methoxy ethinyl estradiol (RU 16117),"Moxestrol (used in this study as ""ru 16117"")",yes,yes,yes,correct,unanimous
+drug,Geldanamycin (GA),"geldanamycin (used in this study as ""geldanamycin"")",yes,yes,yes,correct,unanimous
+drug,NCOA1 Inhibitor (gossypol),"gossypol (used in this study as ""gossypol"")",yes,yes,yes,correct,unanimous
+drug,chemotactic CXC chemokine ligand 10 (CXCL10),"chemokine ligand 10 (used in this study as ""cxcl10"")",yes,yes,yes,correct,unanimous
+drug,Suramin (SURM),"suramin (used in this study as ""suramin"")",yes,yes,yes,correct,unanimous
+drug,Hydrogen Sulfide (NaHS),"hydrogen sulfide (used in this study as ""hydrogen sulfide"")",yes,yes,yes,correct,unanimous
+drug,"1,2,3,4,6-penta-O-galloyl-beta-D-glucopyranose (beta-PGG)","1,2,3,4,6-pentakis-O-galloyl-beta-D-glucose (used in this study as ""1,2,3,4,6-penta-o-galloyl-beta-d-glucose"")",yes,yes,yes,correct,unanimous
+drug,Erk1/2 kinase inhibitor (PD98059),"2-(2-amino-3-methoxyphenyl)chromen-4-one (used in this study as ""pd98059"")",yes,yes,yes,correct,unanimous
+drug,remdesivir (REM),"remdesivir (used in this study as ""remdesivir"")",yes,yes,yes,correct,unanimous
+drug,Clomiphene citrate (CLO),"clomiphene citrate (used in this study as ""clomiphene"")",yes,yes,yes,correct,unanimous
+drug,Quercetin (major component of Pc-ME),"quercetin (used in this study as ""quercetin"")",yes,yes,yes,correct,unanimous
+drug,Dehydroepiandrostenedione (DHEA),"dehydroepiandrosterone (used in this study as ""dehydroepiandrosterone"")",yes,yes,yes,correct,unanimous
+drug,"Vandetanib (ZD6474, ZACTIMA)","vandetanib (used in this study as ""vandetanib"")",yes,yes,yes,correct,unanimous
+drug,"trans-3,3',4,5'-tetrahydroxystilbene (piceatannol)","piceatannol (used in this study as ""piceatannol"")",no,yes,yes,correct,adjudicate
+drug,LY117018 (raloxifene analog),"LY 117018 (used in this study as ""ly117018"")",yes,yes,yes,correct,unanimous
+drug,Bazedoxifene acetate (BZA),"bazedoxifene (used in this study as ""bazedoxifene"")",yes,yes,yes,correct,unanimous
+drug,"PS-341 (Bortezomib, Velcade(R))","bortezomib (used in this study as ""bortezomib"")",yes,yes,yes,correct,unanimous
+drug,cyanidin-3-O-glucoside (3),"cyanidin 3-O-beta-D-glucoside (used in this study as ""cyanidin-3-glucoside"")",yes,yes,yes,correct,unanimous
+drug,Glycyrrhizin (GL-1),"glycyrrhizinic acid (used in this study as ""glycyrrhizin"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,Thymoquinone (TMQ),"thymoquinone (used in this study as ""thymoquinone"")",yes,yes,yes,correct,unanimous
+drug,Ribociclib (RIB),"Ribociclib (used in this study as ""ribociclib"")",yes,yes,yes,correct,unanimous
+drug,5-azadeoxycytidine (5-azadC),"5-aza-2'-deoxycytidine (used in this study as ""5-aza-2'-deoxycytidine"")",yes,yes,yes,correct,unanimous
+drug,9-cis retinoic acid (9-cisRA),"9-cis-retinoic acid (used in this study as ""retinoic acid"")",yes,yes,yes,correct,unanimous
+drug,Ammonium pyrrolidinedithiocarbamate (PDTC),"ammonium pyrrolidinedithiocarbamate (used in this study as ""pyrrolidine dithiocarbamate"")",yes,yes,yes,correct,unanimous
+drug,Neddylation inhibitor (MLN4924),"pevonedistat (used in this study as ""mln4924"")",yes,yes,yes,correct,unanimous
+drug,ZD1839 (gefitinib or Iressa),"gefitinib (used in this study as ""gefitinib"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,Beta-sitosterol (betaS),"sitosterol (used in this study as ""beta-sitosterol"")",yes,yes,yes,correct,unanimous
+drug,ICI 182780 (Faslodex; fulvestrant),"fulvestrant (used in this study as ""fulvestrant"")",yes,yes,yes,correct,unanimous
+drug,Arachidonoyl ethanolamide (AEA),"anandamide (used in this study as ""anandamide"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,Sodium butyrate (Na-But),"sodium butyrate (used in this study as ""sodium butyrate"")",yes,yes,yes,correct,unanimous
+drug,DHA (22:6(n-3)),"all-cis-docosa-4,7,10,13,16,19-hexaenoic acid (used in this study as ""docosahexaenoic acid"")",yes,yes,yes,correct,unanimous
+drug,ZD1839 (EGFR-TKI),"gefitinib (used in this study as ""gefitinib"")",yes,yes,yes,correct,unanimous
+drug,Genistein (Gn),"genistein (used in this study as ""genistein"")",yes,yes,yes,correct,unanimous
+drug,8-Prenylnaringenin (8PN),"sophoraflavanone B (used in this study as ""8-prenylnaringenin"")",yes,yes,yes,correct,unanimous
+drug,Sativex (standardized cannabis extract),"nabiximols (used in this study as ""cannabidiol"")",yes,missing,yes,correct,adjudicate
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,Palmitoylethanolamide (PMEA),"palmitoyl ethanolamide (used in this study as ""palmitoylethanolamide"")",yes,yes,yes,correct,unanimous
+drug,cobimetinib (MEK1/2 inhibitor),"cobimetinib (used in this study as ""cobimetinib"")",yes,yes,yes,correct,unanimous
+drug,Imatinib (1),"imatinib (used in this study as ""imatinib"")",yes,yes,yes,correct,unanimous
+drug,Imatinib (STI571 or Glivec),"imatinib (used in this study as ""imatinib"")",yes,yes,yes,correct,unanimous
+drug,Arsenic trioxide (As(2)O(3)),"diarsenic trioxide (used in this study as ""arsenic trioxide"")",yes,yes,yes,correct,unanimous
+drug,Rosmarinic Acid (Ros. A),"rosmarinic acid (used in this study as ""rosmarinic acid"")",yes,yes,yes,correct,unanimous
+drug,U-0126 (ERK1/2 inhibitor),"U0126 (used in this study as ""u0126"")",yes,yes,yes,correct,unanimous
+drug,ouabain (10(-4) M),"ouabain(1-) (used in this study as ""ouabain"")",yes,missing,yes,correct,adjudicate
+drug,theophylline (TP),"theophylline (used in this study as ""theophylline"")",yes,yes,yes,correct,unanimous
+drug,"Phorbol-12,13-dibutyrate (PBu)","phorbol 12,13-dibutanoate (used in this study as ""phorbol 12,13-dibutyrate"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,IBMX (isobutyl-methylxanthine),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",yes,yes,yes,correct,unanimous
+drug,"Metformin (not explicitly mentioned, but acetyl-CoA carboxylase (ACC) is a target)","metformin (used in this study as ""metformin"")",yes,no,yes,correct,adjudicate
+drug,Hydrogen peroxide (4.4 mol/L),"hydrogen peroxide (used in this study as ""hydrogen peroxide"")",yes,yes,yes,correct,unanimous
+drug,Fulvestrant (250 mg),"fulvestrant (used in this study as ""fulvestrant"")",yes,yes,yes,correct,unanimous
+drug,alvocidib (flavopiridol; Aventis-NCI),"alvocidib (used in this study as ""flavopiridol"")",yes,yes,yes,correct,unanimous
+drug,"suramin (1,4-bis(p-aminophenyl)triazene-1,4-bis(6-sulfo-beta-D-fructofuranoside))","suramin (used in this study as ""suramin"")",yes,missing,missing,undecided,adjudicate
+drug,GL (Glycyrrhizin),"glycyrrhizinic acid (used in this study as ""glycyrrhizin"")",yes,yes,yes,correct,unanimous
+drug,Etoposide (EPS),"etoposide (used in this study as ""etoposide"")",yes,yes,yes,correct,unanimous
+drug,MG132 (carbobenzoxy-Leu-Leu-leucinal),"N-benzyloxycarbonyl-L-leucyl-L-leucyl-L-leucinal (used in this study as ""mg132"")",yes,yes,yes,correct,unanimous
+drug,2-bromo-alpha-ergocryptine (CB-154),"bromocriptine (used in this study as ""bromocriptine"")",yes,yes,yes,correct,unanimous
+drug,PD0332991 (palbociclib/Ibrance(R)),"palbociclib (used in this study as ""palbociclib"")",yes,yes,yes,correct,unanimous
+drug,carbobenzoxyl-leucinyl-leucinyl-leucinyl-H (MG-132),"N-benzyloxycarbonyl-L-leucyl-L-leucyl-L-leucinal (used in this study as ""mg132"")",yes,yes,yes,correct,unanimous
+drug,3-isobuthyl-1-methylxanthine (IBMX),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",yes,yes,yes,correct,unanimous
+drug,Diethyl-stilbestrol (DES),"diethylstilbestrol (used in this study as ""diethylstilbestrol"")",yes,yes,yes,correct,unanimous
+drug,FMT (Formononetin),"formononetin (used in this study as ""formononetin"")",yes,yes,yes,correct,unanimous
+drug,R115777 (tipifarnib),"tipifarnib (used in this study as ""tipifarnib"")",yes,yes,yes,correct,unanimous
+drug,Z-Leu-Leu-Leu-CHO (MG132),"N-benzyloxycarbonyl-L-leucyl-L-leucyl-L-leucinal (used in this study as ""mg132"")",yes,yes,yes,correct,unanimous
+drug,"1alpha,25 dihydroxyvitamin D3 (1alpha,25(OH)2D3)","calcitriol (used in this study as ""calcitriol"")",yes,yes,yes,correct,unanimous
+drug,Imatinib mesilate (Glivec),"imatinib methanesulfonate (used in this study as ""imatinib"")",yes,yes,yes,correct,unanimous
+drug,Cyanidin-3-glucoside (a compound found in wild blackberry extracts),"cyanidin 3-glucoside (used in this study as ""cyanidin-3-glucoside"")",yes,yes,yes,correct,unanimous
+drug,"imatinib (Gleevec, Norvartis)","imatinib (used in this study as ""imatinib"")",yes,yes,yes,correct,unanimous
+drug,Triiodothyronine (T(3)),"3,3',5-triiodo-L-thyronine (used in this study as ""triiodothyronine"")",yes,yes,yes,correct,unanimous
+drug,Zafirlukast (LTC4 antagonist),"zafirlukast (used in this study as ""zafirlukast"")",yes,yes,yes,correct,unanimous
+drug,8-bromo analog of cyclic GMP (8-Br-cGMP),"8-bromo-3',5'-cyclic GMP (used in this study as ""8-bromo-cgmp"")",yes,yes,yes,correct,unanimous
+drug,"Pevonedistat (compound 1, MLN4924)","pevonedistat (used in this study as ""mln4924"")",yes,yes,yes,correct,unanimous
+drug,LY294002 (Phosphoinositide 3-kinase (PI3K) inhibitor),"LY294002 (used in this study as ""ly294002"")",yes,yes,yes,correct,unanimous
+drug,Glivec (Iressa),"imatinib methanesulfonate (used in this study as ""imatinib"")",no,missing,no,incorrect,adjudicate
+drug,Geldanamycin-anasamycin (GA),"GA (used in this study as ""ga"")",yes,missing,yes,correct,adjudicate
+drug,17-allylamino-17-demetheoxygeldanamycin (17-AAG),"tanespimycin (used in this study as ""17-aag"")",yes,yes,yes,correct,unanimous
+drug,vorinostat (2),"vorinostat (used in this study as ""vorinostat"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],no,missing,yes,undecided,adjudicate
+drug,18 alpha-glycyrrhetinic acid (GA),"GA (used in this study as ""ga"")",yes,yes,yes,correct,unanimous
+drug,Fenretinide (N-(4-hydroxyphenyl)retinamide (4-HPR)),"4-hydroxyphenyl retinamide (used in this study as ""fenretinide"")",yes,yes,yes,correct,unanimous
+drug,FGF-2 (Fibroblast Growth Factor 2),"basic fibroblast growth factor (human) (used in this study as ""basic fibroblast growth factor"")",yes,yes,yes,correct,unanimous
+drug,Abemaciclib (Lilly),"Abemaciclib (used in this study as ""abemaciclib"")",yes,yes,yes,correct,unanimous
+drug,"N(6),2'-O-dibutyryl cAMP (dbcAMP) + 3-isobutyl-1-methylxanthine (IBMX)","3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",no,no,no,incorrect,unanimous
+drug,glucocorticoid receptor blocker (RU486),"mifepristone (used in this study as ""mifepristone"")",yes,yes,yes,correct,unanimous
+drug,Sodium Orthovanadate (Na3VO4),"trisodium vanadate (used in this study as ""vanadate"")",yes,yes,yes,correct,unanimous
+drug,Exemestane (EXE),"exemestane (used in this study as ""exemestane"")",yes,yes,yes,correct,unanimous
+drug,trametinib (and abolishing KRAS-G12V),"trametinib (used in this study as ""trametinib"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],no,no,no,incorrect,unanimous
+drug,geldanamycin (GA derivative with low affinity for Grp94),"geldanamycin (used in this study as ""geldanamycin"")",no,missing,no,incorrect,adjudicate
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+drug,Lovastatin (LOV),"lovastatin (used in this study as ""lovastatin"")",yes,yes,yes,correct,unanimous
+drug,Chlorogenic acid (found in Honeysuckle water extract),"chlorogenic acid (used in this study as ""chlorogenic acid"")",yes,yes,yes,correct,unanimous
+drug,Taxol (PTX),"paclitaxel (used in this study as ""paclitaxel"")",yes,yes,yes,correct,unanimous
+drug,PD98059 (a kinase upstream of ERK1/2 inhibitor),"2-(2-amino-3-methoxyphenyl)chromen-4-one (used in this study as ""pd98059"")",yes,yes,yes,correct,unanimous
+drug,Triptorelin (GnRHa),"triptorelin (used in this study as ""triptorelin"")",yes,yes,yes,correct,unanimous
+drug,Osimertinib (osimertinib),"osimertinib (used in this study as ""osimertinib"")",yes,yes,yes,correct,unanimous
+drug,staurosporin (STS),"staurosporine (used in this study as ""staurosporine"")",yes,yes,yes,correct,unanimous
+drug,afatinib (Afb),"afatinib (used in this study as ""afatinib"")",yes,yes,yes,correct,unanimous
+drug,Oxaliplatin (LOHP),"oxaliplatin (used in this study as ""oxaliplatin"")",yes,yes,yes,correct,unanimous
+drug,Cucurbitacin B (CBN-B),"cucurbitacin B (used in this study as ""cucurbitacin b"")",yes,yes,yes,correct,unanimous
+drug,Vandetanib (VDB),"vandetanib (used in this study as ""vandetanib"")",yes,yes,yes,correct,unanimous
+drug,Cyclic AMP (catalytic subunit of cyclic AMP-dependent protein kinase),"3',5'-cyclic AMP (used in this study as ""camp"")",no,no,no,incorrect,unanimous
+drug,SKF 38393 (D-1 agonist),"SKF 38393 (used in this study as ""skf 38393"")",yes,yes,yes,correct,unanimous
+drug,(-)-Gallocatechin gallate (GCG),"(-)-gallocatechin gallate (used in this study as ""epigallocatechin-3-gallate"")",yes,yes,yes,correct,unanimous
+drug,PP2 (Protein Phosphatase 2),"PP2 (used in this study as ""pp2"")",no,no,no,incorrect,unanimous
+drug,Isobutyl-1-methylxanthine (IBMX),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",yes,yes,yes,correct,unanimous
+drug,SB203580 (at high concentrations),"SB 203580 (used in this study as ""sb203580"")",yes,yes,yes,correct,unanimous
+drug,"17-AAG (post-translational inhibitor, benzoquinone antibiotic)","tanespimycin (used in this study as ""17-aag"")",yes,yes,yes,correct,unanimous
+drug,IVIG-Privigen(R),"L-arginine (used in this study as ""l-arginine"")",no,no,no,incorrect,unanimous
+drug,Gallic acid (isolated from Leea indica extract),"gallic acid (used in this study as ""gallic acid"")",yes,yes,yes,correct,unanimous
+drug,17-allyloamino-17-demethoxygeldanamycin (17-AAG),"tanespimycin (used in this study as ""17-aag"")",yes,yes,yes,correct,unanimous
+drug,Forskolin (FO),"forskolin (used in this study as ""forskolin"")",yes,yes,yes,correct,unanimous
+drug,Gemcitabine (Gemzar),"gemcitabine (used in this study as ""gemcitabine"")",yes,yes,yes,correct,unanimous
+drug,cAMP (membrane-permeant),"3',5'-cyclic AMP (used in this study as ""camp"")",no,unsure,no,incorrect,adjudicate
+drug,L-arginine (NOS substrate),"L-arginine (used in this study as ""l-arginine"")",yes,yes,yes,correct,unanimous
+drug,3'-isobutylmethylxanthine (IBMX),"3-isobutyl-1-methyl-7H-xanthine (used in this study as ""3-isobutyl-1-methylxanthine"")",yes,yes,yes,correct,unanimous
+drug,MEK-ERK signalling inhibitor (U0126),"U0126 (used in this study as ""u0126"")",yes,yes,yes,correct,unanimous
+drug,17Beta-estradiol (17beta-E),"17beta-estradiol (used in this study as ""17beta-estradiol"")",yes,yes,yes,correct,unanimous
+drug,p72(syk) inhibitor (piceatannol),"piceatannol (used in this study as ""piceatannol"")",yes,yes,yes,correct,unanimous
+drug,PD 98059 (inhibitor of the mitogen-activated protein kinase (MAPK; ERK1/2) signal transduction cascade),"2-(2-amino-3-methoxyphenyl)chromen-4-one (used in this study as ""pd98059"")",no,yes,yes,correct,adjudicate
+drug,DARPin((R)),"L-arginine (used in this study as ""l-arginine"")",no,no,no,incorrect,unanimous
+drug,"Gefitinib (ZD1839, Iressa(TM))","gefitinib (used in this study as ""gefitinib"")",yes,yes,yes,correct,unanimous
+drug,fadrozole (aromatase inhibitor),"fadrozole (used in this study as ""fadrozole"")",yes,yes,yes,correct,unanimous
+drug,Pinoresinol (PINO),"(+)-pinoresinol (used in this study as ""pinoresinol"")",yes,yes,yes,correct,unanimous
+drug,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],no,no,no,incorrect,unanimous
+target,EGFR (an EGFR tyrosine kinase),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGF-R tyrosine kinase Protein,EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],no,no,no,incorrect,unanimous
+target,mitogen-activated protein kinase 3 (MAPK3)/mitogen-activated protein kinase 1 (MAPK1),MAPK1 (mitogen-activated protein kinase 1),no,no,no,incorrect,unanimous
+target,EGFR signaling,EGFR (epidermal growth factor receptor),no,no,yes,incorrect,adjudicate
+target,estrogen receptor alpha (mRNA),ESR1 (estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,Fos and Jun mRNA,"FOS (Fos proto-oncogene, AP-1 transcription factor subunit); JUN (Jun proto-oncogene, AP-1 transcription factor subunit)",no,yes,yes,correct,adjudicate
+target,EGFR (mutated forms with exon 21 L858R point mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (both plasma membranous and mitochondrial),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"SRC, MAPK1, NARS, MAPK3, EGFR","SRC (SRC proto-oncogene, non-receptor tyrosine kinase); MAPK1 (mitogen-activated protein kinase 1); NARS1 (asparaginyl-tRNA synthetase 1); MAPK3 (mitogen-activated protein kinase 3); EGFR (epidermal growth factor receptor)",yes,yes,yes,correct,unanimous
+target,EGFR (gene encoded EGFR protein),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Epidermal growth factor receptor tyrosine kinases (HER2),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,Src mRNA,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,EGFR (implicit from EGFR-mutant cell line),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"EGFR (wild-type, L858R/T790 M mutant)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Beclin 1/Bcl-2,BECN1 (beclin 1); BCL2 (BCL2 apoptosis regulator),no,yes,yes,correct,adjudicate
+target,Human src protein tyrosine kinase,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,Src tyrosine kinases (Src-TYK),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",no,no,no,incorrect,unanimous
+target,EGFR (with T790M mutation and HLA-A2 expression),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (T790M positive),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,SRC/ABL1 tyrosine kinases,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase); ABL1 (ABL proto-oncogene 1, non-receptor tyrosine kinase)",no,yes,yes,correct,adjudicate
+target,ESR1 (Estrogen Receptor Alpha),ESR1 (estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,Src tyrosine,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,epidermal growth factor receptor mRNA,EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,B-cell lymphoma or leukemia 2 (BCL2),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,PRKCD (delta isoform of protein kinase C),PRKCD (protein kinase C delta),yes,yes,yes,correct,unanimous
+target,EGFR (specifically EGFR G724S/R776H mutations),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,BCL-2 promoter,BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,vascular endothelial growth factor-A/endothelial nitric oxide synthase,VEGFA (vascular endothelial growth factor A); NOS3 (nitric oxide synthase 3),no,yes,yes,correct,adjudicate
+target,Proopiomelanocortin gene,POMC (proopiomelanocortin),yes,yes,yes,correct,unanimous
+target,extracellular domains of the receptor (EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (gene product: epidermal growth factor receptor),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Src protein tyrosine kinases (PTKs),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",unsure,no,yes,undecided,adjudicate
+target,human epidermal growth factor receptor (HER1/EGFR/ErbB1),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR/ERBB3-signaling,EGFR (epidermal growth factor receptor); ERBB3 (erb-b2 receptor tyrosine kinase 3),no,yes,no,incorrect,adjudicate
+target,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+target,EGFR (exon 21 L858R mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Matrix metalloproteinase type II (MMP-2),MMP2 (matrix metallopeptidase 2),yes,yes,yes,correct,unanimous
+target,Human estrogen receptor alpha (hERalpha),ESR1 (estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,ESR1 (gene encoding ERalpha),ESR1 (estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,Src (v-src sarcoma viral oncogene homolog),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,Src (phospho-Src),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,BCL-2 (pro-survival protein),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,Progesterone receptor (cell surface receptor on human sperm),PGR (progesterone receptor),no,no,no,incorrect,unanimous
+target,PgR (Progestin Receptor),PGR (progesterone receptor),yes,yes,yes,correct,unanimous
+target,"cyclin D1, cyclin E, CDK4/6, Bcl-2, matrix metalloproteinase 2 (MMP2)",MMP2 (matrix metallopeptidase 2),no,yes,yes,correct,adjudicate
+target,mu-opioid receptor (antagonist effect),OPRM1 (opioid receptor mu 1),yes,yes,yes,correct,unanimous
+target,Erythrocyte sedimentation rate (ESR),ESR1 (estrogen receptor 1),no,no,no,incorrect,unanimous
+target,SOS1 (gene),SOS1 (SOS Ras/Rac guanine nucleotide exchange factor 1),yes,yes,yes,correct,unanimous
+target,human transforming growth factor alpha (hTGF-alpha),TGFA (transforming growth factor alpha),yes,yes,yes,correct,unanimous
+target,"lysyl oxidase, MMP-2, MMP-9",LOX (lysyl oxidase); MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9),yes,yes,yes,correct,unanimous
+target,Epidermal growth factor receptor tyrosine kinase (EGFRTK),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Transmembrane tyrosine kinase epidermal growth factor receptor (EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (wtEGFR and EGFRvIII),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,epidermal growth factor receptor (EFGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Nitric Oxide Synthase (NOS3),NOS3 (nitric oxide synthase 3),yes,yes,yes,correct,unanimous
+target,EGFR(L858 R/T790 M/C797S),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Oral epidermal growth factor receptor (EGFR),EGFR (epidermal growth factor receptor),no,yes,yes,correct,adjudicate
+target,"GPER, specifically GPCR Estrogen Receptor (GPR30)",GPER1 (G protein-coupled estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,BCL2 promoter,BCL2 (BCL2 apoptosis regulator),no,yes,no,incorrect,adjudicate
+target,"Bcl2, CDK6, CCND1, CCNE1, SOX5",BCL2 (BCL2 apoptosis regulator); CDK6 (cyclin dependent kinase 6); CCND1 (cyclin D1); CCNE1 (cyclin E1); SOX5 (SRY-box transcription factor 5),yes,yes,yes,correct,unanimous
+target,LRP6 and CTSD,LRP6 (LDL receptor related protein 6); CTSD (cathepsin D),no,yes,yes,correct,adjudicate
+target,mitogen-activated protein kinase kinase 1 (MAPKK1 or MEK1),MAP2K1 (mitogen-activated protein kinase kinase 1),yes,yes,yes,correct,unanimous
+target,"EGFR, AXL",EGFR (epidermal growth factor receptor); AXL (AXL receptor tyrosine kinase),yes,yes,yes,correct,unanimous
+target,EGFR (including T790M mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,vascular endothelial growth factor receptor (VEGFR) and epidermal growth factor receptor (EGFR),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,Bcl-2-inhibitor of transcription 1 (Bcl-2),BCL2 (BCL2 apoptosis regulator),no,no,no,incorrect,unanimous
+target,GPR30 (G protein-coupled estrogen receptor 30),GPER1 (G protein-coupled estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,"MMP2, MMP9, N-cadherin and vimentin genes",MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9); CDH2 (cadherin 2); VIM (vimentin),yes,yes,yes,correct,unanimous
+target,EGFR tyrosine kinase (including T790M mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (exon 19 deletion in E746-A750),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (wild type and L858R/T790M/V948R-mutant),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Raf-1 (also termed c-Raf),"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",yes,yes,yes,correct,unanimous
+target,JAK3/EGFR tyrosine kinases,JAK3 (Janus kinase 3); EGFR (epidermal growth factor receptor),no,yes,yes,correct,adjudicate
+target,EGFR (activating and T790M mutations),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"EGFR, ALK, BRAF, ROS1 genes","EGFR (epidermal growth factor receptor); ALK (ALK receptor tyrosine kinase); BRAF (B-Raf proto-oncogene, serine/threonine kinase); ROS1 (ROS proto-oncogene 1, receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,NRG1/ERBB pathway,NRG1 (neuregulin 1); EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,"EGFR (primary mutants L858R, Del19)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"Src, LYN, HCK kinases","SRC (SRC proto-oncogene, non-receptor tyrosine kinase); LYN (LYN proto-oncogene, Src family tyrosine kinase); HCK (HCK proto-oncogene, Src family tyrosine kinase)",no,yes,yes,correct,adjudicate
+target,[withheld: names a ranked drug pair],[withheld: names a ranked drug pair],yes,yes,yes,correct,unanimous
+target,EGFR (co-receptor for NTCP),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Estrogen receptor-alpha signaling,ESR1 (estrogen receptor 1),no,yes,yes,correct,adjudicate
+target,V-raf-1 murine leukemia viral oncogene homolog 1 (Raf-1),"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",yes,yes,yes,correct,unanimous
+target,"Epidermal growth factor receptor tyrosine kinase, Bax, Bad","EGFR (epidermal growth factor receptor); BAX (BCL2 associated X, apoptosis regulator); BAD (BCL2 associated agonist of cell death)",yes,yes,yes,correct,unanimous
+target,bcl-2 mRNA and androgen receptor,BCL2 (BCL2 apoptosis regulator); AR (androgen receptor),yes,yes,yes,correct,unanimous
+target,mitogen-activated protein kinase kinase 1 (MAPKK1),MAP2K1 (mitogen-activated protein kinase kinase 1),yes,yes,yes,correct,unanimous
+target,cyclin D1 and progesterone receptor,CCND1 (cyclin D1); PGR (progesterone receptor),no,yes,yes,correct,adjudicate
+target,EGFR and FGFR4,EGFR (epidermal growth factor receptor); FGFR4 (fibroblast growth factor receptor 4),no,yes,yes,correct,adjudicate
+target,"Progesterone receptor (implied, as P4's non-specific inhibitor)",PGR (progesterone receptor),yes,missing,yes,correct,adjudicate
+target,Estrogen (G-protein-coupled) receptor (GPER),GPER1 (G protein-coupled estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,"EGFR (types: L858R, A859S, Y891D)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Src protein tyrosine kinases,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",unsure,no,no,incorrect,adjudicate
+target,"MMP-1, MMP-2, MMP-3, MMP-7, MMP-9, MMP-13",MMP1 (matrix metallopeptidase 1); MMP2 (matrix metallopeptidase 2); MMP3 (matrix metallopeptidase 3); MMP7 (matrix metallopeptidase 7); MMP9 (matrix metallopeptidase 9); MMP13 (matrix metallopeptidase 13),yes,yes,yes,correct,unanimous
+target,Renal function in patients with scleroderma renal crisis (SRC),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",no,no,no,incorrect,unanimous
+target,EGFR (mutant L858R),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Human Progesterone Receptor (hPR-B),PGR (progesterone receptor),yes,yes,yes,correct,unanimous
+target,HB-EGF gene,HBEGF (heparin binding EGF like growth factor),yes,yes,yes,correct,unanimous
+target,Human epidermal growth factor receptor (HER-1/EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Src/Fyn tyrosine kinase,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase); FYN (FYN proto-oncogene, Src family tyrosine kinase)",no,yes,yes,correct,adjudicate
+target,"RECK, MMP-2, MMP-9, ADAM10, ADAM17",RECK (reversion inducing cysteine rich protein with kazal motifs); MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9); ADAM10 (ADAM metallopeptidase domain 10); ADAM17 (ADAM metallopeptidase domain 17),yes,yes,yes,correct,unanimous
+target,Progesterone receptor gene expression,PGR (progesterone receptor),yes,yes,yes,correct,unanimous
+target,EGFR (p.L861Q mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR gene (with L858R mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR and ALK (genes),EGFR (epidermal growth factor receptor); ALK (ALK receptor tyrosine kinase),yes,yes,yes,correct,unanimous
+target,SOS1 and EGFR,SOS1 (SOS Ras/Rac guanine nucleotide exchange factor 1); EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"MMP-2, MMP-9, MMP-3, MMP-1",MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9); MMP3 (matrix metallopeptidase 3); MMP1 (matrix metallopeptidase 1),yes,yes,yes,correct,unanimous
+target,NOS(3),NOS3 (nitric oxide synthase 3),yes,yes,yes,correct,unanimous
+target,CCR2 and SRC,"CCR2 (C-C motif chemokine receptor 2); SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,HER2 (Epidermal Growth Factor Receptor tyrosine kinase),EGFR (epidermal growth factor receptor),no,missing,no,incorrect,adjudicate
+target,estrogen receptor alpha (encoded by ESR1),ESR1 (estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,"MMP-2, MMP-9, TIMP-3, TIMP-4",MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9); TIMP3 (TIMP metallopeptidase inhibitor 3); TIMP4 (TIMP metallopeptidase inhibitor 4),yes,yes,yes,correct,unanimous
+target,Bcl-2 (human apoptotic regulator),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,EGFR (exon 21 L858 mutations),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (ErbB family receptor tyrosine kinase),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,G protein-coupled E receptor (GPER),GPER1 (G protein-coupled estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,MAP2K1 (p.Lys59del),MAP2K1 (mitogen-activated protein kinase kinase 1),yes,yes,yes,correct,unanimous
+target,ErbB-1 (EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Human epidermal growth factor receptor (HER-2),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,ErbB-2 and EGFR,ERBB2 (erb-b2 receptor tyrosine kinase 2); EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"EGFR, PDGFR",EGFR (epidermal growth factor receptor); PDGFRB (platelet derived growth factor receptor beta),unsure,unsure,no,undecided,adjudicate
+target,EphB4 and EGFR,EPHB4 (EPH receptor B4); EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Not explicitly stated in the text. Inferred as a multi-kinase inhibitor (MKI) or as an inhibitor of epidermal growth factor receptor (EGFR),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,"MMP-1, MMP-2, MMP-3, MMP-9, MMP-17, TIMP-1, TIMP-2",MMP1 (matrix metallopeptidase 1); MMP2 (matrix metallopeptidase 2); MMP3 (matrix metallopeptidase 3); MMP9 (matrix metallopeptidase 9); MMP17 (matrix metallopeptidase 17); TIMP1 (TIMP metallopeptidase inhibitor 1); TIMP2 (TIMP metallopeptidase inhibitor 2),yes,yes,yes,correct,unanimous
+target,Protein kinase EGFR,EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Bid and Bcl2 proteins,BID (BH3 interacting domain death agonist); BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,EGFR (double mutation: L858R/T790M),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (with activating mutations),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR gene (wild-type or mutated),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"MMP-1, MMP-2, MMP-9",MMP1 (matrix metallopeptidase 1); MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9),yes,yes,yes,correct,unanimous
+target,Phosphorylation of mitogen-activated protein kinase 1 (MAPK1),MAPK1 (mitogen-activated protein kinase 1),yes,yes,yes,correct,unanimous
+target,"EGFR, Rac1",EGFR (epidermal growth factor receptor); RAC1 (Rac family small GTPase 1),no,yes,yes,correct,adjudicate
+target,ESR1 (acquired mutations),ESR1 (estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,SRC/ABL,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase); ABL1 (ABL proto-oncogene 1, non-receptor tyrosine kinase)",no,yes,yes,correct,adjudicate
+target,EGFR(Ex19del),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,decidual progesterone receptor (PGR),PGR (progesterone receptor),yes,yes,yes,correct,unanimous
+target,Neuroendocrine CaP cells and EGF receptor (EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Epidermal Growth Factor Receptor (exon 21 L861Q mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,receptor for epidermal growth factor (EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"MET pathway, EGFR pathway","MET (MET proto-oncogene, receptor tyrosine kinase); EGFR (epidermal growth factor receptor)",no,missing,yes,undecided,adjudicate
+target,EGFR (C2 domain),EGFR (epidermal growth factor receptor),yes,yes,missing,correct,adjudicate
+target,Is an inhibitor of EPIDERMAL GROWTH FACTOR RECEPTOR (EGFR),EGFR (epidermal growth factor receptor),no,no,yes,incorrect,adjudicate
+target,G protein-coupled estrogen receptor-1 (G15),GPER1 (G protein-coupled estrogen receptor 1),no,yes,yes,correct,adjudicate
+target,Protein c-Fos (FOS),"FOS (Fos proto-oncogene, AP-1 transcription factor subunit)",yes,yes,yes,correct,unanimous
+target,BCL2 and BDNF levels,BCL2 (BCL2 apoptosis regulator); BDNF (brain derived neurotrophic factor),yes,yes,yes,correct,unanimous
+target,Epidermal growth factor receptor signalling,EGFR (epidermal growth factor receptor),no,yes,no,incorrect,adjudicate
+target,"EGFR, JAK2",EGFR (epidermal growth factor receptor); JAK2 (Janus kinase 2),no,yes,yes,correct,adjudicate
+target,EGFR gene (activating mutations),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"MMP2, MMP9, mTOR",MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9); MTOR (mechanistic target of rapamycin kinase),yes,yes,yes,correct,unanimous
+target,JAK3/EGFR tyrosine kinase,JAK3 (Janus kinase 3); EGFR (epidermal growth factor receptor),no,yes,yes,correct,adjudicate
+target,MAP2K1 and MAP2K2,MAP2K1 (mitogen-activated protein kinase kinase 1); MAP2K2 (mitogen-activated protein kinase kinase 2),no,yes,yes,correct,adjudicate
+target,"Genes: ESR1, PIK3CA, FOXA1, RUNX1, TBX3, TP53","ESR1 (estrogen receptor 1); PIK3CA (phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha); FOXA1 (forkhead box A1); RUNX1 (RUNX family transcription factor 1); TBX3 (T-box transcription factor 3); TP53 (tumor protein p53)",yes,yes,yes,correct,unanimous
+target,apoptotic switch (Bcl-2),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,sarcoma (Src),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,BCL2 (B-cell lymphoma 2 protein),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,EGFR (eta- Gubler protein),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"EGFR (wild type, possibly in EGFR alpha)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"MMP1, MMP2, and MMP3",MMP1 (matrix metallopeptidase 1); MMP2 (matrix metallopeptidase 2); MMP3 (matrix metallopeptidase 3),yes,yes,yes,correct,unanimous
+target,EGFR-TKI (Epidermal Growth Factor Receptor),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,MEK (Mitogen-Activated Protein Kinase Kinase 1),MAP2K1 (mitogen-activated protein kinase kinase 1),yes,yes,yes,correct,unanimous
+target,"GNAS1, ADRB1",GNAS (GNAS complex locus); ADRB1 (adrenoceptor beta 1),yes,yes,yes,correct,unanimous
+target,"receptor tyrosine kinases, specifically EGFR (Epidermal Growth Factor Receptor)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,ACTH (Corticotropin),POMC (proopiomelanocortin),no,yes,yes,correct,adjudicate
+target,interactions between FAK and growth factor receptor-bound protein 2 (Grb2),GRB2 (growth factor receptor bound protein 2),yes,yes,yes,correct,unanimous
+target,Bcl-2-cell lymphoma 2 (Bcl-2),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,Bcl-2 (gene),BCL2 (BCL2 apoptosis regulator),yes,yes,yes,correct,unanimous
+target,Epithelial matrix metallopeptidase-2 (MMP-2),MMP2 (matrix metallopeptidase 2),yes,yes,yes,correct,unanimous
+target,ErbB (pan-ErbB tyrosine kinase),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,EGFR (ErbB2 and EGFR signaling),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,G protein-coupled estrogen receptor 1 (GPER),GPER1 (G protein-coupled estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,epidermal growth factor receptor (or its tyrosine kinase domain),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR family (epidermal growth factor receptor),EGFR (epidermal growth factor receptor),no,no,no,incorrect,unanimous
+target,"MMP-1, MMP-3, MMP-9, TIMP-1, MMP-2, TIMP-2",MMP1 (matrix metallopeptidase 1); MMP3 (matrix metallopeptidase 3); MMP9 (matrix metallopeptidase 9); TIMP1 (TIMP metallopeptidase inhibitor 1); MMP2 (matrix metallopeptidase 2); TIMP2 (TIMP metallopeptidase inhibitor 2),yes,yes,yes,correct,unanimous
+target,"EGFR (ErbB1, EGF Receptor)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,G-protein-coupled estrogen eceptor 1 (GPER),GPER1 (G protein-coupled estrogen receptor 1),yes,yes,yes,correct,unanimous
+target,RAF proto-oncogene serine/threonine-protein kinase (RAF1),"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",yes,yes,yes,correct,unanimous
+target,EGFR (internal domain mutation),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,wild-type A431 cells (EGFR),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"ErBB (Erb1, EGFR)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,EGFR (19del),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Src kinase (specifically Fyn),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",no,no,no,incorrect,unanimous
+target,MMP-2 and MMP-9,MMP2 (matrix metallopeptidase 2); MMP9 (matrix metallopeptidase 9),no,yes,yes,correct,adjudicate
+target,Gelatinases (MMP-2),MMP2 (matrix metallopeptidase 2),yes,yes,yes,correct,unanimous
+target,EGFR gene (mutated forms),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,"GABBR1, GAD1, GAD2",GABBR1 (gamma-aminobutyric acid type B receptor subunit 1); GAD1 (glutamate decarboxylase 1); GAD2 (glutamate decarboxylase 2),yes,yes,yes,correct,unanimous
+target,"Estradiol receptor (implied, not explicitly stated, but estradiol is a hormone and the article mentions 'male-typical levels of sex hormones' after treatment)",ESR1 (estrogen receptor 1),unsure,unsure,unsure,undecided,unanimous
+target,"USP21, EGFR",USP21 (ubiquitin specific peptidase 21); EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,mu-opioid receptor (hMOR),OPRM1 (opioid receptor mu 1),yes,yes,yes,correct,unanimous
+target,"MET, SRC","MET (MET proto-oncogene, receptor tyrosine kinase); SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous
+target,Src kinase(s),"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,unsure,yes,correct,adjudicate
+target,"Epidermal growth factor receptor tyrosine kinase, IDO1","EGFR (epidermal growth factor receptor); IDO1 (indoleamine 2,3-dioxygenase 1)",yes,yes,yes,correct,unanimous
+target,BCL-2 (implied through Mcl-1 inhibition),BCL2 (BCL2 apoptosis regulator),yes,no,yes,correct,adjudicate
+target,Son of sevenless 1 (SOS1),SOS1 (SOS Ras/Rac guanine nucleotide exchange factor 1),yes,yes,yes,correct,unanimous
+target,"EGFR gene (mutant forms including exon 19 deletion, T790M mutation, and exon 20 insertion)",EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,POMC gene (preproopiomelanocortin),POMC (proopiomelanocortin),yes,yes,yes,correct,unanimous
+target,"JUN, BBC3, CDKN1A, CDKN1B, FOS, EGR1","JUN (Jun proto-oncogene, AP-1 transcription factor subunit); BBC3 (BCL2 binding component 3); CDKN1A (cyclin dependent kinase inhibitor 1A); CDKN1B (cyclin dependent kinase inhibitor 1B); FOS (Fos proto-oncogene, AP-1 transcription factor subunit); EGR1 (early growth response 1)",yes,yes,yes,correct,unanimous
+target,bcl-2 and androgen receptor proteins,BCL2 (BCL2 apoptosis regulator); AR (androgen receptor),yes,yes,yes,correct,unanimous
+target,Exon 20 insertion mutation (Ins20) of Epidermal growth factor receptor (EGFR),EGFR (epidermal growth factor receptor),yes,no,yes,correct,adjudicate
+target,ERK and Raf-1 kinases,"EPHB2 (EPH receptor B2); RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",no,no,no,incorrect,unanimous
+target,Epidermal growth factor receptor (mutation-positive),EGFR (epidermal growth factor receptor),yes,yes,yes,correct,unanimous
+target,Src tyrosine kinase signaling,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",yes,yes,yes,correct,unanimous

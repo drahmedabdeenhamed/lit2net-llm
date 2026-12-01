@@ -1,0 +1,60 @@
+# LLMs accelerate network medicine to prioritize combinatorial drug repurposing in estrogen receptor positive breast cancer
+
+Code and input data for Hamed AA, Fandy TE, Rocha LM (manuscript under submission;
+preprint: https://doi.org/10.64898/2026.09.14.728753).
+
+**What is here:** every input the analysis reads, the code of every step, the prompts, and StatsTrace,
+the tool that recomputes each number and table in the paper.
+**What is not here:** the analysis outputs (LLM extractions, consensus network, candidate drug pairs and their
+ranking). No file here names a candidate drug pair, including public source data that happens to mention one,
+which is why trial descriptions and Drugs@FDA are retrieved by script rather than included. The outputs are withheld pending a patent application and are available only to editors and reviewers,
+on request to the corresponding authors (ahamed4@unl.edu, rocha@binghamton.edu).
+
+## Layout
+| Path | Contents |
+|---|---|
+| `data/pubmed/` | PMIDs of the 595,122 records retrieved on Dec 17, 2025 (query below); abstracts are not redistributed |
+| `data/clinicaltrials/nct_ids.txt` | Identifiers of the 2,496 ClinicalTrials.gov trials analysed (descriptions retrieved by script) |
+| `data/reference/` | ChEBI release 257 (and the structure table derived from it), HGNC, FDA noise terms (Drugs@FDA retrieved by script) |
+| `prompts/` | Prompts P1–P6, as printed in the appendix of the paper |
+| `code/*.ipynb` | Pipeline notebooks (outputs cleared) |
+| `code/cleanup/` | Name mapping to ChEBI and HGNC, name-validation vote, and the full rerun (`run_rerun_v2.py`) |
+| `code/viz/` | Figure and table scripts; `make_numbers.py` writes every number cited in the text |
+| `code/statstrace/` | StatsTrace: recomputes every number and table from the outputs (see its README) |
+| `manuscript/numbers.tex`, `numbers.json` | Every number cited in the paper, as written by `make_numbers.py` |
+| `WITHHELD_FILES.txt` | The output files withheld (they name drug pairs), available to editors and reviewers |
+| `code/checks/`, `code/evidence/`, `code/release/` | Independent checks, prior-work search, release scripts |
+| `supplementary/` | Supplementary data (a)–(d) of the paper; lines naming a ranked drug pair are withheld |
+
+## Getting the inputs that are not redistributed
+```
+python3 code/fetch_pubmed.py --email you@example.org     # PubMed records by PMID (about 2.5 GB)
+python3 code/fetch_kegg.py                               # KEGG hsa04915 KGML
+python3 code/fetch_trials.py                             # ClinicalTrials.gov brief summaries
+python3 code/fetch_drugsfda.py                           # Drugs@FDA
+gunzip -k data/reference/*.gz                            # the scripts read the uncompressed reference files
+```
+PubMed query: `(inhibitor*[Title/Abstract]) AND (receptor[Title/Abstract] OR kinase[Title/Abstract] OR enzyme[Title/Abstract])`
+
+## Running
+Python 3.13; `pip install -r code/viz/requirements.txt` (or `conda env create -f code/statstrace/environment.yml`).
+Pipeline order: literature extraction (`pubmed-*` notebooks, open-weight models served with vLLM) →
+`drug-target-network` → `consensus-network` → `er-pathway-branches` → name mapping and the rest of the
+pipeline via `python3 code/cleanup/run_rerun_v2.py` (overlay, combinations, trial verification, RAG, cross-validation, ranking).
+Then `python3 code/viz/make_numbers.py` and `python3 code/statstrace/statstrace.py --all`.
+LLM endpoints are read from environment variables (for example `NRP_API_KEY`); no keys are stored here.
+
+## Known limits (also stated in the paper)
+- The LLM extraction steps need substantial computing and may not reproduce exactly.
+- The code of the full clinical trial extraction run was not retained; `nct-prompt-engineering-combo-extraction.ipynb`
+  is the retained prototype, with its five worked examples withheld (some name pairs ranked in the study).
+- The RAG step (`er+_drug-protein-interaction.ipynb`) used a separate corpus of 10,000 ER+ breast cancer abstracts
+  (`pubmed-ERbreastca-set.txt`). This file was not retained, and its query could not be recovered, so its records cannot be listed.
+
+## AI assistance
+The authors designed and wrote the analysis pipeline. Claude (Anthropic) assisted with the code that standardizes drug and
+target names and generates the reported numbers, tables, and figures (including StatsTrace), and with assembling this
+repository, as declared in the manuscript's Methods. The authors reviewed all code and take responsibility for it.
+
+## License
+Code and prompts: MIT License (see LICENSE). Third-party data keep their own licenses: ChEBI (CC BY 4.0) and HGNC (free use); the PubMed and ClinicalTrials.gov identifiers are facts, and the records themselves are retrieved by script.

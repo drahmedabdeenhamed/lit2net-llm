@@ -1,0 +1,33 @@
+{
+ "seed": 20261111,
+ "models": [
+  "gpt-oss",
+  "glm-5",
+  "kimi"
+ ],
+ "date": "2026-11-11",
+ "drug": {
+  "n": 200,
+  "correct": 181,
+  "incorrect": 16,
+  "undecided": 3,
+  "to_adjudicate": 18,
+  "accuracy_pct": 90.5,
+  "ci95_pct": [
+   85.6,
+   93.8
+  ]
+ },
+ "target": {
+  "n": 200,
+  "correct": 172,
+  "incorrect": 24,
+  "undecided": 4,
+  "to_adjudicate": 36,
+  "accuracy_pct": 86.0,
+  "ci95_pct": [
+   80.5,
+   90.1
+  ]
+ }
+}

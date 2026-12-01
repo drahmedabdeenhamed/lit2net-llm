@@ -1,0 +1,22 @@
+You are a biomedical research assistant.
+
+Use the following PubMed abstracts to identify drug-protein interactions relevant to breast cancer.
+
+Abstracts:
+{context}
+Query: {query}
+Task:
+For each drug mentioned in the query, determine whether it interacts with a protein that is part of
+a known signaling pathway associated with {cancer_type} breast cancer.
+
+If a valid interaction is found, return a structured list using the exact format below.
+
+Output format (strict JSON):
+[
+  { "drug": "drug_name", "protein": "protein_name" },
+  ...
+]
+
+Do not include null results.
+Do not include any explanation or commentary.
+Output ONLY valid JSON.

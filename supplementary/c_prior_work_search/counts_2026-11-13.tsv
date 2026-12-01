@@ -1,0 +1,5 @@
+query	label	count	search_string
+A	LLM AND repurposing	90	"(""large language model*""[tiab] OR ""LLM""[tiab] OR ""LLMs""[tiab] OR ""GPT""[tiab] OR ""ChatGPT""[tiab] OR ""generative AI""[tiab]) AND (""drug repurposing""[tiab] OR ""drug repositioning""[tiab])"
+B	A AND breast cancer	0	"(""large language model*""[tiab] OR ""LLM""[tiab] OR ""LLMs""[tiab] OR ""GPT""[tiab] OR ""ChatGPT""[tiab] OR ""generative AI""[tiab]) AND (""drug repurposing""[tiab] OR ""drug repositioning""[tiab]) AND (""breast cancer""[tiab] OR ""breast neoplasms""[MeSH])"
+C	A AND combinations	1	"(""large language model*""[tiab] OR ""LLM""[tiab] OR ""LLMs""[tiab] OR ""GPT""[tiab] OR ""ChatGPT""[tiab] OR ""generative AI""[tiab]) AND (""drug repurposing""[tiab] OR ""drug repositioning""[tiab]) AND (""drug combination*""[tiab] OR ""combination therap*""[tiab] OR ""combinatorial""[tiab])"
+D	network methods AND repurposing AND breast cancer	21	"(""network medicine""[tiab] OR ""network-based""[tiab] OR ""network pharmacology""[tiab]) AND (""drug repurposing""[tiab] OR ""drug repositioning""[tiab]) AND (""breast cancer""[tiab] OR ""breast neoplasms""[MeSH])"

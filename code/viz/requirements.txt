@@ -1,0 +1,13 @@
+# Python packages needed to rebuild the manuscript figures (code/viz) and to run StatsTrace (code/statstrace).
+# Tested with Python 3.13. Install with:  pip install -r code/viz/requirements.txt
+# StatsTrace only:  conda env create -f code/statstrace/environment.yml
+matplotlib==3.11.2   # figures
+numpy==2.5.3         # figures, StatsTrace
+scipy==1.18.1        # figures, make_numbers.py, StatsTrace
+networkx==3.7        # Figure 3 plot
+adjustText==1.4.0    # Figure 3 plot (label placement)
+pyahocorasick        # StatsTrace scan_pairs.py (scan for drug-pair names before a release)
+# Not installable with pip:
+#   - Inter font (https://rsms.me/inter/) — without it, matplotlib uses a substitute font
+#   - Graphviz (`neato`) — only to recompute the Figure 3 layout in derive_fig3_data.py (built with 2.43.0).
+#     Not needed by StatsTrace. Install with:  conda install -c conda-forge graphviz   or   brew install graphviz

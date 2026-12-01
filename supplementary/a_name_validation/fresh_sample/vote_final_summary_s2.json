@@ -1,0 +1,24 @@
+{
+ "seed": 20261112,
+ "drug": {
+  "n": 200,
+  "correct": 182,
+  "adjudicated": 21,
+  "accuracy_pct": 91.0,
+  "ci95_pct": [
+   86.2,
+   94.2
+  ]
+ },
+ "target": {
+  "n": 200,
+  "correct": 188,
+  "adjudicated": 41,
+  "accuracy_pct": 94.0,
+  "ci95_pct": [
+   89.8,
+   96.5
+  ]
+ },
+ "adjudicator": "Claude (claude-opus-5-5), 2026-11-12; non-unanimous votes only"
+}

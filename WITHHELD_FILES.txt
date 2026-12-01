@@ -1,0 +1,60 @@
+# Files withheld from the public release because they contain drug-pair names (provisional patent pending).
+# Available to reviewers on request. One entry per line, relative to hamed-litmine/:
+# a file path, a folder (ending in /, everything inside it), or a pattern with * (for names that must not be written out).
+# Built from code/statstrace/scan_pairs.py (2026-11-14): every file in the folder was scanned against all candidate pairs.
+# code/viz/make_numbers.py and code/statstrace/ read this list: a number that needs a missing file listed here
+# is reported as "requires withheld files (available on request)" instead of failing.
+outs_v2/comborank/comborank_all_pairs.csv
+outs_v2/comborank/comborank_sig_fdr0p05.csv
+outs_v2/comborank/comborank_sig_fdr0p1.csv
+outs_v2/comborank/comborank_sig_fdr0p2.csv
+outs_v2/comborank/comborank_top50.csv
+outs_v2/comborank/comborank_summary.json
+outs_v2/combinations/combination_candidates.csv
+outs_v2/combinations/combination_top50.csv
+outs_v2/combinations/combination_summary.json
+outs_v2/verifications/verification_results.csv
+outs_v2/verifications/verified_combinations.csv
+outs_v2/verifications/unverified_combinations.csv
+# pipeline outputs with pair names: v1 run (outs/) and the intermediate v2 runs
+outs/comborank/
+outs/combinations/
+outs/verifications/
+outs/hamed_backup.zip
+outs/figures/fig7_top_verified_pairs.pdf
+outs/executed_notebooks/combination-candidates-executed.ipynb
+outs/executed_notebooks/comborank_executed.ipynb
+outs/executed_notebooks/drug-comb-verifications-executed.ipynb
+outs_v2/executed_notebooks/combination-candidates-v2-executed.ipynb
+outs_v2/executed_notebooks/comborank-v2-executed.ipynb
+outs_v2/executed_notebooks/drug-comb-verifications-v2-executed.ipynb
+outs_v2_pre-namefix/comborank/
+outs_v2_pre-namefix/combinations/
+outs_v2_pre-namefix/verifications/
+outs_v2_pre-namefix/executed_notebooks/combination-candidates-v2-executed.ipynb
+outs_v2_pre-namefix/executed_notebooks/comborank-v2-executed.ipynb
+outs_v2_pre-namefix/executed_notebooks/drug-comb-verifications-v2-executed.ipynb
+outs_v2_pre-namefix/patched_notebooks/drug-comb-verifications-v2.ipynb
+outs_v2_valfix-before/comborank/
+outs_v2_valfix-before/combinations/
+outs_v2_valfix-before/verifications/
+outs_v2_valfix-before/executed_notebooks/combination-candidates-v2-executed.ipynb
+outs_v2_valfix-before/executed_notebooks/comborank-v2-executed.ipynb
+outs_v2_valfix-before/executed_notebooks/drug-comb-verifications-v2-executed.ipynb
+# images that show pair names (images cannot be scanned; chosen by what they plot)
+outs_v2/combinations/combo_top20_pairs.png
+outs_v2/verifications/top_verified_pairs.png
+outs_v2/comborank/comborank_top_heatmap.png
+outs/figures/fig7_top_verified_pairs.png
+# earlier manuscripts, slides and figures that name ranked pairs
+pup/
+cellpress/
+frozen/
+manuscript/main.tex.pre-*.bak
+code/viz/gen_fig_rag_comborank_validation.py
+# notes on specific combinations
+docs/results-verification-trail.md
+docs/explainability-map.md
+docs/combo-no-1-discussion.md
+docs/combo-no-1-discussion.txt
+docs/*.docx

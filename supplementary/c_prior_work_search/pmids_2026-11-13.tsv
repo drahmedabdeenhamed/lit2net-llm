@@ -1,0 +1,113 @@
+query	relevance_rank	pmid	year	title
+A	1	42424436	2026	Autonomous biomedical research with an artificial intelligence agent.
+A	2	40501924	2025	Biomni: A General-Purpose Biomedical AI Agent.
+A	3	38886470	2024	Multi role ChatGPT framework for transforming medical data analysis.
+A	4	38782169	2024	Enhancing the coverage of SemRep using a relation classification approach.
+A	5	38789178	2024	Application of artificial intelligence and machine learning in drug repurposing.
+A	6	42019500	2026	A generative AI framework unifies human multi-omics to model aging, metabolic health, and intervention response.
+A	7	41435370	2025	Antidepressant and Antipsychotic Drug Use and Cancer Risk: Protocol for an Overview of Systematic Reviews and Meta-Analyses.
+A	8	41056561	2025	Large Language Model-Enhanced Drug Repositioning Knowledge Extraction via Long Chain-of-Thought: Development and Evaluation Study.
+A	9	41887499	2026	AI agents in drug discovery: applications and case studies.
+A	10	40949928	2024	MedGraphNet: Leveraging Multi-Relational Graph Neural Networks and Text Knowledge for Biomedical Predictions.
+A	11	40293950	2025	Inferring Drug-Gene Relationships in Cancer Using Literature-Augmented Large Language Models.
+A	12	39467455	2024	Drug repurposing in status epilepticus.
+A	13	38238871	2024	AI in the repurposing of potential herbs for filariasis therapy.
+A	14	38409350	2024	Leveraging generative AI to prioritize drug repurposing candidates for Alzheimer's disease with real-world clinical validation.
+A	15	41827693	2026	GARD: Genomic Data-Based Drug Repurposing in Head and Neck Cancer with Large Language Model Validation.
+A	16	39905466	2025	Improving drug repositioning with negative data labeling using large language models.
+A	17	38580746	2024	Scientific figures interpreted by ChatGPT: strengths in plot recognition and limits in color perception.
+A	18	42364829	2026	Artificial Intelligence in drug discovery and development: current landscape, challenges, and future perspectives.
+A	19	38323891	2024	Exploring the Promise and Challenges of Artificial Intelligence in Biomedical Research and Clinical Practice.
+A	20	37904927	2023	Bioinformatics Illustrations Decoded by ChatGPT: The Good, The Bad, and The Ugly.
+A	21	40251288	2025	DrugGen enhances drug discovery with large language models and reinforcement learning.
+A	22	39379930	2024	DrugReAlign: a multisource prompt framework for drug repurposing based on large language models.
+A	23	39148849	2024	Foundational model aided automatic high-throughput drug screening using self-controlled cohort study.
+A	24	39005357	2024	Alzheimer's Disease Knowledge Graph Enhances Knowledge Discovery and Disease Prediction.
+A	25	42292930	2026	Viral Sentry AI-Automated zoonotic surveillance and drug repurposing agent.
+A	26	41938337	2026	Generative AI in drug repurposing and biomarker discovery: a multimodal approach.
+A	27	42404062	2026	MetaphorPrompt2-A Structure and Function-Focused Approach for Extracting Causal Events from Biological Text.
+A	28	37503019	2023	Leveraging Generative AI to Prioritize Drug Repurposing Candidates: Validating Identified Candidates for Alzheimer's Disease in Real-World Clinical Datasets.
+A	29	37461512	2023	Leveraging Generative AI to Prioritize Drug Repurposing Candidates: Validating Identified Candidates for Alzheimer's Disease in Real-World Clinical Datasets.
+A	30	41037779	2025	Heterogeneous Network With Multiview Path Aggregation: Drug-Target Interaction Prediction Study Design.
+A	31	42442909	2026	Crosstalk in Alzheimer's-delirium nexus: Molecular mechanisms and therapeutic repurposing.
+A	32	41943431	2026	Integrating generative AI and genetic causal inference identifies metformin as a repurposing candidate for normal tension glaucoma.
+A	33	42427576	2026	RD-OMICS: An Integrative Multi-Omics Data Inventory in Rare Diseases.
+A	34	39325266	2025	Empowering Graph Neural Network-Based Computational Drug Repositioning with Large Language Model-Inferred Knowledge Representation.
+A	35	40980482	2025	Generative artificial intelligence: In the search for new landscapes in basic and clinical nephrology.
+A	36	42244548	2026	An LSEC-focused computational drug repurposing platform for liver fibrosis: Identification of vorinostat and other LSEC-protective candidates.
+A	37	40585221	2025	DrugReX: an explainable drug repurposing system powered by large language models and literature-based knowledge graph.
+A	38	42396189	2026	Artificial intelligence in respiratory medicine: From diagnosis to treatment and future directions.
+A	39	41076006	2025	From matrix factorization to graph neural networks: Advances in computational drug repositioning.
+A	40	42681526	2026	Drug Discovery from Gene Expression/Gene Regulation.
+A	41	41230262	2025	AI-powered medicine repurposed to identify new leishmaniasis treatments.
+A	42	40486179	2025	DrugPipe: Generative artificial intelligence-assisted virtual screening pipeline for generalizable and efficient drug repurposing.
+A	43	42152681	2026	Discovery of a triple-site inhibitor targeting bacterial methionyl-tRNA synthetase through combined drug repurposing screening and generative AI-assisted optimization.
+A	44	39147768	2024	Exploring the molecular mechanisms and shared potential drugs between rheumatoid arthritis and arthrofibrosis based on large language model and synovial microenvironment analysis.
+A	45	41768541	2026	Bridging the computational-experimental gap: leveraging large language model to prioritize Alzheimer's therapeutics based on comparison of learning models.
+A	46	42352297	2026	Reviewing the Computational Landscape of Drug Repurposing: Evolution from Structure-Based Methods to LLM-Based Methods.
+A	47	41474981	2026	DRPMKB1.0: A Comprehensive Knowledge Base for an AI-Oriented Drug Repositioning Prediction Model.
+A	48	39326691	2024	FuseLinker: Leveraging LLM's pre-trained text embeddings and domain knowledge to enhance GNN-based link prediction on biomedical knowledge graphs.
+A	49	29236977	2018	gene2drug: a computational tool for pathway-based rational drug repositioning.
+A	50	40428107	2025	TrialSieve: A Comprehensive Biomedical Information Extraction Framework for PICO, Meta-Analysis, and Drug Repurposing.
+A	51	42389242	2026	Large Language Models Meet Biomedical Knowledge Graphs for Mechanistically Grounded Therapeutic Prioritization.
+A	52	41247891	2026	Drug Repositioning Based on Expert Knowledge Augmented Graph Neural Network.
+A	53	42244715	2026	IID-KG: An ontology-aligned literature-derived knowledge graph for infectious and immune-mediated diseases.
+A	54	42805095	2026	AI-driven drug repurposing: Methods, platforms, and translational applications.
+A	55	40764997	2025	Drug repurposing for Alzheimer's disease using a graph-of-thoughts based large language model to infer drug-disease relationships in a comprehensive knowledge graph.
+A	56	41270887	2025	A survey of the use of EHR as real-world evidence for discovering and validating new drug indications.
+A	57	40678475	2025	Adaptive multi-view learning method for enhanced drug repurposing using chemical-induced transcriptional profiles, knowledge graphs, and large language models.
+A	58	42700859	2026	The shelved pipeline: AI can find strategically abandoned medicines and bring them to patients.
+A	59	41282120	2025	Bridging the Computational-Experimental Gap: Leveraging Large Language Model to Prioritize Alzheimer's Therapeutics Based on Comparison of Learning Models.
+A	60	42753735	2026	Toward autonomous science with agentic artificial intelligence.
+A	61	41606131	2026	TheraMind: a multi-LLM ensemble for accelerating drug repurposing in lung cancer via case report mining.
+A	62	42780543	2026	Artificial intelligence-driven drug discovery: a deep learning paradigm shift in pharmaceutical research and development.
+A	63	42551551	2026	Can agentic AI dent Eroom's Law? Large reasoning models across the drug discovery and development pipeline.
+A	64	32601162	2020	Computational Chemogenomics Drug Repositioning Strategy Enables the Discovery of Epirubicin as a New Repurposed Hit for Plasmodium falciparum and P. vivax.
+A	65	36046822	2022	Characterization of the SGLT2 Interaction Network and Its Regulation by SGLT2 Inhibitors: A Bioinformatic Analysis.
+A	66	42535626	2026	Integrating Artificial Intelligence Into Drug Discovery From Medicinal Plants: Current Applications and Infrastructural Challenges.
+A	67	41684391	2026	Application of knowledge graphs in rare disease research.
+A	68	42817087	2026	Revolution of Computer-assisted Drug Design: The Transformative Role of Artificial Intelligence.
+A	69	42704264	2026	CAREPath: semantic context-aware reasoning paths with mechanism-augmented embeddings for drug repurposing.
+A	70	42182411	2026	MechAInistic: A Reviewer-Supervised Multi-Agent LLM System for Auditable Mechanistic Drug-Hypothesis Generation.
+A	71	42348386	2026	Decoding Gene-Disease Associations With Computational Methods: A Survey.
+A	72	42431103	2026	DRIVE: a comprehensive resource deciphering drug-induced transcriptomic and splicing response in cancer cell.
+A	73	41577450	2026	Navigating the Computational Landscape for Drug Repurposing.
+A	74	42976355	2026	Conversational Multi-Agentic Network-Driven Disease Module Identification and Drug Repurposing Prediction With ChatDRex: Platform Development Study.
+A	75	42523383	2026	EcoXAI: Autonomous Agentic Ecosystem for Explainable Artificial Intelligence and Biomedical Discovery.
+A	76	42677124	2026	Decoding astrocytic tryptophan metabolism in the pathogenesis of epilepsy: evidence from artificial intelligence-driven multi-omics and clinical validation.
+A	77	41875943	2026	Can artificial intelligence transform antiviral drug discovery?
+A	78	42386042	2026	Artificial intelligence in skin disease therapeutics: from drug discovery to personalized treatment pathways.
+A	79	42743006	2026	An AI-Driven Chemogenomics Knowledgebase for Human-Transmissible Pathogens: A Platform for Antimicrobial Drug Discovery.
+A	80	41959530	2026	From General-Purpose to Disease-Specific Features: Aligning LLM Embeddings on a Disease-Specific Biomedical Knowledge Graph for Drug Repurposing.
+A	81	42776876	2026	Advances in Machine Learning for Drug Repurposing: From Methodologies to Precision Medicine with Case Studies in COVID-19, Parkinson's Disease, and Cancer.
+A	82	41959815	2026	BSO-AD: An Ontology for Representing and Harmonizing Behavioral Social Knowledge in ADRD.
+A	83	41634242	2026	IIC-DTI: A Contrastive Learning Enhanced Inter-Intra Molecular Fusing Framework for Drug-Target Interaction Prediction.
+A	84	42774950	2026	SemNet Explorer: An Evidence-Grounded Knowledge Graph-LLM Framework for Multi-Scale Mechanistic Reporting Across Biomedical Domains.
+A	85	42105214	2026	TSEDTA: a transformer-based neural network with SMILES transformer and ESM2 embeddings for drug-target binding affinity prediction.
+A	86	42845611	2026	From Computational Prediction to In Vivo Experimental Validation: A Translational AI Pipeline for Anthracycline-Induced Cardiotoxicity.
+A	87	42367786	2026	Deciphering immune-inflammatory dysregulation in the endometriotic microenvironment: insights from single-cell omics and artificial intelligence.
+A	88	42511556	2026	A Length-Adaptive LLM-Enhanced Method for Drug-Target Interaction Prediction.
+A	89	43017408	2026	AI-enabled drug repurposing in Alzheimer's disease: from computational nomination to pharmacological proof.
+A	90	41648300	2026	GARD: Genomic Data based Drug Repurposing in Head and Neck Cancer with Large Language Model Validation.
+C	1	42348386	2026	Decoding Gene-Disease Associations With Computational Methods: A Survey.
+D	1	30398107	2018	A Network-Based Cancer Drug Discovery: From Integrated Multi-Omics Approaches to Precision Medicine.
+D	2	41011031	2025	Redefining Breast Cancer Care by Harnessing Computational Drug Repositioning.
+D	3	39698277	2024	Harnessing Drug Repurposing to Combat Breast Cancer by Targeting Altered Metabolism and Epithelial-to-Mesenchymal Transition Pathways.
+D	4	35082323	2022	Network controllability solutions for computational drug repurposing using genetic algorithms.
+D	5	38919258	2024	In silico approaches for drug repurposing in oncology: a scoping review.
+D	6	35454948	2022	Integrated Network Pharmacology Approach for Drug Combination Discovery: A Multi-Cancer Case Study.
+D	7	38701411	2024	AI identifies potent inducers of breast cancer stem cell differentiation based on adversarial learning from gene expression data.
+D	8	35443626	2022	Computationally repurposing drugs for breast cancer subtypes using a network-based approach.
+D	9	35447458	2022	Statistics and network-based approaches to identify molecular mechanisms that drive the progression of breast cancer.
+D	10	34597657	2021	Drug repositioning based on gene expression data for human HER2-positive breast cancer.
+D	11	36204232	2022	Bioinformatics and network-based screening and discovery of potential molecular targets and small molecular drugs for breast cancer.
+D	12	40879195	2026	Unraveling the Complexities in TNBC Gene Interaction Networks Towards Better Therapeutics.
+D	13	32708644	2020	Exploring Drug Treatment Patterns Based on the Action of Drug and Multilayer Network Model.
+D	14	29989066	2018	Predicting Potential Drugs for Breast Cancer based on miRNA and Tissue Specificity.
+D	15	33008415	2020	RepCOOL: computational drug repositioning via integrating heterogeneous biological networks.
+D	16	33739367	2021	Drug repurposing against breast cancer by integrating drug-exposure expression profiles and drug-drug links based on graph neural network.
+D	17	32759815	2020	Identification of Cardiac Glycosides as Novel Inhibitors of eIF4A1-Mediated Translation in Triple-Negative Breast Cancer Cells.
+D	18	41898239	2026	A Tumor-Agnostic, Topology-Informed Scoring Framework for Drug Repurposing: Application to CDK4/6 Inhibitor Resistance in HR(+) Breast Cancer.
+D	19	42524299	2026	Integrative Network-Based Transcriptomic Analysis Identifies Niclosamide as a Candidate Repositioned Drug for Breast Cancer.
+D	20	41430270	2025	Activation of the cGAS-STING pathway by clofoctol through mitochondrial damage in triple-negative breast cancer.
+D	21	42797373	2026	Marbofloxacin Suppresses Breast Cancer Growth Through Oxidative Stress and Metabolic Reprogramming with Predicted HSP90AA1-EGFR Network Modulation.

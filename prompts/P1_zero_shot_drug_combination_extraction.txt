@@ -1,0 +1,35 @@
+# LLM Self-Consistency Exercise: Extracting Drug Entities and Relationships
+
+## Persona:
+You are an expert in drug names and the identification of drug combinations.
+
+## Definitions:
+- **Entity**: A drug name (drug).
+- **Relationship**: Any of the following - "in addition to", "combination", "in combination with", "+", "Combined with", "together".
+- **Inclusion Criteria**: 
+  - Verb phrases, past participle of verbs: "combine", "add".
+  - "+" symbol.
+  - Adverbs are desirable in relationships.
+- **Exclusion Criteria**: 
+  - Verbs and adjectives are NOT drug entities.
+
+## Instruction:
+Extract drug entities and relationships from the text according to the given definitions and inclusion/exclusion criteria.
+
+
+### **Input Text:**
+{DOCUMENT}
+
+
+### ** Expected Output:**
+only drug names and the combination signal phrase or sample using the suggested format below. 
+don't provide any explanation whatsoever
+
+### **Expected Output Format (JSON):**
+```json
+{
+    "entities": ["DrugA", "DrugB"],
+    "relationships": [
+        {"entity1": "DrugA", "relation": "in combination with", "entity2": "DrugB"}
+    ]
+}

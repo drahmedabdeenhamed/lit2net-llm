@@ -1,0 +1,11 @@
+# Environment for StatsTrace (numbers and tables of the manuscript).
+#   conda env create -f code/statstrace/environment.yml
+#   conda activate statstrace
+name: statstrace
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - -r ../viz/requirements.txt

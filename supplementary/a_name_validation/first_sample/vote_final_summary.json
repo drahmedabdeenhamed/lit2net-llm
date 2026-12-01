@@ -1,0 +1,23 @@
+{
+ "drug": {
+  "n": 200,
+  "correct": 179,
+  "adjudicated": 18,
+  "accuracy_pct": 89.5,
+  "ci95_pct": [
+   84.5,
+   93.0
+  ]
+ },
+ "target": {
+  "n": 200,
+  "correct": 176,
+  "adjudicated": 36,
+  "accuracy_pct": 88.0,
+  "ci95_pct": [
+   82.8,
+   91.8
+  ]
+ },
+ "adjudicator": "Claude (claude-opus-5-5), 2026-11-12; non-unanimous votes only"
+}
