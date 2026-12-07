@@ -7,7 +7,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "tableS3_rag.tex"
 R = json.load(open(O + "rag/rag_summary.json")); C = json.load(open(O + "crossvalidation/crossval_summary.json"))
 N = json.load(open(O + "combinations/combination_summary.json"))["n_complementary_pairs"]
 c = lambda n: f"{n:,}"
-NAME = {"mistral-7b": "Mistral-7b", "gemma3:27b": "Gemma3-27b", "aya-expanse:32b": "Aya-Expanse-32b", "Phi4": "Phi4", "qwen2.5:32b": "Qwen2.5-32b"}
+NAME = {"mistral-7b": "Mistral-7B", "gemma3:27b": "Gemma-3-27B", "aya-expanse:32b": "Aya-Expanse-32B", "Phi4": "Phi-4", "qwen2.5:32b": "Qwen-2.5-32B"}
 st = sorted(R["per_model_stats"], key=lambda m: -m["unique_pairs"]); rc = R["rag_consensus"]
 l1, l2 = C["layer1"], C["layer2"]
 p2 = "$p<0.001$" if l2["p_value"] < 0.001 else f"$p$={l2['p_value']:.2f}"
