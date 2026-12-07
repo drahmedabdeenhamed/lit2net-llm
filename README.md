@@ -79,9 +79,11 @@ All commands run from the repository root.
   (`pubmed-ERbreastca-set.txt`). This file was not retained, and its query could not be recovered, so its records cannot be listed.
 
 ## AI assistance
-The authors designed and wrote the analysis pipeline. Claude (Anthropic) assisted with the code that standardizes drug and
-target names and generates the reported numbers, tables, and figures (including StatsTrace), and with assembling this
-repository, as declared in the manuscript's Methods. The authors reviewed all code and take responsibility for it.
+The authors designed and wrote the analysis pipeline. LeapSpace (Elsevier) assisted with the literature search. Claude (Anthropic)
+assisted with writing code, which the authors reviewed and ran, for name standardization, for collecting the reported numbers from
+the analysis outputs (including the reproducibility tool StatsTrace), and for rendering the tables and figures, and with assembling
+this repository, as stated in the manuscript's AI use declaration. No figure or image was produced by generative AI. The authors take
+full responsibility for the content.
 
 ## License
 Code and prompts: MIT License (see LICENSE). Third-party data keep their own licenses: ChEBI (CC BY 4.0) and HGNC (free use); the PubMed and ClinicalTrials.gov identifiers are facts, and the records themselves are retrieved by script.
