@@ -11,6 +11,7 @@ Run from hamed-litmine/:
   python3 code/statstrace/statstrace.py "Table 4"       a table (also "Table S2")
   python3 code/statstrace/statstrace.py "Figure 3"      the numbers in a figure legend
   python3 code/statstrace/statstrace.py --all           every number and table
+  python3 code/statstrace/statstrace.py --tripod        TRIPOD-LLM checklist (manuscript/tables/tripod_llm_checklist.tex)
 Options: --no-script  skip rerunning the paper's own scripts (faster)
 Figures are not drawn or re-derived; only the numbers in their legends are checked.
 Not rerun: the LLM extraction itself; reproduction starts from the saved model outputs.
@@ -165,7 +166,7 @@ def report_typed(t, use_script=True):
     rid = t["recipe"]
     if rid in recipes.GROUPS or rid.split("<")[0] in recipes.RECIPES:
         mac = rid if not rid.startswith(("S1:", "prior:")) and "<" not in rid else None
-        if mac: print(f"Same number as macro \\{mac}; consider using the macro.")
+        if mac and ("\\newcommand{\\" + mac + "}") in open("manuscript/numbers.tex").read(): print(f"Same number as macro \\{mac}; consider using the macro.")
         return recipe_block(rid, t["value"], use_script=use_script, macro=mac)
     return "NO RECIPE"
 
@@ -262,6 +263,8 @@ def run_all(reg, use_script):
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith("--")]; use_script = "--no-script" not in sys.argv
     reg = registry()
+    if "--tripod" in sys.argv:
+        import tripod; return tripod.main()
     if "--all" in sys.argv: return run_all(reg, use_script)
     if not a: print(__doc__); return
     q = " ".join(a).strip()

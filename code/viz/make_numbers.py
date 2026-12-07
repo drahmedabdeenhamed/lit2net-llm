@@ -133,6 +133,16 @@ if os.path.exists(CL + "b2_summary.json"):
     for k, w in (("drug", "Drug"), ("target", "Target")):
         put(f"val{w}Two", f"{second[k]['accuracy_pct']:.1f}")
         put(f"val{w}TwoLo", f"{second[k]['ci95_pct'][0]:.1f}"); put(f"val{w}TwoHi", f"{second[k]['ci95_pct'][1]:.1f}")
+    # judge agreement on the fresh sample: unanimity and Fleiss' kappa over yes/no/unsure (rows with a missing vote excluded)
+    import csv as _csv
+    _vr = list(_csv.DictReader(open(CL + "vote_sample_votes_s2.csv")))
+    for k, w in (("drug", "Drug"), ("target", "Target")):
+        v = [[r["gpt-oss"], r["glm-5"], r["kimi"]] for r in _vr if r["kind"] == k]
+        v = [x for x in v if "missing" not in x]; n = len(v); cats = ("yes", "no", "unsure")
+        Pi = [(sum(x.count(c) ** 2 for c in cats) - 3) / 6 for x in v]; pj = [sum(x.count(c) for x in v) / (3 * n) for c in cats]
+        kap = (sum(Pi) / n - sum(p * p for p in pj)) / (1 - sum(p * p for p in pj))
+        un = sum(len(set(x)) == 1 for x in v)
+        put(f"val{w}Unan", un); put(f"val{w}Rated", n); put(f"val{w}Kappa", f"{kap:.2f}", kap)
     m = f5["tests"]["without_TR"]["methods"]
     put("dowPrecHundred", f"{m['Dowdall']['hits_at']['100']:.0f}"); put("bordaPrecHundred", f"{m['Borda']['hits_at']['100']:.0f}")
     put("pclcHitsFiveHundred", f"{f5['tests']['PC_LC_only']['methods']['ComboRank']['hits_at']['500']:.0f}")

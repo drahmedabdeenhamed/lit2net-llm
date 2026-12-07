@@ -1,4 +1,4 @@
-# LLMs accelerate network medicine to prioritize combinatorial drug repurposing in estrogen receptor positive breast cancer
+# Lit2Net: a panel of large language models turns noisy literature extraction into evidence networks for combinatorial drug repurposing
 
 Code and input data for Hamed AA, Fandy TE, Rocha LM (manuscript under submission;
 preprint: https://doi.org/10.64898/2026.09.14.728753).
@@ -20,7 +20,8 @@ on request to the corresponding authors (ahamed4@unl.edu, rocha@binghamton.edu).
 | `code/*.ipynb` | Pipeline notebooks (outputs cleared) |
 | `code/cleanup/` | Name mapping to ChEBI and HGNC, name-validation vote, and the full rerun (`run_rerun_v2.py`) |
 | `code/viz/` | Figure and table scripts; `make_numbers.py` writes every number cited in the text |
-| `code/statstrace/` | StatsTrace: recomputes every number and table from the outputs (see its README) |
+| `code/statstrace/` | StatsTrace: recomputes every number and table from the outputs (see its README); `--tripod` writes the TRIPOD-LLM checklist |
+| `code/ablation/` | Ablation: reruns every step after extraction on consensus networks from subsets of the six models (outputs withheld; the paper reports counts only) |
 | `manuscript/numbers.tex`, `numbers.json` | Every number cited in the paper, as written by `make_numbers.py` |
 | `WITHHELD_FILES.txt` | The output files withheld (they name drug pairs), available to editors and reviewers |
 | `code/checks/`, `code/evidence/`, `code/release/` | Independent checks, prior-work search, release scripts |
@@ -42,6 +43,8 @@ Pipeline order: literature extraction (`pubmed-*` notebooks, open-weight models 
 `drug-target-network` → `consensus-network` → `er-pathway-branches` → name mapping and the rest of the
 pipeline via `python3 code/cleanup/run_rerun_v2.py` (overlay, combinations, trial verification, RAG, cross-validation, ranking).
 Then `python3 code/viz/make_numbers.py` and `python3 code/statstrace/statstrace.py --all`.
+Ablation: `python3 code/ablation/make_edge_table.py`, then `for c in k{1..6} single_{0..5} drop_{0..5}; do python3 code/ablation/run_config.py $c; done`,
+then `summarize.py`, `stability.py`, `a3_comborank.py`, `disagreement.py`, `make_ablation_numbers.py`, `make_tableS5.py` and `make_ablation_figure.py` in `code/ablation/`.
 LLM endpoints are read from environment variables (for example `NRP_API_KEY`); no keys are stored here.
 
 ## Known limits (also stated in the paper)

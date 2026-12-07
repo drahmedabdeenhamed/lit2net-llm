@@ -58,3 +58,15 @@ docs/explainability-map.md
 docs/combo-no-1-discussion.md
 docs/combo-no-1-discussion.txt
 docs/*.docx
+# Ablation (journal version, 2026-12-06): per-configuration pipeline outputs and the edge table name drug pairs.
+outs_ablation/edges_v2_bits.csv
+outs_ablation/a1_config_outputs.tgz
+outs_ablation/k1/
+outs_ablation/k2/
+outs_ablation/k3/
+outs_ablation/k4/
+outs_ablation/k5/
+outs_ablation/k6/
+outs_ablation/single_*
+outs_ablation/drop_*
+outs_ablation/_scan/

@@ -207,6 +207,20 @@ def g_dictionary():
              dictDistinctDrugs=len(keys), dictTargetNames=len(tn), dictTargetMapped=mapped)
     return {k: (fmt(x), x) for k, x in v.items()}
 
+@group("noise", ["data/reference/fda-noise-items.txt"])
+@meta({
+ "noiseItems": ("non-empty lines of the noise list",
+                ["read the file line by line (the last line has no trailing newline, so `wc -l` undercounts by one)",
+                 "count lines that are not empty"]),
+ "noiseDistinct": ("the same lines, normalized as the cleanup code does (code/cleanup/cleanup_common.norm)",
+                   ["normalize each non-empty line with cleanup_common.norm", "count distinct normalized terms"]),
+})
+def g_noise():
+    sys.path.insert(0, "code/cleanup")
+    from cleanup_common import norm
+    L = [l for l in open("data/reference/fda-noise-items.txt", encoding="utf-8", errors="ignore") if l.strip()]
+    return {"noiseItems": (fmt(len(L)), len(L)), "noiseDistinct": (fmt(len({norm(l) for l in L})), len({norm(l) for l in L}))}
+
 def wilson(k, n, z=1.96):   # as code/cleanup/vote_sample.py
     p = k / n; d = 1 + z*z/n; c = (p + z*z/(2*n)) / d; h = z * math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / d
     return (round(100*(c-h), 1), round(100*(c+h), 1))
@@ -226,6 +240,11 @@ for w, k in (("Drug", "drug"), ("Target", "target")):
     _val[f"val{w}Two"] = (f"fresh sample, kind = {k}", s)
     _val[f"val{w}TwoLo"] = (f"fresh sample, kind = {k}", s[:2] + ["Wilson 95% CI lower bound"])
     _val[f"val{w}TwoHi"] = (f"fresh sample, kind = {k}", s[:2] + ["Wilson 95% CI upper bound"])
+for w, k in (("Drug", "drug"), ("Target", "target")):
+    s = ["take the fresh-sample rows with kind = %s" % k, "drop rows where any judge's vote is 'missing'"]
+    _val[f"val{w}Rated"] = (f"fresh sample votes, kind = {k}", s + ["count the rows"])
+    _val[f"val{w}Unan"] = (f"fresh sample votes, kind = {k}", s + ["count rows where all three votes are the same"])
+    _val[f"val{w}Kappa"] = (f"fresh sample votes, kind = {k}", s + ["Fleiss' kappa over categories yes/no/unsure, 3 raters, two decimals"])
 @group("validation", [VB + "vote_sample_votes.csv", VB + "vote_adjudication.csv", CL + "vote_sample_votes_s2.csv", CL + "vote_adjudication_s2.csv"])
 @meta(_val)
 def g_validation():
@@ -236,6 +255,14 @@ def g_validation():
         a, n = vote_accuracy(CL + "vote_sample_votes_s2.csv", CL + "vote_adjudication_s2.csv", k)
         lo, hi = wilson(a, n)
         out[f"val{w}Two"] = (f"{100*a/n:.1f}", a); out[f"val{w}TwoLo"] = (f"{lo:.1f}", lo); out[f"val{w}TwoHi"] = (f"{hi:.1f}", hi)
+        v = [(r["gpt-oss"], r["glm-5"], r["kimi"]) for r in rows(CL + "vote_sample_votes_s2.csv") if r["kind"] == k]
+        v = [x for x in v if "missing" not in x]; N = len(v)
+        cnt = [{c: x.count(c) for c in ("yes", "no", "unsure")} for x in v]
+        P = sum((sum(m * m for m in c.values()) - 3) / (3 * 2) for c in cnt) / N
+        Pe = sum((sum(c[cat] for c in cnt) / (3 * N)) ** 2 for cat in ("yes", "no", "unsure"))
+        kap = (P - Pe) / (1 - Pe)
+        un = sum(len(set(x)) == 1 for x in v)
+        out[f"val{w}Rated"] = (str(N), N); out[f"val{w}Unan"] = (str(un), un); out[f"val{w}Kappa"] = (f"{kap:.2f}", kap)
     return out
 
 # ================================================================ 4. ER+ pathway (KEGG hsa04915) and its branches
@@ -589,6 +616,70 @@ def g_comborank():
     for c, nm in (("D3_rag", "RS"), ("D4_crossval", "CC")):
         has = col[c] > 0
         out[f"pct{nm}Prec"] = (f"{100*has[truth].mean():.0f}", None); out[f"pct{nm}Rest"] = (f"{100*has[~truth].mean():.0f}", None)
+    return out
+
+# ================================================================ 10. Ablation of the LLM panel (journal version)
+ABL = "outs_ablation"
+ABL_CFG = [f"k{i}" for i in range(1, 7)] + [f"single_{i}" for i in range(6)] + [f"drop_{i}" for i in range(6)]
+@functools.lru_cache(maxsize=None)
+def abl_rank(cfg):
+    """Top-100 pair set and expected precedent hits in the top 100 for one ablation configuration (D1-D4, TR held out)."""
+    import numpy as np
+    from scipy.stats import beta, rankdata
+    R = list(rows(f"{ABL}/{cfg}/comborank/comborank_all_pairs.csv"))
+    col = {d: np.array([float(r[d]) for r in R]) for d in DIMS5}
+    N = len(R); M = np.column_stack([rankdata(-col[d], method="average") for d in DIMS5[:4]]); F = np.sort(M / N, axis=1)
+    rho = np.min(np.column_stack([beta.cdf(F[:, j], j + 1, 4 - j) for j in range(4)]), axis=1)
+    o = np.argsort(rho, kind="stable")[:100]
+    return frozenset(frozenset((R[i]["drug_a"], R[i]["drug_b"])) for i in o), expected_hits(rankdata(rho, method="average"), col["D5_nct"] > 0, 100)
+_ab = [f"for each configuration, read the per-pair evidence scores (columns D1-D5) of its ComboRank output",
+       "rank pairs by robust rank aggregation of D1-D4 (TR held out)", "take the top 100 pairs"]
+@group("ablation", [f"{ABL}/edges_v2_bits.csv"] + [f"{ABL}/{c}/comborank/comborank_all_pairs.csv" for c in ABL_CFG] +
+       [f"{ABL}/{c}/crossvalidation/crossval_summary.json" for c in ("k2", "k6")] + [f"{ABL}/{c}/overlay/overlay_summary.json" for c in ("k2", "k6")] + [CR],
+       note="Configurations were produced by code/ablation/run_config.py; k2 reproduces the published run exactly.")
+@meta({**{f"abl{w}Jac{s}": (f"top-100 sets of the {w.lower()} configurations", _ab + [f"Jaccard index for each of the 15 pairs of {w.lower()} configurations", f"{s.lower()} (%)"])
+          for w in ("Single", "Panel") for s in ("Med", "Min", "Max")},
+       **{f"abl{w}Rec{s}": (f"top-100 sets of the {w.lower()} configurations and of k2", _ab + ["count pairs shared with the k2 (published) top 100", f"{s.lower()}"])
+          for w in ("Single", "Panel") for s in ("Min", "Max")},
+       **{f"abl{w}Prec{s}": (f"{w.lower()} configurations", _ab[:2] + ["expected precedent pairs (TR > 0) in the top 100", f"{s.lower()}, one decimal"])
+          for w in ("Single", "Panel") for s in ("Min", "Max")},
+       "ablKTwoGenes": ("k2 overlay_summary.json, key n_pathway_genes_hit", ["read the value"]),
+       "ablKSixGenes": ("k6 overlay_summary.json, key n_pathway_genes_hit", ["read the value"]),
+       "ablKTwoOR": ("k2 crossval_summary.json, key layer2.odds_ratio", ["read the value", "one decimal"]),
+       "ablKSixOR": ("k6 crossval_summary.json, key layer2.odds_ratio", ["read the value", "one decimal"]),
+       **{f"abl{n}": (f"published ComboRank scores, {d}", ["read the published evidence scores", f"rank by robust rank aggregation of {d}",
+                      "expected precedent pairs in the top 100, one decimal"])
+          for n, d in (("AllFour", "PC, LC, RS, CC"), ("NoPC", "LC, RS, CC"), ("NoLC", "PC, RS, CC"), ("NoRS", "PC, LC, CC"), ("NoCC", "PC, LC, RS"))},
+       **{k: ("column bits of outs_ablation/edges_v2_bits.csv (one row per mapped edge; bit i = model i reported it)", st)
+          for k, st in (("ablEdgesMapped", ["count rows"]),
+                        ("ablPctOneModel", ["count rows with exactly one bit set", "/ all rows x 100, no decimals"]),
+                        ("ablPctAllSix", ["count rows with all six bits set", "/ all rows x 100, no decimals"]),
+                        ("ablPairJacMin", ["for each pair of models, edges with both bits / edges with either bit", "smallest, x 100"]),
+                        ("ablPairJacMax", ["for each pair of models, edges with both bits / edges with either bit", "largest, x 100"]),
+                        ("ablMistralJac", ["edges with both Mistral bits (models 4 and 5) / edges with either", "x 100"]))}})
+def g_ablation():
+    import itertools, statistics, numpy as np
+    _, col = cr_table(); truth = col["D5_nct"] > 0; ref = abl_rank("k2")[0]; out = {}
+    for w, pre in (("Single", "single_"), ("Panel", "drop_")):
+        sets = [abl_rank(f"{pre}{i}")[0] for i in range(6)]
+        J = [len(a & b) / len(a | b) for a, b in itertools.combinations(sets, 2)]
+        for s, v in (("Med", statistics.median(J)), ("Min", min(J)), ("Max", max(J))): out[f"abl{w}Jac{s}"] = (f"{100*v:.0f}", 100 * v)
+        rec = [len(x & ref) for x in sets]; out[f"abl{w}RecMin"] = (str(min(rec)), min(rec)); out[f"abl{w}RecMax"] = (str(max(rec)), max(rec))
+        h = [abl_rank(f"{pre}{i}")[1] for i in range(6)]; out[f"abl{w}PrecMin"] = (f"{min(h):.1f}", min(h)); out[f"abl{w}PrecMax"] = (f"{max(h):.1f}", max(h))
+    for k, nm in (("k2", "Two"), ("k6", "Six")):
+        g = json.load(open(f"{ABL}/{k}/overlay/overlay_summary.json"))["n_pathway_genes_hit"]; o = json.load(open(f"{ABL}/{k}/crossvalidation/crossval_summary.json"))["layer2"]["odds_ratio"]
+        out[f"ablK{nm}Genes"] = (str(g), g); out[f"ablK{nm}OR"] = (f"{o:.1f}", o)
+    cnt = collections.Counter(int(r["bits"]) for r in rows(f"{ABL}/edges_v2_bits.csv")); tot = sum(cnt.values())
+    per = [sum(c for b, c in cnt.items() if b >> i & 1) for i in range(6)]
+    def jac(i, j):
+        both = sum(c for b, c in cnt.items() if b >> i & 1 and b >> j & 1); return both / (per[i] + per[j] - both)
+    J = [jac(i, j) for i, j in itertools.combinations(range(6), 2)]
+    one = sum(c for b, c in cnt.items() if bin(b).count("1") == 1); six = cnt.get(63, 0)
+    out.update(ablEdgesMapped=(fmt(tot), tot), ablPctOneModel=(f"{100*one/tot:.0f}", 100*one/tot), ablPctAllSix=(f"{100*six/tot:.0f}", 100*six/tot),
+               ablPairJacMin=(f"{100*min(J):.0f}", 100*min(J)), ablPairJacMax=(f"{100*max(J):.0f}", 100*max(J)),
+               ablMistralJac=(f"{100*jac(4, 5):.0f}", 100*jac(4, 5)))
+    for n, keep in (("AllFour", DIMS5[:4]), ("NoPC", DIMS5[1:4]), ("NoLC", [DIMS5[0]] + DIMS5[2:4]), ("NoRS", DIMS5[:2] + [DIMS5[3]]), ("NoCC", DIMS5[:3])):
+        h = expected_hits(rank_all(keep)["ComboRank"], truth, 100); out[f"abl{n}"] = (f"{h:.1f}", h)
     return out
 
 # ================================================================ 9. Prior-work search (Research in context)

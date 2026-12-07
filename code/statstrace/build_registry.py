@@ -59,6 +59,18 @@ LABEL_RE = re.compile(
  r"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|step|Step|Variant|Section|layer~|\(\d\)~|\[\d|\{\d\}|\\\\arabic|billion|"
  r"Shot|November|INCLUDE|EXCLUDE|^\s*\d\.|setcounter|SetAlgo|Beta|seed|-\d+[bB]\b|\d[bB]-)")
 
+# Typed-in numbers that appear only in the journal version (manuscript/main.tex, Methods)
+EXTRA_TYPED = [
+ {"value": "641", "line": 241, "where": "Methods (manuscript/main.tex)", "paragraph": 0,
+  "context": "terms on a list of 641 non-drug terms from our earlier work", "kind": "data", "recipe": "noiseItems"},
+ {"value": "585", "line": 241, "where": "Methods (manuscript/main.tex)", "paragraph": 0,
+  "context": "(585 distinct after normalization; for example, radiotherapy)", "kind": "data", "recipe": "noiseDistinct"},
+]
+# Ablation numbers of the journal version (manuscript/numbers_ablation.tex), each recomputed by a recipe of the same name
+if os.path.exists("manuscript/numbers_ablation.json"):
+    EXTRA_TYPED += [{"value": v, "line": 0, "where": "manuscript (numbers_ablation.tex, ablation)", "paragraph": 0, "context": "\\" + k,
+                     "kind": "data", "recipe": k} for k, v in json.load(open("manuscript/numbers_ablation.json")).items()]
+
 def clean(l):
     l = re.sub(r"(?<!\\)%.*", "", l)
     return l
@@ -151,7 +163,7 @@ def main():
         b = os.path.basename(t["file"])[:-4]; cmd, inp, fig = TABLE_FILES[b]; t.update(command=cmd, input=inp)
         if b in SHADOW: t["shadow_out"] = SHADOW[b]
     reg = {"generated": datetime.date.today().isoformat(), "manuscript": TEX, "numbers_file": NUMS,
-           "numbers": numbers, "typed_numbers": typed, "unclassified_numbers": unclassified, "tables": tables,
+           "numbers": numbers, "typed_numbers": typed + EXTRA_TYPED, "unclassified_numbers": unclassified, "tables": tables,
            "out_of_scope": "The LLM extraction itself (six models x the PubMed corpus, and the trial and RAG models) is not rerun; "
                            "reproduction starts from the saved model outputs in outs/ and data/."}
     json.dump(reg, open(OUT, "w"), indent=1, ensure_ascii=False)
