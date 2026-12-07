@@ -144,7 +144,7 @@ These figures, still in the manuscript, have not been traced or rebuilt for the 
 - Figure 5 (ComboRank / RAG). It must be redacted before release.
 - The supplementary figures: ComboRank heatmap, precision–recall, consensus–pathway overview, RAG dual evidence, repurposing lollipop, S1 extraction quality.
 
-The older scripts in this folder (`gen_fig_*.py`, `gen_graphical_abstract_*.py`, `gen_fig3_pathway.py`) are from earlier versions and have not been audited.
+Figure scripts from earlier versions of the paper are not used and are not part of the public release.
 
 ## Before any public release
 
