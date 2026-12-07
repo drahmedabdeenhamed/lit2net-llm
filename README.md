@@ -38,14 +38,38 @@ gunzip -k data/reference/*.gz                            # the scripts read the 
 PubMed query: `(inhibitor*[Title/Abstract]) AND (receptor[Title/Abstract] OR kinase[Title/Abstract] OR enzyme[Title/Abstract])`
 
 ## Running
-Python 3.13; `pip install -r code/viz/requirements.txt` (or `conda env create -f code/statstrace/environment.yml`).
-Pipeline order: literature extraction (`pubmed-*` notebooks, open-weight models served with vLLM) →
-`drug-target-network` → `consensus-network` → `er-pathway-branches` → name mapping and the rest of the
-pipeline via `python3 code/cleanup/run_rerun_v2.py` (overlay, combinations, trial verification, RAG, cross-validation, ranking).
-Then `python3 code/viz/make_numbers.py` and `python3 code/statstrace/statstrace.py --all`.
-Ablation: `python3 code/ablation/make_edge_table.py`, then `for c in k{1..6} single_{0..5} drop_{0..5}; do python3 code/ablation/run_config.py $c; done`,
-then `summarize.py`, `stability.py`, `a3_comborank.py`, `disagreement.py`, `make_ablation_numbers.py`, `make_tableS5.py` and `make_ablation_figure.py` in `code/ablation/`.
+
+**Setup.** Python 3.13:
+```
+pip install -r code/viz/requirements.txt
+# or: conda env create -f code/statstrace/environment.yml
+```
 LLM endpoints are read from environment variables (for example `NRP_API_KEY`); no keys are stored here.
+
+**1. Extract with the LLMs** (open-weight models served with vLLM; needs GPUs)
+Run the `pubmed-*` notebooks, then `drug-target-network` and `consensus-network`.
+
+**2. Pathway branches**
+Run the `er-pathway-branches` notebook.
+
+**3. Rest of the pipeline** (name mapping, overlay, combinations, trial verification, RAG, cross-validation, ranking)
+```
+python3 code/cleanup/run_rerun_v2.py
+```
+
+**4. Numbers and checks**
+```
+python3 code/viz/make_numbers.py
+python3 code/statstrace/statstrace.py --all
+```
+
+**5. Ablation** (optional)
+```
+python3 code/ablation/make_edge_table.py
+for c in k{1..6} single_{0..5} drop_{0..5}; do python3 code/ablation/run_config.py $c; done
+for s in summarize stability a3_comborank disagreement make_ablation_numbers make_tableS5 make_ablation_figure; do python3 code/ablation/$s.py; done
+```
+All commands run from the repository root.
 
 ## Known limits (also stated in the paper)
 - The LLM extraction steps need substantial computing and may not reproduce exactly.
