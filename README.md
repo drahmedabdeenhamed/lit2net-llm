@@ -1,7 +1,7 @@
 # Lit2Net: a panel of large language models turns noisy literature extraction into evidence networks for combinatorial drug repurposing
 
 Code and input data for Hamed AA, Fandy TE, Rocha LM (manuscript under submission).
-The code of the earlier preprint version (https://doi.org/10.64898/2026.09.14.728753) is commit cb8a5fa.
+The code of the earlier preprint version (https://doi.org/10.64898/2026.09.14.728753) is commit 5240f52.
 
 **What is here:** every input the analysis reads, the code of every step, the prompts (P4 and P6), and StatsTrace,
 the tool that recomputes each number and table in the paper.
@@ -92,14 +92,6 @@ All commands run from the repository root.
 ## Known limits (also stated in the paper)
 - The LLM extraction needs substantial computing and may not reproduce exactly.
 - DrugProt precision is a lower bound (13 relation types; abstracts without titles).
-
-## AI assistance
-The authors designed and wrote the analysis pipeline. LeapSpace (Elsevier) assisted with the literature search. Claude (Anthropic),
-through Claude Code, assisted with writing code, which the authors reviewed and ran, for mapping names to ChEBI and HGNC, for checking links
-against DrugProt, PrimeKG and DrugCombDB, for collecting the reported numbers from
-the analysis outputs (including the reproducibility tool StatsTrace), and for rendering the tables and figures, and with assembling
-this repository, as stated in the manuscript's AI use declaration. StatsTrace regenerates every reported number and table from the
-analysis outputs, and the figure scripts in code/viz/ regenerate every figure. The authors take full responsibility for the content.
 
 ## License
 Code and prompts: MIT License (see LICENSE). Third-party data keep their own licenses: ChEBI (CC BY 4.0) and HGNC (free use); the PubMed identifiers are facts, and the records themselves are retrieved by script.
