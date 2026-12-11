@@ -1,7 +1,6 @@
 # Lit2Net: a panel of large language models turns noisy literature extraction into evidence networks for combinatorial drug repurposing
 
 Code and input data for Hamed AA, Fandy TE, Rocha LM (manuscript under submission).
-The code of the earlier preprint version (https://doi.org/10.64898/2026.09.14.728753) is commit 5240f52.
 
 **What is here:** every input the analysis reads, the code of every step, the prompts (P4 and P6), and StatsTrace,
 the tool that recomputes each number and table in the paper.
