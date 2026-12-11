@@ -18,6 +18,7 @@ authors (ahamed4@unl.edu, rocha@binghamton.edu). No file here names a candidate 
 | `code/*.ipynb` | Pipeline notebooks: extraction, consensus network, pathway branches, pathway overlay, candidate pairs (outputs cleared) |
 | `code/cleanup/` | Name mapping to ChEBI and HGNC, and the name and link validation votes |
 | `code/checks/` | Checks against DrugProt, PrimeKG and DrugCombDB; complementary pairs; extraction through any OpenAI-compatible endpoint |
+| `code/agreement/` | Model agreement: the edge table and the counts behind Figure 5a–c |
 | `code/viz/` | Figure and table scripts; `make_numbers.py` writes every number cited in the text |
 | `code/statstrace/` | StatsTrace: recomputes every number and table from the outputs; `--tripod` writes the TRIPOD-LLM checklist |
 | `code/statstrace-reproduce.py` | One command: StatsTrace plus the figure scripts (see below) |
@@ -76,6 +77,7 @@ python3 code/checks/complementary_all.py && python3 code/checks/complementary_al
 **3. Validation**
 ```
 python3 code/checks/drugprot_benchmark.py --score --split development --panel published
+python3 code/agreement/make_edge_table.py && python3 code/agreement/disagreement.py
 python3 code/checks/primekg_agreement.py
 python3 code/checks/drugcombdb_overlap.py --cand outs_v2/contract/contract_pairs.csv --tag contract
 python3 code/checks/drugcombdb_overlap.py --cand outs_v2/combinations_all/complementary_pairs_all.csv --tag all
