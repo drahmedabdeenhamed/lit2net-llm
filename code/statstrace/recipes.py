@@ -695,7 +695,7 @@ def g_prior():
 # ================================================================ 10. journal version: link validation, gates, DrugCombDB (Dec 10, 2026)
 # Each recipe recomputes from the row-level output where one exists (CSV), and otherwise from the counts the
 # check script saved; percentages, Wilson intervals and Fisher's exact tests are recomputed here.
-DPP = "outs_v2/checks/drugprot_development_published.json"
+DPP = "outs_v2/checks/drugprot_development_published.json"; DPN = "outs_v2/checks/drugprot_development_new.json"
 DPG = "outs_v2/checks/drugprot_development_gemma-4-31B.json"
 DPC = "outs_v2/checks/drugprot_development_commercial.json"
 PKC = "outs_v2/checks/primekg_links_consensus.csv"; PKJ = "outs_v2/checks/primekg_agreement.json"
@@ -707,7 +707,7 @@ def _wil(k, n, z=1.959963984540054):
     p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
     return 100 * (c - h), 100 * (c + h)
 _W5 = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
-@group("current_validation", [DPP, DPG, DPC, PKC, PKJ, JDC, JDP, B2S],
+@group("current_validation", [DPP, DPN, DPG, DPC, PKC, PKJ, JDC, JDP, B2S],
        note="DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); "
             "PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script.")
 @meta({**{f"dpPrec{w}": (f"{DPP}: all_relation_classes.mapped, k={k}: tp, fp", ["precision = tp / (tp + fp)", "x 100, one decimal"]) for k, w in _W5.items()},
@@ -717,6 +717,11 @@ _W5 = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
        "dpPredSix": (f"{DPP}: k=6: tp, fp", ["predicted links = tp + fp"]),
        "dpPrecSixLo": (f"{DPP}: k=6", ["Wilson 95% interval of tp / (tp + fp)", "lower bound, one decimal"]),
        "dpPrecSixHi": (f"{DPP}: k=6", ["Wilson 95% interval of tp / (tp + fp)", "upper bound, one decimal"]),
+       "dpNewFoneTwo": (f"{DPN}: k=2: tp, fp, fn", ["F1 = 2PR / (P + R)", "three decimals"]),
+       "dpNewFoneBest": (f"{DPN}: each single model: tp, fp, fn", ["F1 of each model", "largest, three decimals"]),
+       "dpNewPrecTwo": (f"{DPN}: k=2: tp, fp", ["precision = tp / (tp + fp)", "x 100, one decimal"]),
+       "dpNewPrecFive": (f"{DPN}: k=5: tp, fp", ["precision = tp / (tp + fp)", "x 100, one decimal"]),
+       "dpNewEmptyPct": (f"{DPN}: reply_parsing: records, valid_schema", ["share of records without a usable reply, per model", "largest, x 100, no decimals"]),
        "dpFoneLarge": (f"{DPG}: gemma-4-31B", ["F1 from tp, fp, fn", "three decimals"]),
        "dpFoneComMin": (f"{DPC}: each commercial model", ["F1 from tp, fp, fn", "smallest, three decimals"]),
        "dpFoneComMax": (f"{DPC}: each commercial model", ["F1 from tp, fp, fn", "largest, three decimals"]),
@@ -738,6 +743,11 @@ def g_current_validation():
     t6, n6 = dp["k=6"]["tp"], dp["k=6"]["tp"] + dp["k=6"]["fp"]; lo, hi = _wil(t6, n6)
     out.update(dpPredSix=(str(n6), n6), dpPrecSixLo=(f"{lo:.1f}", lo), dpPrecSixHi=(f"{hi:.1f}", hi))
     g = _prf(json.load(open(DPG))["all_relation_classes"]["mapped"]["gemma-4-31B"])[2]; out["dpFoneLarge"] = (f"{g:.3f}", g)
+    dn = json.load(open(DPN)); nm = dn["all_relation_classes"]["mapped"]
+    p, r, f = _prf(nm["k=2"]); out["dpNewFoneTwo"] = (f"{f:.3f}", f); out["dpNewPrecTwo"] = (f"{p:.1f}", p)
+    p5 = _prf(nm["k=5"])[0]; out["dpNewPrecFive"] = (f"{p5:.1f}", p5)
+    b = max(_prf(v)[2] for m, v in nm.items() if not m.startswith("k=")); out["dpNewFoneBest"] = (f"{b:.3f}", b)
+    e = max(100 * (v["records"] - v["valid_schema"]) / v["records"] for v in dn["reply_parsing"].values()); out["dpNewEmptyPct"] = (f"{e:.0f}", e)
     c = [_prf(v)[2] for m, v in json.load(open(DPC))["all_relation_classes"]["mapped"].items() if not m.startswith("k=")]
     out["dpFoneComMin"] = (f"{min(c):.3f}", min(c)); out["dpFoneComMax"] = (f"{max(c):.3f}", max(c))
     T = [r for r in rows(PKC) if r["testable"] == "True"]; h = sum(r["in_primekg"] == "True" for r in T)
@@ -758,7 +768,7 @@ FDA = "outs_v2/cleanup/drug_fda_flags.csv"; CSUM = "outs_v2/contract/contract_su
 CALL = "outs_v2/combinations_all/stats.json"
 _GW = (("One", 1), ("Two", 2), ("Three", 3))
 @group("current_gates", [TRI, PKP, FDA, CSUM, CPAIRS, CALL],
-       note="Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the "
+       note="Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the "
             "contract run (contract_summary.json) and its pair list.")
 @meta({**{f"gate{w}Links": (f"{TRI} after gate {i}", [["model_count = 6"], ["and (drug, target) curated in " + PKP], ["and drug FDA-approved in " + FDA]][i - 1] + ["count distinct (drug, target)"]) for w, i in _GW},
        **{f"gate{w}Drugs": (f"{TRI} after gate {i}", ["as for the links", "count distinct drugs"]) for w, i in _GW},

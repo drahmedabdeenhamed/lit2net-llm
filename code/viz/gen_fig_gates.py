@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure: the testable-combination gates (COMBO_CONTRACT.md) as a flow diagram, in the style of a PRISMA chart.
+"""Figure: the testable-combination gates (pre-specified selection protocol, Methods) as a flow diagram, in the style of a PRISMA chart.
 One box per step with what remains, and a side box with what each gate removes. Every count is read from the
 output files at run time, never typed in:
   outs_v2/overlay/overlay_triples.csv, outs_v2/checks/primekg_links_pathway.csv, outs_v2/cleanup/drug_fda_flags.csv,

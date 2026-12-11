@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 1 (Lit2Net workflow): a few large colored blocks around one main flow.
 Hand-drawn schematic, no data files. Dec 9, 2026: ranking, trial and RAG routes removed; the testable-combination
-gates (COMBO_CONTRACT.md) added. Numbers are read from manuscript/numbers.tex (Dec 10, 2026).
+gates (pre-specified selection protocol, Methods) added. Numbers are read from manuscript/numbers.tex (Dec 10, 2026).
 Sized for an upright page: the canvas is 1400 px wide and is printed 6.5 in wide, so 1 px = 0.334 pt;
 no text is smaller than 15 px (5 pt). Text widths are measured with the Inter font files, and the script stops
 if any text would not fit its box. Needs Inter (and Pillow for measuring).

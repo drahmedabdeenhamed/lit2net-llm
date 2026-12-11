@@ -1701,6 +1701,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1739,6 +1740,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1777,6 +1779,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1815,6 +1818,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1868,6 +1872,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1880,6 +1885,176 @@
     "process": [
      "F1 = 2PR / (P + R)",
      "three decimals"
+    ],
+    "note": "DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script."
+   },
+   "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
+  },
+  {
+   "id": "dpNewEmptyPct",
+   "type": "macro",
+   "value": "25",
+   "locations": [
+    {
+     "line": 128,
+     "where": "Results / Model agreement turns disagreeing LLMs into a validated evidence network",
+     "paragraph": 4
+    }
+   ],
+   "in_manuscript": true,
+   "status": "recipe",
+   "recipe": {
+    "files": [
+     "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
+     "outs_v2/checks/drugprot_development_gemma-4-31B.json",
+     "outs_v2/checks/drugprot_development_commercial.json",
+     "outs_v2/checks/primekg_links_consensus.csv",
+     "outs_v2/checks/primekg_agreement.json",
+     "outs_v2/cleanup/edge_vote_summary_consensus.json",
+     "outs_v2/cleanup/edge_vote_summary_pathway.json",
+     "outs_v2/cleanup/b2_summary.json"
+    ],
+    "part": "outs_v2/checks/drugprot_development_new.json: reply_parsing: records, valid_schema",
+    "process": [
+     "share of records without a usable reply, per model",
+     "largest, x 100, no decimals"
+    ],
+    "note": "DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script."
+   },
+   "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
+  },
+  {
+   "id": "dpNewFoneBest",
+   "type": "macro",
+   "value": "0.187",
+   "locations": [
+    {
+     "line": 128,
+     "where": "Results / Model agreement turns disagreeing LLMs into a validated evidence network",
+     "paragraph": 4
+    }
+   ],
+   "in_manuscript": true,
+   "status": "recipe",
+   "recipe": {
+    "files": [
+     "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
+     "outs_v2/checks/drugprot_development_gemma-4-31B.json",
+     "outs_v2/checks/drugprot_development_commercial.json",
+     "outs_v2/checks/primekg_links_consensus.csv",
+     "outs_v2/checks/primekg_agreement.json",
+     "outs_v2/cleanup/edge_vote_summary_consensus.json",
+     "outs_v2/cleanup/edge_vote_summary_pathway.json",
+     "outs_v2/cleanup/b2_summary.json"
+    ],
+    "part": "outs_v2/checks/drugprot_development_new.json: each single model: tp, fp, fn",
+    "process": [
+     "F1 of each model",
+     "largest, three decimals"
+    ],
+    "note": "DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script."
+   },
+   "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
+  },
+  {
+   "id": "dpNewFoneTwo",
+   "type": "macro",
+   "value": "0.213",
+   "locations": [
+    {
+     "line": 128,
+     "where": "Results / Model agreement turns disagreeing LLMs into a validated evidence network",
+     "paragraph": 4
+    }
+   ],
+   "in_manuscript": true,
+   "status": "recipe",
+   "recipe": {
+    "files": [
+     "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
+     "outs_v2/checks/drugprot_development_gemma-4-31B.json",
+     "outs_v2/checks/drugprot_development_commercial.json",
+     "outs_v2/checks/primekg_links_consensus.csv",
+     "outs_v2/checks/primekg_agreement.json",
+     "outs_v2/cleanup/edge_vote_summary_consensus.json",
+     "outs_v2/cleanup/edge_vote_summary_pathway.json",
+     "outs_v2/cleanup/b2_summary.json"
+    ],
+    "part": "outs_v2/checks/drugprot_development_new.json: k=2: tp, fp, fn",
+    "process": [
+     "F1 = 2PR / (P + R)",
+     "three decimals"
+    ],
+    "note": "DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script."
+   },
+   "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
+  },
+  {
+   "id": "dpNewPrecFive",
+   "type": "macro",
+   "value": "52.0",
+   "locations": [
+    {
+     "line": 128,
+     "where": "Results / Model agreement turns disagreeing LLMs into a validated evidence network",
+     "paragraph": 4
+    }
+   ],
+   "in_manuscript": true,
+   "status": "recipe",
+   "recipe": {
+    "files": [
+     "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
+     "outs_v2/checks/drugprot_development_gemma-4-31B.json",
+     "outs_v2/checks/drugprot_development_commercial.json",
+     "outs_v2/checks/primekg_links_consensus.csv",
+     "outs_v2/checks/primekg_agreement.json",
+     "outs_v2/cleanup/edge_vote_summary_consensus.json",
+     "outs_v2/cleanup/edge_vote_summary_pathway.json",
+     "outs_v2/cleanup/b2_summary.json"
+    ],
+    "part": "outs_v2/checks/drugprot_development_new.json: k=5: tp, fp",
+    "process": [
+     "precision = tp / (tp + fp)",
+     "x 100, one decimal"
+    ],
+    "note": "DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script."
+   },
+   "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
+  },
+  {
+   "id": "dpNewPrecTwo",
+   "type": "macro",
+   "value": "34.3",
+   "locations": [
+    {
+     "line": 128,
+     "where": "Results / Model agreement turns disagreeing LLMs into a validated evidence network",
+     "paragraph": 4
+    }
+   ],
+   "in_manuscript": true,
+   "status": "recipe",
+   "recipe": {
+    "files": [
+     "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
+     "outs_v2/checks/drugprot_development_gemma-4-31B.json",
+     "outs_v2/checks/drugprot_development_commercial.json",
+     "outs_v2/checks/primekg_links_consensus.csv",
+     "outs_v2/checks/primekg_agreement.json",
+     "outs_v2/cleanup/edge_vote_summary_consensus.json",
+     "outs_v2/cleanup/edge_vote_summary_pathway.json",
+     "outs_v2/cleanup/b2_summary.json"
+    ],
+    "part": "outs_v2/checks/drugprot_development_new.json: k=2: tp, fp",
+    "process": [
+     "precision = tp / (tp + fp)",
+     "x 100, one decimal"
     ],
     "note": "DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script."
    },
@@ -1911,6 +2086,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1944,6 +2120,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -1977,6 +2154,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2010,6 +2188,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2043,6 +2222,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2076,6 +2256,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2119,6 +2300,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2152,6 +2334,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2184,6 +2367,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2376,7 +2560,7 @@
      "n drugs",
      "n (n - 1) / 2"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2406,7 +2590,7 @@
     "process": [
      "read the value"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2437,7 +2621,7 @@
      "as for the links",
      "count distinct drugs"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2468,7 +2652,7 @@
      "model_count = 6",
      "count distinct (drug, target)"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2509,7 +2693,7 @@
      "as for the links",
      "count distinct drugs"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2533,7 +2717,7 @@
     "process": [
      "distinct drugs minus one"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2569,7 +2753,7 @@
      "and drug FDA-approved in outs_v2/cleanup/drug_fda_flags.csv",
      "count distinct (drug, target)"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2600,7 +2784,7 @@
      "as for the links",
      "count distinct drugs"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2631,7 +2815,7 @@
      "and (drug, target) curated in outs_v2/checks/primekg_links_pathway.csv",
      "count distinct (drug, target)"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -2717,6 +2901,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2750,6 +2935,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2783,6 +2969,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2825,6 +3012,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2857,6 +3045,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2890,6 +3079,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2923,6 +3113,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -2960,6 +3151,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -3992,6 +4184,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -4977,7 +5170,7 @@
     "process": [
      "count rows"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -6261,7 +6454,7 @@
      "testable pairs / all complementary pairs x 100",
      "two decimals"
     ],
-    "note": "Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
+    "note": "Gates of the pre-specified selection protocol (Methods), counted again from the overlay links; gate 4 (complementarity) is read from the contract run (contract_summary.json) and its pair list."
    },
    "paper_script": "OUTS=outs_v2 NUMBERS_OUT=manuscript/numbers python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"
   },
@@ -6324,6 +6517,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -6367,6 +6561,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -6410,6 +6605,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -6453,6 +6649,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",
@@ -6486,6 +6683,7 @@
    "recipe": {
     "files": [
      "outs_v2/checks/drugprot_development_published.json",
+     "outs_v2/checks/drugprot_development_new.json",
      "outs_v2/checks/drugprot_development_gemma-4-31B.json",
      "outs_v2/checks/drugprot_development_commercial.json",
      "outs_v2/checks/primekg_links_consensus.csv",

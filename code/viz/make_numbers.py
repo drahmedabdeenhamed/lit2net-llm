@@ -247,6 +247,14 @@ if not missing(*_CURRENT):
     _g = json.load(open(_CURRENT[1]))["all_relation_classes"]["mapped"]["gemma-4-31B"]["f1"]; put("dpFoneLarge", f"{_g:.3f}", _g)
     _c = [v["f1"] for m, v in json.load(open(_CURRENT[2]))["all_relation_classes"]["mapped"].items() if not m.startswith("k=")]
     put("dpFoneComMin", f"{min(_c):.3f}", min(_c)); put("dpFoneComMax", f"{max(_c):.3f}", max(_c))
+    # DrugProt, newer open panel (drugprot_benchmark.py --panel new)
+    _dn = json.load(open("outs_v2/checks/drugprot_development_new.json")); _nm = _dn["all_relation_classes"]["mapped"]
+    put("dpNewFoneTwo", f"{_nm['k=2']['f1']:.3f}", _nm["k=2"]["f1"])
+    _b = max(v["f1"] for k_, v in _nm.items() if not k_.startswith("k=")); put("dpNewFoneBest", f"{_b:.3f}", _b)
+    put("dpNewPrecTwo", f"{_nm['k=2']['precision_pct']:.1f}", _nm["k=2"]["precision_pct"])
+    put("dpNewPrecFive", f"{_nm['k=5']['precision_pct']:.1f}", _nm["k=5"]["precision_pct"])
+    _e = max(100 * (r["records"] - r["valid_schema"]) / r["records"] for r in _dn["reply_parsing"].values())
+    put("dpNewEmptyPct", f"{_e:.0f}", _e)
     # PrimeKG v2 (code/checks/primekg_agreement.py)
     pk = json.load(open(_CURRENT[3]))["consensus"]
     put("pkTestable", fmt(pk["testable"]), pk["testable"]); put("pkPct", pct(pk["in_primekg"], pk["testable"]), pk["in_primekg"] / pk["testable"])

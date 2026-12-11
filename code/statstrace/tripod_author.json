@@ -11,10 +11,11 @@
   "18",
   "2g"
  ],
- "_decisions": "2026-12-06: author confirmed items 6b, 11, 16c, 18, 2g as not applicable (models used as released; no tuning, updating or patient data). 2026-12-06: GPU type for the February 2026 Google Cloud runs not recorded; the V100 applies only to the April 2025 Explorer RAG run. 2026-12-06: author chose not to name the models in the abstract (item 2f). 2026-12-06: author chose not to add the publication-year range (item 5c); approved fixes for 6a, 7d, 19f. 2026-12-06: author approved the 9b statement and the TRIPOD-LLM Methods sentence. 2026-12-10: RAG and trial runs removed from the paper; their compute and prompt statements dropped (trial prompts P1-P3 no longer used). 2026-12-10: author confirmed the compute statement for the benchmark and judge runs; 2f reason no longer cites a word limit; author asked to restore sentences for 7d (judge agreement) and 19f (expertise).",
+ "_decisions": "2026-12-06: author confirmed items 6b, 11, 16c, 18, 2g as not applicable (models used as released; no tuning, updating or patient data). 2026-12-06: GPU type for the February 2026 Google Cloud runs not recorded; the V100 applies only to the April 2025 Explorer RAG run. 2026-12-06: author chose not to name the models in the abstract (item 2f). 2026-12-06: author chose not to add the publication-year range (item 5c); approved fixes for 6a, 7d, 19f. 2026-12-06: author approved the 9b statement and the TRIPOD-LLM Methods sentence. 2026-12-10: RAG and trial runs removed from the paper; their compute and prompt statements dropped (trial prompts P1-P3 no longer used). 2026-12-10: author confirmed the compute statement for the benchmark and judge runs; 2f reason no longer cites a word limit; author asked to restore sentences for 7d (judge agreement) and 19f (expertise). 2026-12-10: author chose not to state broader implications in the abstract (item 2k), because of abstract length.",
  "gap_reasons": {
   "2f": "models are named in Methods; the abstract names the panel only",
-  "5c": "publication-year range not reported (author decision)"
+  "5c": "publication-year range not reported (author decision)",
+  "2k": "not reported: abstract length (author decision)"
  },
  "compute_benchmark": "The DrugProt benchmark (December 2026) ran locally on a MacBook Pro with Ollama; the commercial models were run through their command-line tools; the judge LLMs were served on the National Research Platform."
 }

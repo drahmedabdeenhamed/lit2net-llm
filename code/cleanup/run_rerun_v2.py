@@ -10,7 +10,7 @@ Steps (each reads the previous step's outputs):
   crossval      code/pipeline-crossvalidation.ipynb
   comborank     code/comborank.ipynb
 Extra step, run only when named with --only (it never changes the steps above):
-  contract      the testable-combination contract (COMBO_CONTRACT.md), applied as the last filter, with no top-N
+  contract      the pre-specified selection protocol (Methods), applied as the last filter, with no top-N
                 drug cutoff (Lit2Net does not rank). Two runs of the same combination notebook:
                   A  on the links that pass the contract: reported by all six models (K = 6), curated in PrimeKG,
                      FDA-approved drugs; gives the pairs complementary on those links;
@@ -138,7 +138,7 @@ def run(step, log, dry=False):
     print(msg, flush=True); log.write(msg + "\n"); log.flush()
 # ================================================================ testable-combination contract (last filter)
 def run_contract(log, ks=(6, 4)):
-    """COMBO_CONTRACT.md: K = 6, PrimeKG-curated links, FDA-approved drugs, same complementarity rule, no cutoff;
+    """Pre-specified selection protocol (Methods): K = 6, PrimeKG-curated links, FDA-approved drugs, same complementarity rule, no cutoff;
     K = 4 only if K = 6 gives no pairs. Prints counts only, never drug names."""
     import csv, random
     O = os.path.join(ROOT, "outs_v2/contract"); os.makedirs(O, exist_ok=True)
@@ -147,7 +147,7 @@ def run_contract(log, ks=(6, 4)):
     pk = {(r["drug"], r["target"]) for r in csv.DictReader(open(os.path.join(ROOT, "outs_v2/checks/primekg_links_pathway.csv"),
           encoding="utf-8")) if r["in_primekg"] == "True"}
     trip = list(csv.DictReader(open(os.path.join(ROOT, "outs_v2/overlay/overlay_triples.csv"), encoding="utf-8")))
-    summ = {"contract": "COMBO_CONTRACT.md", "date": time.strftime("%F"),
+    summ = {"contract": "pre-specified selection protocol (Methods)", "date": time.strftime("%F"),
             "pathway_links": len({(r["drug"], r["target"]) for r in trip}), "drugs_with_pathway_links": len({r["drug"] for r in trip})}
     def combos(rows, tag, k):
         tf = os.path.join(O, f"triples_{tag}.csv")
