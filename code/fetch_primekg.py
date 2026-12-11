@@ -14,7 +14,8 @@ FILES = [("edges.csv", "https://dataverse.harvard.edu/api/access/datafile/618061
 bad = 0
 for name, url, md5 in FILES:
     p = os.path.join(D, name); h = hashlib.md5()
-    with urllib.request.urlopen(url, timeout=600) as r, open(p, "wb") as f:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})   # Dataverse refuses the default Python agent (403)
+    with urllib.request.urlopen(req, timeout=600) as r, open(p, "wb") as f:
         for chunk in iter(lambda: r.read(1 << 20), b""): f.write(chunk); h.update(chunk)
     ok = h.hexdigest() == md5; bad += not ok
     print(f"{name}: MD5 {'matches the paper' if ok else 'DIFFERS from the paper (' + h.hexdigest() + '); UniChem updates its map over time'}")
