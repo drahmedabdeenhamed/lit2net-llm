@@ -1,5 +1,6 @@
 outs/
 outs_v2/
+statstrace-reproduced/
 docs/
 *.pkl
 *.medline

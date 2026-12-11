@@ -6,6 +6,12 @@ import json, math
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, networkx as nx, numpy as np
 from matplotlib.colors import LinearSegmentedColormap
+import os, sys
+if os.environ.get("PYTHONHASHSEED") != "0":   # set order decides label placement; fix it so every run draws the same figure
+    os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
+from matplotlib import font_manager as _fm
+for _f in _fm.findSystemFonts():
+    if 'Inter' in os.path.basename(_f): _fm.fontManager.addfont(_f)
 # start from matplotlib defaults so a local matplotlibrc cannot change the output
 import matplotlib as _m; _m.rcdefaults()
 plt.rcParams.update({"font.family":"Inter","figure.dpi":100,"text.hinting":"default","font.size":7,"axes.linewidth":0.6,"xtick.major.width":0.6,
@@ -21,7 +27,7 @@ fig=plt.figure(figsize=(7.2,5.3))
 gs=fig.add_gridspec(2,2,left=0.02,right=0.975,top=0.835,bottom=0.10,hspace=0.44,wspace=0.30,width_ratios=[1.25,1])
 
 # a: pathway network
-sub=fig.add_gridspec(2,1,left=0.01,right=0.50,top=0.925,bottom=0.10,height_ratios=[1,0.07],hspace=0.06)  # left column runs higher than b/c
+sub=fig.add_gridspec(2,1,left=0.01,right=0.465,top=0.925,bottom=0.10,height_ratios=[1,0.07],hspace=0.06)  # left column runs higher than b/c
 ax=fig.add_subplot(sub[0]); ax.axis("off")
 G=nx.DiGraph(); G.add_nodes_from(n["id"] for n in d["nodes"]); G.add_edges_from(tuple(e) for e in d["edges"])
 pos={k:tuple(v) for k,v in d["layout"].items()}  # Graphviz neato coordinates stored by derive_fig3_data.py
@@ -49,6 +55,7 @@ for n,(x,y) in pos.items():
             fontweight="bold" if k>=100 else "normal",ha="center",va="center"))
 ax.set_xlim(-0.04,1.04); ax.set_ylim(-0.04,1.04)
 from adjustText import adjust_text
+import random; random.seed(20261210); np.random.seed(20261210)   # adjustText nudges labels at random; a fixed seed makes the figure reproducible
 adjust_text(texts,x=pts_x,y=pts_y,ax=ax,expand=(1.25,1.5),force_text=(0.4,0.6),force_static=(0.3,0.5),
             arrowprops=dict(arrowstyle="-",color="#9a9993",lw=0.4),
             iter_lim=1000)  # fixed iteration count; adjustText's default 1-second time limit makes results depend on CPU speed
@@ -76,7 +83,7 @@ for i in range(len(order)):
     for j in range(len(arms)):
         v=V[i][j]
         ax.text(j,i,f"{v}" if v else "–",ha="center",va="center",fontsize=6.4,color="white" if M[i,j]>0.6 else (INK if v else GRAY))
-ax.set_xticks(range(len(arms))); ax.set_xticklabels([f"{a.replace('/','/\n')}\n(n={tot[a]})" for a in arms],fontsize=6.0,rotation=0)
+ax.set_xticks(range(len(arms))); ax.set_xticklabels([a.replace('/','/\n')+f"\n(n={tot[a]})" for a in arms],fontsize=6.0,rotation=0)
 ax.set_yticks(range(len(order))); ax.set_yticklabels([o[1] for o in order],fontsize=7)
 ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]
 ax.xaxis.tick_top()
@@ -110,4 +117,5 @@ lg.set_position([p.x0,yc-0.32*p.height,p.width,p.height])
 # panel b title level with panel a's title
 bx=axb.get_position().x0
 fig.text(bx-0.035,0.948,"b",fontsize=9,fontweight="bold",va="bottom"); fig.text(bx-0.015,0.948,("Branches reached per arm, top ten drugs" if len(d["drug_labels"])==10 else "Branches reached per arm, broadest drugs (ties included)"),fontsize=7.5,fontweight="bold",va="bottom",color=INK)
-fig.savefig("fig3_pathway_v3.pdf"); fig.savefig("fig3_pathway_v3.png",dpi=220)
+_o=sys.argv[2] if len(sys.argv)>2 else "fig3_pathway_v3"   # python3 code/viz/gen_fig3_pathway_v3.py outs_v2/overlay/fig3_data.json manuscript/figures/fig3_pathway
+fig.savefig(_o+".pdf"); fig.savefig(_o+".png",dpi=220)

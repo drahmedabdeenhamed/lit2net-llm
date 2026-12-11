@@ -10,9 +10,14 @@ import datetime, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recipes
 
-TEX = "manuscript/main.tex"
-NUMS = "manuscript/numbers.tex"
-OUT = "code/statstrace/registry.json"
+# Which paper: STATSTRACE_PAPER=manuscript (default: the current manuscript, in manuscript/) or earlier (the earlier version)
+PAPER = os.environ.get("STATSTRACE_PAPER", "manuscript")
+os.environ["STATSTRACE_PAPER"] = PAPER
+if PAPER == "manuscript":
+    TEX, NUMS, OUT, TDIR = "manuscript/main.tex", "manuscript/numbers.tex", "code/statstrace/registry.json", "manuscript/tables"
+else:
+    TEX, NUMS, OUT, TDIR = ("manuscript/main.tex", "manuscript/numbers.tex",
+                            "code/statstrace/registry.json", "manuscript/tables")
 V = "code/viz/"
 
 # ------------------------------------------------------------------ tables and figures (name -> how it is built)
@@ -28,6 +33,11 @@ TABLE_FILES = {   # LaTeX file -> (generator command, input data, figure whose d
  "tableS4_arms":       (f"python3 {V}gen_tableS4.py outs/er_branches/er_branches_all.csv outs/er_branches/er_pathway_summary.json {{out}}", "outs/er_branches/er_branches_all.csv, outs/er_branches/er_pathway_summary.json", None),
  "tableS4_validation": (f"python3 {V}gen_tableS4_validation.py {{out}}", "outs_v2_valfix-before/cleanup/vote_*, outs_v2/cleanup/vote_*_s2", None),
 }
+if PAPER == "manuscript":   # main tables of the current version (trials and ranking removed; pairs over all drugs)
+    TABLE_FILES.update({
+     "table1_evidence": (f"python3 {V}gen_table1.py outs/networks/fig2_data.json {{out}}", "outs/networks/fig2_data.json", "Figure 5"),
+     "table3_pairs":    (f"python3 {V}gen_table3.py outs_v2/combinations_all/stats.json {{out}}", "outs_v2/combinations_all/stats.json", "Figure 3")})
+    TABLE_FILES["table2_pathway"] = TABLE_FILES["table2_pathway"][:2] + ("Figure 2",)
 # ------------------------------------------------------------------ typed-in numbers: (regex around the number, kind, recipe id or reason)
 # kinds: data (recomputed by the recipe), parameter (a setting of the method), manual (a reading or search step),
 #        label (not a quantity: model names, versions, dates, seeds, grant numbers, numbering)
@@ -54,6 +64,26 @@ TYPED = [
  (r"\(2 to 32 billion", "label", "model sizes"), (r"compound 4", "label", "example label quoted from a paper"),
  (r"\$= 2\$", "parameter", "minimum number of agreeing models (MIN_MODEL_COUNT)"),
 ]
+if PAPER == "manuscript":   # typed-in numbers of the journal version (Dec 10, 2026)
+    TYPED += [
+     (r"found 90 articles", "data", "prior:A"),
+     (r"list of 641 non-drug", "data", "noiseItems"), (r"\(585 distinct", "data", "noiseDistinct"),
+     (r"about 7\\?% of gold", "data", "dpTitleOnly"),
+     (r"premise is threefold|\(\d\) (agreement|these links|a selection)", "label", "numbering of the premises"),
+     (r"[Gg]ate~?\d,?|gates \d--\d|DrugsLess / 2", "label", "gate numbering; pairs counted once"),
+     (r"\$k=\d\$", "parameter", "gate agreement threshold (6, with 4 as the pre-specified fallback)"),
+     (r"\\!1", "label", "at least one graph"),
+     (r"release 2019\.05\.31", "label", "database release"),
+     (r"contains 750 abstracts|split, 750 abstracts", "parameter", "size of the DrugProt development split"),
+     (r"4-bit|temperature 0,?|8,192-token", "parameter", "settings of the local benchmark run"),
+     (r"(Haiku|Sonnet|Opus) 5\.5|CLI [\d.]+;?|GPT-6", "label", "model and tool versions"),
+     (r"only 13 relation", "label", "number of relation types defined by DrugProt"),
+     (r"from 20 target|median of 20 target", "parameter", "number of shuffling runs"),
+     (r"sampled 200 consensus|and 200 pathway", "parameter", "review sample size"),
+     (r"within 0--100", "label", "range of a percentage"),
+     (r"from 0 \(chance level\)|to 1 \(perfect agreement", "label", "range of Fleiss' kappa"),
+     (r"set of 10,000 ER", "parameter", "size of the separate RAG corpus (PubMed export limit); no StatsTrace recipe"),
+     (r"ChEBI release 257,?", "parameter", "ChEBI release used for name mapping")]
 LABEL_RE = re.compile(
  r"(Llama|Qwen|Gemma|Mistral|Phi|gpt-oss|GLM|Kimi|Aya|claude|Python|SciPy|pandas|NetworkX|RDKit|doi|awards?|NY 13902|TX 79905|"
  r"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|step|Step|Variant|Section|layer~|\(\d\)~|\[\d|\{\d\}|\\\\arabic|billion|"
@@ -115,7 +145,7 @@ def main():
         r = recipes.RECIPES.get(mac)
         numbers.append({"id": mac, "type": "macro", "value": v, "locations": used.get(mac, []), "in_manuscript": mac in used,
                         "status": "recipe" if r else "no recipe", "recipe": r and {k: r[k] for k in ("files", "part", "process", "note")},
-                        "paper_script": "OUTS=outs_v2 python3 code/viz/make_numbers.py (writes manuscript/numbers.tex)"})
+                        "paper_script": f"OUTS=outs_v2 NUMBERS_OUT={NUMS[:-4]} python3 code/viz/make_numbers.py (writes {NUMS})"})
     # typed-in numbers
     typed = []; unclassified = []
     s1_cols = ["drugs", "targets", "edges", "outdeg", "indeg"]; s1_models = {m[0]: m[0] for m in recipes.MODELS}
@@ -157,8 +187,8 @@ def main():
         m = re.search(r"\\input\{tables/(\w+)\}", clean(l))
         if m: tl.append(m.group(1))
     main_t = [t for t in tl if not t.startswith("tableS")]; supp_t = [t for t in tl if t.startswith("tableS")]
-    for k, t in enumerate(main_t, 1): tables.append({"name": f"Table {k}", "file": f"manuscript/tables/{t}.tex"})
-    for k, t in enumerate(supp_t, 1): tables.append({"name": f"Table S{k}", "file": f"manuscript/tables/{t}.tex"})
+    for k, t in enumerate(main_t, 1): tables.append({"name": f"Table {k}", "file": f"{TDIR}/{t}.tex"})
+    for k, t in enumerate(supp_t, 1): tables.append({"name": f"Table S{k}", "file": f"{TDIR}/{t}.tex"})
     for t in tables:
         b = os.path.basename(t["file"])[:-4]; cmd, inp, fig = TABLE_FILES[b]; t.update(command=cmd, input=inp)
         if b in SHADOW: t["shadow_out"] = SHADOW[b]

@@ -1,0 +1,10 @@
+DrugCombDB (Liu H et al., Nucleic Acids Res 2020;48:D871-D881, doi:10.1093/nar/gkz1007), release 2019.05.31,
+licence CC BY-NC 4.0. Download these six files from http://drugcombdb.denglab.org/ (download page) into this folder.
+The site names the second file "Syner&Antag_voting.csv"; save it with "-" in place of "&".
+Check:  md5sum -c FILES.txt   (on a Mac:  md5 -r *.csv *.xlsx)
+6ce65332fb52c64fc9ff34488960889c  drugcombs_scored.csv
+02c2d9f5bffa638927f429935cf775c2  Syner-Antag_voting.csv
+a679009d1fe34588b390ee8f6988ad6b  drug_chemical_info.csv
+2d02b219831cb6d051dc3d26dadeb2e7  SynDrugComb_fda.xlsx
+933014bb6bbc178af7b733e344fdcf74  SynDrugComb_textmining.xlsx
+f7a176df353430840d92efea8f249c81  SynDrugComb_external.xlsx

@@ -1,0 +1,350 @@
+link,drug,target,pmid,glm-5,deepseek-v4-flash,gemma,qwen3-small,majority,agreement
+0,1-(5-isoquinolinesulfonyl)-2-methylpiperazine,PRKCD (protein kinase C delta),11558579,yes,yes,yes,yes,supported,unanimous
+1,segesterone,PGR (progesterone receptor),39778790,yes,yes,yes,yes,supported,unanimous
+2,mln4924,BCL2 (BCL2 apoptosis regulator),26807316,yes,yes,yes,yes,supported,unanimous
+2,mln4924,BCL2 (BCL2 apoptosis regulator),33073261,yes,yes,yes,yes,supported,unanimous
+2,mln4924,BCL2 (BCL2 apoptosis regulator),26045051,no,no,no,no,not supported,unanimous
+3,gsk690693,AKT3 (AKT serine/threonine kinase 3),18800763,yes,yes,yes,yes,supported,unanimous
+3,gsk690693,AKT3 (AKT serine/threonine kinase 3),35639300,yes,yes,yes,yes,supported,unanimous
+4,epoxomicin,GPER1 (G protein-coupled estrogen receptor 1),23554355,yes,yes,yes,yes,supported,unanimous
+5,cinnamaldehyde,EGFR (epidermal growth factor receptor),26854449,yes,yes,yes,yes,supported,unanimous
+6,pd173955,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",10373450,yes,yes,yes,yes,supported,unanimous
+6,pd173955,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",31620229,yes,yes,yes,yes,supported,unanimous
+6,pd173955,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",23850990,yes,yes,yes,yes,supported,unanimous
+7,viniferal,BCL2 (BCL2 apoptosis regulator),38785392,yes,yes,yes,yes,supported,unanimous
+8,theasinensin a,EGFR (epidermal growth factor receptor),37762316,yes,yes,yes,yes,supported,unanimous
+9,verbascoside,EGFR (epidermal growth factor receptor),33768139,yes,yes,yes,yes,supported,unanimous
+9,verbascoside,EGFR (epidermal growth factor receptor),10652790,yes,yes,yes,yes,supported,unanimous
+9,verbascoside,EGFR (epidermal growth factor receptor),21967610,yes,yes,yes,yes,supported,unanimous
+10,e3-17-s,PGR (progesterone receptor),3595675,yes,yes,yes,yes,supported,unanimous
+11,gm-csf,RARA (retinoic acid receptor alpha),15339853,yes,yes,yes,yes,supported,unanimous
+12,progesterone,GPER1 (G protein-coupled estrogen receptor 1),27369115,yes,no,no,no,not supported,adjudicate
+12,progesterone,GPER1 (G protein-coupled estrogen receptor 1),12027886,yes,yes,yes,yes,supported,unanimous
+12,progesterone,GPER1 (G protein-coupled estrogen receptor 1),12193550,yes,yes,yes,yes,supported,unanimous
+13,epitinib,EGFR (epidermal growth factor receptor),35654732,yes,yes,yes,yes,supported,unanimous
+14,rotenone,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",25827955,yes,yes,yes,yes,supported,unanimous
+15,nicotinamide,BCL2 (BCL2 apoptosis regulator),12782109,no,yes,no,no,not supported,adjudicate
+15,nicotinamide,BCL2 (BCL2 apoptosis regulator),24151909,yes,yes,yes,yes,supported,unanimous
+16,pentoxifylline,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",22716212,yes,yes,yes,yes,supported,unanimous
+17,retinoic acid,OPRM1 (opioid receptor mu 1),8133263,yes,yes,yes,yes,supported,unanimous
+17,retinoic acid,OPRM1 (opioid receptor mu 1),9219948,yes,yes,yes,yes,supported,unanimous
+18,dibutyryl camp,ESR1 (estrogen receptor 1),3695480,yes,yes,yes,yes,supported,unanimous
+19,ginsenoside rg1,GPER1 (G protein-coupled estrogen receptor 1),31787867,yes,yes,yes,yes,supported,unanimous
+19,ginsenoside rg1,GPER1 (G protein-coupled estrogen receptor 1),38176267,yes,yes,yes,yes,supported,unanimous
+19,ginsenoside rg1,GPER1 (G protein-coupled estrogen receptor 1),31695561,yes,yes,yes,yes,supported,unanimous
+20,dihydrotestosterone,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",16210359,yes,yes,yes,yes,supported,unanimous
+21,cilostazol,BCL2 (BCL2 apoptosis regulator),22422579,yes,yes,yes,yes,supported,unanimous
+21,cilostazol,BCL2 (BCL2 apoptosis regulator),29089887,yes,yes,yes,yes,supported,unanimous
+21,cilostazol,BCL2 (BCL2 apoptosis regulator),20131233,no,no,no,no,not supported,unanimous
+22,salirasib,"HRAS (HRas proto-oncogene, GTPase)",29901113,yes,yes,yes,yes,supported,unanimous
+23,ciprofloxacin,BCL2 (BCL2 apoptosis regulator),10741713,yes,yes,no,no,undecided,adjudicate
+24,diallyl sulfide,EGFR (epidermal growth factor receptor),34724321,yes,yes,yes,yes,supported,unanimous
+25,phenylephrine,NOS3 (nitric oxide synthase 3),24886887,yes,yes,yes,yes,supported,unanimous
+25,phenylephrine,NOS3 (nitric oxide synthase 3),27106139,yes,yes,yes,yes,supported,unanimous
+26,luteolin,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",29883707,yes,yes,yes,yes,supported,unanimous
+26,luteolin,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",39002062,yes,yes,yes,yes,supported,unanimous
+27,nomilin,BCL2 (BCL2 apoptosis regulator),28551013,yes,yes,yes,yes,supported,unanimous
+28,quercitrin,EGFR (epidermal growth factor receptor),41282959,yes,no,yes,no,undecided,adjudicate
+29,ruxolitinib,MMP2 (matrix metallopeptidase 2),28279039,yes,yes,yes,yes,supported,unanimous
+30,tectoridin,GPER1 (G protein-coupled estrogen receptor 1),19326083,yes,yes,yes,yes,supported,unanimous
+31,pemetrexed,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",22673740,missing,no,no,yes,undecided,adjudicate
+32,orlistat,PGR (progesterone receptor),40946101,yes,yes,yes,yes,supported,unanimous
+33,"beta,beta-dimethylacrylshikonin",BCL2 (BCL2 apoptosis regulator),22848597,yes,yes,yes,yes,supported,unanimous
+34,alantolactone,BCL2 (BCL2 apoptosis regulator),31186685,yes,yes,yes,yes,supported,unanimous
+35,pd 166285,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",10360372,yes,yes,yes,yes,supported,unanimous
+36,morphine,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",36859810,yes,yes,yes,yes,supported,unanimous
+36,morphine,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",34823532,yes,yes,yes,yes,supported,unanimous
+36,morphine,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",26631580,yes,yes,yes,yes,supported,unanimous
+37,staurosporine,AKT3 (AKT serine/threonine kinase 3),10491192,yes,yes,yes,yes,supported,unanimous
+38,tibolone,PGR (progesterone receptor),2355729,yes,yes,yes,yes,supported,unanimous
+38,tibolone,PGR (progesterone receptor),16011840,yes,yes,yes,yes,supported,unanimous
+38,tibolone,PGR (progesterone receptor),14764805,yes,yes,yes,yes,supported,unanimous
+39,brusatol,EGFR (epidermal growth factor receptor),37576644,yes,yes,yes,yes,supported,unanimous
+40,bms-777607,BCL2 (BCL2 apoptosis regulator),35587009,yes,yes,yes,yes,supported,unanimous
+41,sevoflurane,OPRM1 (opioid receptor mu 1),21912198,yes,yes,yes,yes,supported,unanimous
+42,cystamine,BCL2 (BCL2 apoptosis regulator),20512926,yes,yes,yes,yes,supported,unanimous
+43,tamoxifen,GREB1 (growth regulating estrogen receptor binding 1),15986123,no,yes,no,yes,undecided,adjudicate
+44,quercetin,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",18245498,yes,yes,yes,yes,supported,unanimous
+44,quercetin,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",39002062,yes,yes,yes,yes,supported,unanimous
+45,"1,10-phenanthroline",EGFR (epidermal growth factor receptor),8927047,no,no,no,no,not supported,unanimous
+45,"1,10-phenanthroline",EGFR (epidermal growth factor receptor),16098714,no,no,no,no,not supported,unanimous
+46,azaspirene,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",18637013,yes,yes,yes,yes,supported,unanimous
+47,palmitoylethanolamide,MAPK1 (mitogen-activated protein kinase 1),25801844,yes,yes,yes,yes,supported,unanimous
+48,phenethyl isothiocyanate,GRB2 (growth factor receptor bound protein 2),20651362,yes,yes,yes,yes,supported,unanimous
+49,triton x-100,PGR (progesterone receptor),7696151,yes,yes,yes,yes,supported,unanimous
+50,bisphenol c,NOS3 (nitric oxide synthase 3),17892503,yes,yes,yes,yes,supported,unanimous
+51,di-n-octyl phthalate,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",40524300,no,no,no,no,not supported,unanimous
+52,n6-isopentenyladenosine,EGFR (epidermal growth factor receptor),27813087,yes,yes,yes,yes,supported,unanimous
+53,digitoxin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",28688145,yes,yes,yes,yes,supported,unanimous
+53,digitoxin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",21859838,yes,yes,yes,yes,supported,unanimous
+54,raloxifene,PGR (progesterone receptor),11867264,no,no,no,no,not supported,unanimous
+54,raloxifene,PGR (progesterone receptor),23171676,yes,no,yes,yes,supported,adjudicate
+54,raloxifene,PGR (progesterone receptor),16220300,no,no,no,no,not supported,unanimous
+55,bibx1382,EGFR (epidermal growth factor receptor),15199094,yes,yes,yes,yes,supported,unanimous
+55,bibx1382,EGFR (epidermal growth factor receptor),25035284,yes,yes,yes,yes,supported,unanimous
+55,bibx1382,EGFR (epidermal growth factor receptor),15519907,yes,yes,yes,yes,supported,unanimous
+56,endostar,EGFR (epidermal growth factor receptor),33548986,no,no,no,no,not supported,unanimous
+56,endostar,EGFR (epidermal growth factor receptor),40809253,no,no,no,no,not supported,unanimous
+57,abt-263,EGFR (epidermal growth factor receptor),34178665,no,no,no,no,not supported,unanimous
+57,abt-263,EGFR (epidermal growth factor receptor),31367332,no,no,no,no,not supported,unanimous
+57,abt-263,EGFR (epidermal growth factor receptor),22157722,no,no,no,no,not supported,unanimous
+58,valproic acid,BCL2 (BCL2 apoptosis regulator),18677583,yes,yes,yes,yes,supported,unanimous
+58,valproic acid,BCL2 (BCL2 apoptosis regulator),36034083,yes,yes,yes,yes,supported,unanimous
+58,valproic acid,BCL2 (BCL2 apoptosis regulator),11418608,yes,yes,yes,yes,supported,unanimous
+59,"theaflavin-3,3'-digallate",MMP2 (matrix metallopeptidase 2),38910519,yes,yes,yes,yes,supported,unanimous
+60,diosmetin,EGFR (epidermal growth factor receptor),39051070,yes,yes,yes,yes,supported,unanimous
+60,diosmetin,EGFR (epidermal growth factor receptor),35628212,yes,yes,yes,yes,supported,unanimous
+61,vitisin a,BCL2 (BCL2 apoptosis regulator),26111475,yes,yes,yes,yes,supported,unanimous
+62,calcitriol,ESR1 (estrogen receptor 1),28610873,yes,yes,yes,yes,supported,unanimous
+62,calcitriol,ESR1 (estrogen receptor 1),35018235,yes,yes,yes,yes,supported,unanimous
+63,go6976,PRKCD (protein kinase C delta),11171564,no,no,no,no,not supported,unanimous
+63,go6976,PRKCD (protein kinase C delta),17313780,no,yes,no,no,not supported,adjudicate
+64,cinnamaldehyde,BCL2 (BCL2 apoptosis regulator),33381264,yes,yes,yes,yes,supported,unanimous
+64,cinnamaldehyde,BCL2 (BCL2 apoptosis regulator),39316262,yes,yes,yes,yes,supported,unanimous
+65,serotonin,OPRM1 (opioid receptor mu 1),17056034,yes,yes,yes,yes,supported,unanimous
+66,apratoxin a,EGFR (epidermal growth factor receptor),33152346,yes,yes,yes,yes,supported,unanimous
+67,selective estrogen receptor covalent antagonists,ESR1 (estrogen receptor 1),37377342,yes,yes,yes,yes,supported,unanimous
+67,selective estrogen receptor covalent antagonists,ESR1 (estrogen receptor 1),38339303,yes,yes,yes,yes,supported,unanimous
+68,delta 7-avenasterol,EGFR (epidermal growth factor receptor),37154824,yes,yes,yes,yes,supported,unanimous
+69,selumetinib,MAP2K1 (mitogen-activated protein kinase kinase 1),28849200,yes,yes,yes,yes,supported,unanimous
+69,selumetinib,MAP2K1 (mitogen-activated protein kinase kinase 1),32299768,yes,yes,yes,yes,supported,unanimous
+69,selumetinib,MAP2K1 (mitogen-activated protein kinase kinase 1),26324360,yes,yes,yes,yes,supported,unanimous
+70,andrographolide,BCL2 (BCL2 apoptosis regulator),27084510,yes,yes,yes,yes,supported,unanimous
+70,andrographolide,BCL2 (BCL2 apoptosis regulator),35684480,yes,yes,yes,yes,supported,unanimous
+70,andrographolide,BCL2 (BCL2 apoptosis regulator),22012578,yes,yes,yes,yes,supported,unanimous
+71,4-n-nonylphenol,GPER1 (G protein-coupled estrogen receptor 1),26490843,yes,yes,yes,yes,supported,unanimous
+72,hydrocortisone,PGR (progesterone receptor),14532844,no,no,no,no,not supported,unanimous
+72,hydrocortisone,PGR (progesterone receptor),832270,yes,yes,yes,yes,supported,unanimous
+73,sulfasalazine,BCL2 (BCL2 apoptosis regulator),10777712,yes,yes,yes,yes,supported,unanimous
+74,l-name,NOS3 (nitric oxide synthase 3),41172805,yes,yes,yes,yes,supported,unanimous
+74,l-name,NOS3 (nitric oxide synthase 3),21127294,yes,yes,yes,yes,supported,unanimous
+74,l-name,NOS3 (nitric oxide synthase 3),25492215,yes,yes,yes,yes,supported,unanimous
+75,brazilin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",24228601,yes,yes,yes,yes,supported,unanimous
+76,dinaciclib,BCL2 (BCL2 apoptosis regulator),33800911,yes,yes,yes,yes,supported,unanimous
+76,dinaciclib,BCL2 (BCL2 apoptosis regulator),33116269,yes,yes,yes,yes,supported,unanimous
+76,dinaciclib,BCL2 (BCL2 apoptosis regulator),35170591,yes,yes,yes,yes,supported,unanimous
+77,odoratin,PRKACA (protein kinase cAMP-activated catalytic subunit alpha),40365068,yes,yes,yes,yes,supported,unanimous
+78,eupatilin,TFF1 (trefoil factor 1),19281788,yes,yes,yes,yes,supported,unanimous
+79,rv568,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",25407284,yes,no,yes,yes,supported,adjudicate
+80,lasonolide a,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",26058013,yes,yes,yes,yes,supported,unanimous
+81,haloperidol,MAPK1 (mitogen-activated protein kinase 1),20181299,no,no,yes,no,not supported,adjudicate
+82,tectorigenin,BCL2 (BCL2 apoptosis regulator),33543488,yes,yes,yes,yes,supported,unanimous
+82,tectorigenin,BCL2 (BCL2 apoptosis regulator),33385639,yes,yes,yes,yes,supported,unanimous
+83,lambda-cyhalothrin,ESR1 (estrogen receptor 1),26969072,yes,yes,yes,yes,supported,unanimous
+84,vericiguat,BCL2 (BCL2 apoptosis regulator),40809170,yes,yes,yes,yes,supported,unanimous
+85,tivozanib,EGFR (epidermal growth factor receptor),28287096,no,no,no,no,not supported,unanimous
+86,imipramine,EGFR (epidermal growth factor receptor),34765548,yes,yes,yes,yes,supported,unanimous
+86,imipramine,EGFR (epidermal growth factor receptor),20137294,no,no,no,no,not supported,unanimous
+86,imipramine,EGFR (epidermal growth factor receptor),26915736,no,yes,yes,yes,supported,adjudicate
+87,aloe-emodin,MMP2 (matrix metallopeptidase 2),20607722,yes,yes,yes,yes,supported,unanimous
+88,isobavachalcone,BCL2 (BCL2 apoptosis regulator),26893622,yes,yes,yes,yes,supported,unanimous
+89,phenethyl isothiocyanate,BCL2 (BCL2 apoptosis regulator),15141014,yes,yes,yes,yes,supported,unanimous
+89,phenethyl isothiocyanate,BCL2 (BCL2 apoptosis regulator),39479720,yes,yes,yes,yes,supported,unanimous
+90,temozolomide,EGFR (epidermal growth factor receptor),28501897,no,no,no,no,not supported,unanimous
+90,temozolomide,EGFR (epidermal growth factor receptor),35903366,no,no,no,no,not supported,unanimous
+90,temozolomide,EGFR (epidermal growth factor receptor),24418474,no,no,no,no,not supported,unanimous
+91,diosgenin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",39323838,yes,yes,yes,yes,supported,unanimous
+91,diosgenin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",25429088,yes,yes,yes,yes,supported,unanimous
+91,diosgenin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",15998873,yes,yes,yes,yes,supported,unanimous
+92,meclofenamic acid,OPRM1 (opioid receptor mu 1),36545239,yes,yes,yes,yes,supported,unanimous
+93,phorbol 12-myristate 13-acetate,PRKCD (protein kinase C delta),8663197,yes,yes,yes,yes,supported,unanimous
+93,phorbol 12-myristate 13-acetate,PRKCD (protein kinase C delta),10972960,yes,yes,yes,yes,supported,unanimous
+93,phorbol 12-myristate 13-acetate,PRKCD (protein kinase C delta),22583821,yes,yes,yes,yes,supported,unanimous
+94,etonitazene,OPRM1 (opioid receptor mu 1),11587711,yes,yes,yes,yes,supported,unanimous
+94,etonitazene,OPRM1 (opioid receptor mu 1),19519662,yes,yes,yes,yes,supported,unanimous
+95,donepezil,BCL2 (BCL2 apoptosis regulator),16762377,yes,yes,yes,yes,supported,unanimous
+95,donepezil,BCL2 (BCL2 apoptosis regulator),16144975,yes,yes,yes,no,supported,adjudicate
+96,delphinidin,BCL2 (BCL2 apoptosis regulator),15740068,yes,yes,yes,yes,supported,unanimous
+96,delphinidin,BCL2 (BCL2 apoptosis regulator),18922932,yes,yes,yes,yes,supported,unanimous
+97,artesunate,BCL2 (BCL2 apoptosis regulator),31847860,yes,yes,yes,yes,supported,unanimous
+97,artesunate,BCL2 (BCL2 apoptosis regulator),31996318,yes,yes,yes,yes,supported,unanimous
+98,oblimersen,BCL2 (BCL2 apoptosis regulator),20425394,yes,yes,yes,yes,supported,unanimous
+98,oblimersen,BCL2 (BCL2 apoptosis regulator),18952544,yes,yes,yes,yes,supported,unanimous
+98,oblimersen,BCL2 (BCL2 apoptosis regulator),14751838,yes,yes,yes,yes,supported,unanimous
+99,molsidomine,NOS3 (nitric oxide synthase 3),36816620,no,no,no,no,not supported,unanimous
+100,"win 55,212-2",BCL2 (BCL2 apoptosis regulator),20159939,yes,yes,yes,yes,supported,unanimous
+100,"win 55,212-2",BCL2 (BCL2 apoptosis regulator),25795598,yes,yes,yes,yes,supported,unanimous
+101,icaritin,ESR1 (estrogen receptor 1),34246738,yes,yes,yes,yes,supported,unanimous
+102,mono(2-ethylhexyl) phthalate,ESR1 (estrogen receptor 1),38042133,yes,yes,yes,yes,supported,unanimous
+102,mono(2-ethylhexyl) phthalate,ESR1 (estrogen receptor 1),33631300,yes,yes,yes,yes,supported,unanimous
+103,tnf-alpha,EGFR (epidermal growth factor receptor),16361577,yes,yes,yes,yes,supported,unanimous
+103,tnf-alpha,EGFR (epidermal growth factor receptor),26753875,no,no,no,no,not supported,unanimous
+103,tnf-alpha,EGFR (epidermal growth factor receptor),9275079,no,yes,yes,yes,supported,adjudicate
+104,bisphenol af,ESR1 (estrogen receptor 1),23562765,yes,yes,yes,yes,supported,unanimous
+104,bisphenol af,ESR1 (estrogen receptor 1),30590302,yes,yes,yes,yes,supported,unanimous
+105,bisphenol a,MMP2 (matrix metallopeptidase 2),24997338,yes,yes,yes,yes,supported,unanimous
+105,bisphenol a,MMP2 (matrix metallopeptidase 2),19956873,yes,yes,yes,yes,supported,unanimous
+106,gabapentin,GABBR1 (gamma-aminobutyric acid type B receptor subunit 1),11207393,no,no,no,no,not supported,unanimous
+106,gabapentin,GABBR1 (gamma-aminobutyric acid type B receptor subunit 1),12836919,yes,yes,yes,yes,supported,unanimous
+107,apatinib,"HRAS (HRas proto-oncogene, GTPase)",31805975,no,no,no,no,not supported,unanimous
+108,santamarine,BCL2 (BCL2 apoptosis regulator),29119107,yes,yes,yes,yes,supported,unanimous
+109,oleuropein,MMP2 (matrix metallopeptidase 2),27498673,yes,yes,yes,yes,supported,unanimous
+110,tanaproget,PGR (progesterone receptor),16920353,yes,yes,yes,yes,supported,unanimous
+111,erythropoietin,NOS3 (nitric oxide synthase 3),26025460,yes,yes,yes,yes,supported,unanimous
+111,erythropoietin,NOS3 (nitric oxide synthase 3),19347742,yes,yes,yes,yes,supported,unanimous
+111,erythropoietin,NOS3 (nitric oxide synthase 3),21321940,yes,yes,yes,yes,supported,unanimous
+112,trilostane,PGR (progesterone receptor),8045986,no,no,no,no,not supported,unanimous
+112,trilostane,PGR (progesterone receptor),21295836,no,no,no,no,not supported,unanimous
+112,trilostane,PGR (progesterone receptor),8924510,yes,yes,yes,yes,supported,unanimous
+113,ac-93253 iodide,EGFR (epidermal growth factor receptor),29132432,yes,yes,yes,yes,supported,unanimous
+114,4-methylumbelliferone,MMP2 (matrix metallopeptidase 2),20332231,yes,yes,yes,yes,supported,unanimous
+115,bakuchiol,ESR1 (estrogen receptor 1),31407423,yes,yes,yes,yes,supported,unanimous
+116,rhnrg-1,BCL2 (BCL2 apoptosis regulator),23519142,yes,yes,yes,yes,supported,unanimous
+117,atorvastatin,NOS3 (nitric oxide synthase 3),22432744,yes,yes,yes,yes,supported,unanimous
+117,atorvastatin,NOS3 (nitric oxide synthase 3),24924353,yes,yes,yes,yes,supported,unanimous
+117,atorvastatin,NOS3 (nitric oxide synthase 3),17616749,yes,yes,yes,yes,supported,unanimous
+118,naloxone,POMC (proopiomelanocortin),2555640,yes,yes,yes,yes,supported,unanimous
+118,naloxone,POMC (proopiomelanocortin),8413862,yes,yes,yes,yes,supported,unanimous
+118,naloxone,POMC (proopiomelanocortin),2936973,yes,no,yes,yes,supported,adjudicate
+119,plumbagin,EGFR (epidermal growth factor receptor),37964051,yes,yes,yes,yes,supported,unanimous
+120,st638,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",12538774,yes,yes,yes,yes,supported,unanimous
+121,simvastatin,NOS3 (nitric oxide synthase 3),29074491,yes,yes,yes,yes,supported,unanimous
+121,simvastatin,NOS3 (nitric oxide synthase 3),10942168,yes,no,yes,yes,supported,adjudicate
+121,simvastatin,NOS3 (nitric oxide synthase 3),22659627,yes,yes,yes,yes,supported,unanimous
+122,fenticonazole,ESR1 (estrogen receptor 1),33805656,yes,yes,yes,yes,supported,unanimous
+123,prazosin,NOS3 (nitric oxide synthase 3),15231496,yes,yes,yes,yes,supported,unanimous
+124,piritramide,OPRM1 (opioid receptor mu 1),19519662,yes,yes,yes,yes,supported,unanimous
+125,astragaloside iii,EGFR (epidermal growth factor receptor),32197276,yes,yes,yes,yes,supported,unanimous
+126,20-hete,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",19570883,yes,yes,yes,yes,supported,unanimous
+127,oridonin,GRB2 (growth factor receptor bound protein 2),17251686,yes,yes,yes,yes,supported,unanimous
+128,niclosamide,BCL2 (BCL2 apoptosis regulator),34386088,yes,yes,yes,yes,supported,unanimous
+128,niclosamide,BCL2 (BCL2 apoptosis regulator),41139451,no,no,no,no,not supported,unanimous
+129,diallyl disulfide,BCL2 (BCL2 apoptosis regulator),14522920,yes,yes,yes,yes,supported,unanimous
+129,diallyl disulfide,BCL2 (BCL2 apoptosis regulator),19197990,yes,yes,yes,yes,supported,unanimous
+129,diallyl disulfide,BCL2 (BCL2 apoptosis regulator),23203057,yes,yes,yes,yes,supported,unanimous
+130,allitinib,EGFR (epidermal growth factor receptor),38095042,yes,yes,yes,yes,supported,unanimous
+130,allitinib,EGFR (epidermal growth factor receptor),28881811,yes,yes,yes,yes,supported,unanimous
+130,allitinib,EGFR (epidermal growth factor receptor),21789172,yes,yes,yes,yes,supported,unanimous
+131,vemurafenib,EGFR (epidermal growth factor receptor),25789707,no,no,no,no,not supported,unanimous
+131,vemurafenib,EGFR (epidermal growth factor receptor),34530048,no,no,no,no,not supported,unanimous
+131,vemurafenib,EGFR (epidermal growth factor receptor),24824730,yes,yes,yes,yes,supported,unanimous
+132,ramipril,MMP2 (matrix metallopeptidase 2),25143788,yes,yes,yes,yes,supported,unanimous
+132,ramipril,MMP2 (matrix metallopeptidase 2),33667872,yes,yes,yes,yes,supported,unanimous
+132,ramipril,MMP2 (matrix metallopeptidase 2),16166267,yes,yes,yes,yes,supported,unanimous
+133,nelfinavir,EGFR (epidermal growth factor receptor),26097685,yes,yes,yes,yes,supported,unanimous
+134,cantharidin,BCL2 (BCL2 apoptosis regulator),38582374,yes,yes,yes,yes,supported,unanimous
+134,cantharidin,BCL2 (BCL2 apoptosis regulator),29731854,yes,yes,yes,yes,supported,unanimous
+134,cantharidin,BCL2 (BCL2 apoptosis regulator),20331621,yes,yes,yes,yes,supported,unanimous
+135,ascorbic acid,NOS3 (nitric oxide synthase 3),22542797,yes,yes,yes,yes,supported,unanimous
+136,2-deoxy-d-glucose,BCL2 (BCL2 apoptosis regulator),26206337,no,no,no,no,not supported,unanimous
+136,2-deoxy-d-glucose,BCL2 (BCL2 apoptosis regulator),30936596,no,no,yes,yes,undecided,adjudicate
+136,2-deoxy-d-glucose,BCL2 (BCL2 apoptosis regulator),20860495,yes,yes,yes,yes,supported,unanimous
+137,deoxyshikonin,EGFR (epidermal growth factor receptor),25688715,yes,no,yes,yes,supported,adjudicate
+138,obacunone,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",36700075,yes,yes,yes,yes,supported,unanimous
+139,irw,NOS3 (nitric oxide synthase 3),24312436,yes,yes,yes,yes,supported,unanimous
+140,et-18-och3,EGFR (epidermal growth factor receptor),12402303,yes,yes,yes,yes,supported,unanimous
+141,fenofibrate,MMP2 (matrix metallopeptidase 2),25545733,yes,yes,yes,yes,supported,unanimous
+142,royal jelly,BCL2 (BCL2 apoptosis regulator),38500210,yes,yes,yes,yes,supported,unanimous
+143,leu-enkephalin,OPRM1 (opioid receptor mu 1),17845806,yes,yes,yes,yes,supported,unanimous
+143,leu-enkephalin,OPRM1 (opioid receptor mu 1),8841907,yes,yes,yes,yes,supported,unanimous
+143,leu-enkephalin,OPRM1 (opioid receptor mu 1),6877539,no,no,no,no,not supported,unanimous
+144,simvastatin,OPRM1 (opioid receptor mu 1),22429589,yes,yes,yes,yes,supported,unanimous
+145,mebendazole,BCL2 (BCL2 apoptosis regulator),36500220,yes,yes,yes,yes,supported,unanimous
+146,montelukast,BCL2 (BCL2 apoptosis regulator),38904207,yes,yes,yes,yes,supported,unanimous
+147,nicorandil,BCL2 (BCL2 apoptosis regulator),22479390,yes,yes,yes,yes,supported,unanimous
+147,nicorandil,BCL2 (BCL2 apoptosis regulator),26035532,yes,yes,yes,yes,supported,unanimous
+147,nicorandil,BCL2 (BCL2 apoptosis regulator),16527305,yes,yes,yes,yes,supported,unanimous
+148,salidroside,NOS3 (nitric oxide synthase 3),26187353,yes,yes,yes,yes,supported,unanimous
+149,vardenafil,MMP2 (matrix metallopeptidase 2),31085245,yes,yes,yes,yes,supported,unanimous
+150,icotinib,EGFR (epidermal growth factor receptor),37457583,no,no,yes,no,not supported,adjudicate
+150,icotinib,EGFR (epidermal growth factor receptor),26148750,yes,yes,yes,yes,supported,unanimous
+150,icotinib,EGFR (epidermal growth factor receptor),27766784,yes,yes,yes,no,supported,adjudicate
+151,vepdegestrant,ESR1 (estrogen receptor 1),40177927,yes,yes,yes,yes,supported,unanimous
+151,vepdegestrant,ESR1 (estrogen receptor 1),38819400,yes,yes,yes,yes,supported,unanimous
+152,vinblastine,EGFR (epidermal growth factor receptor),7833145,yes,yes,yes,yes,supported,unanimous
+152,vinblastine,EGFR (epidermal growth factor receptor),11459199,no,no,no,no,not supported,unanimous
+152,vinblastine,EGFR (epidermal growth factor receptor),36145353,no,no,no,no,not supported,unanimous
+153,regorafenib,MMP2 (matrix metallopeptidase 2),34058790,yes,no,yes,no,undecided,adjudicate
+154,dexamethasone,EGFR (epidermal growth factor receptor),31313024,no,yes,yes,yes,supported,adjudicate
+154,dexamethasone,EGFR (epidermal growth factor receptor),17585012,yes,yes,yes,yes,supported,unanimous
+154,dexamethasone,EGFR (epidermal growth factor receptor),15556944,yes,yes,yes,yes,supported,unanimous
+155,16 alpha [18f]fluoro-17 beta-estradiol,ESR1 (estrogen receptor 1),29755845,yes,yes,yes,yes,supported,unanimous
+155,16 alpha [18f]fluoro-17 beta-estradiol,ESR1 (estrogen receptor 1),30850489,yes,yes,yes,yes,supported,unanimous
+156,docetaxel,NOS3 (nitric oxide synthase 3),16912198,yes,yes,yes,yes,supported,unanimous
+156,docetaxel,NOS3 (nitric oxide synthase 3),35617030,yes,yes,yes,yes,supported,unanimous
+157,pp2,EGFR (epidermal growth factor receptor),17653080,yes,no,no,no,not supported,adjudicate
+157,pp2,EGFR (epidermal growth factor receptor),16799022,yes,yes,yes,yes,supported,unanimous
+157,pp2,EGFR (epidermal growth factor receptor),10777553,yes,yes,yes,yes,supported,unanimous
+158,myricetin,MMP2 (matrix metallopeptidase 2),39893556,yes,yes,yes,yes,supported,unanimous
+159,norethisterone acetate,PGR (progesterone receptor),858280,yes,yes,yes,yes,supported,unanimous
+159,norethisterone acetate,PGR (progesterone receptor),29566852,no,no,no,no,not supported,unanimous
+159,norethisterone acetate,PGR (progesterone receptor),37250358,yes,yes,yes,yes,supported,unanimous
+160,eribulin,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",29464017,yes,yes,yes,yes,supported,unanimous
+161,fisetin,MMP2 (matrix metallopeptidase 2),30802432,yes,yes,yes,yes,supported,unanimous
+161,fisetin,MMP2 (matrix metallopeptidase 2),19633975,yes,yes,yes,yes,supported,unanimous
+161,fisetin,MMP2 (matrix metallopeptidase 2),19725538,yes,yes,yes,yes,supported,unanimous
+162,tetrahydrocannabivarin,EGFR (epidermal growth factor receptor),37128337,yes,yes,yes,yes,supported,unanimous
+163,ask120067,EGFR (epidermal growth factor receptor),33360679,yes,yes,yes,yes,supported,unanimous
+163,ask120067,EGFR (epidermal growth factor receptor),39143065,yes,yes,yes,yes,supported,unanimous
+163,ask120067,EGFR (epidermal growth factor receptor),32404161,yes,yes,yes,yes,supported,unanimous
+164,pterostilbene,BCL2 (BCL2 apoptosis regulator),32009115,yes,yes,yes,yes,supported,unanimous
+164,pterostilbene,BCL2 (BCL2 apoptosis regulator),22572619,no,no,no,no,not supported,unanimous
+165,chlorhexidine,GPER1 (G protein-coupled estrogen receptor 1),36400433,yes,yes,yes,yes,supported,unanimous
+166,tirofiban,NOS3 (nitric oxide synthase 3),23610574,yes,yes,yes,yes,supported,unanimous
+167,encorafenib,EGFR (epidermal growth factor receptor),34018641,no,no,no,no,not supported,unanimous
+167,encorafenib,EGFR (epidermal growth factor receptor),31840683,no,no,no,no,not supported,unanimous
+167,encorafenib,EGFR (epidermal growth factor receptor),36881161,no,no,no,no,not supported,unanimous
+168,retinal,HBEGF (heparin binding EGF like growth factor),21179550,yes,yes,yes,yes,supported,unanimous
+169,parthenolide,BCL2 (BCL2 apoptosis regulator),29467878,yes,yes,yes,yes,supported,unanimous
+169,parthenolide,BCL2 (BCL2 apoptosis regulator),33614623,yes,yes,yes,yes,supported,unanimous
+169,parthenolide,BCL2 (BCL2 apoptosis regulator),15219941,no,no,no,no,not supported,unanimous
+170,rosmarinic acid,EGFR (epidermal growth factor receptor),26077136,yes,yes,yes,yes,supported,unanimous
+170,rosmarinic acid,EGFR (epidermal growth factor receptor),34224305,yes,yes,yes,yes,supported,unanimous
+170,rosmarinic acid,EGFR (epidermal growth factor receptor),37740824,yes,yes,yes,yes,supported,unanimous
+171,salbutamol,EGFR (epidermal growth factor receptor),19201814,yes,yes,yes,yes,supported,unanimous
+172,perfluorononanoic acid,BCL2 (BCL2 apoptosis regulator),19196829,yes,yes,yes,yes,supported,unanimous
+173,wt161,EGFR (epidermal growth factor receptor),29113288,yes,yes,yes,yes,supported,unanimous
+174,[met5]enkephalin,OPRM1 (opioid receptor mu 1),7582522,yes,yes,yes,yes,supported,unanimous
+174,[met5]enkephalin,OPRM1 (opioid receptor mu 1),1331430,yes,yes,yes,yes,supported,unanimous
+174,[met5]enkephalin,OPRM1 (opioid receptor mu 1),8778299,yes,yes,yes,yes,supported,unanimous
+175,indole-3-carbinol,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",17653853,yes,yes,yes,yes,supported,unanimous
+175,indole-3-carbinol,"SRC (SRC proto-oncogene, non-receptor tyrosine kinase)",16956907,yes,yes,yes,yes,supported,unanimous
+176,mg132,BCL2 (BCL2 apoptosis regulator),21148565,yes,yes,yes,yes,supported,unanimous
+176,mg132,BCL2 (BCL2 apoptosis regulator),28652654,yes,yes,yes,yes,supported,unanimous
+176,mg132,BCL2 (BCL2 apoptosis regulator),22513214,no,no,no,no,not supported,unanimous
+177,dasatinib,PRKACA (protein kinase cAMP-activated catalytic subunit alpha),22242683,yes,yes,yes,yes,supported,unanimous
+178,methotrexate,BCL2 (BCL2 apoptosis regulator),16520895,no,no,no,no,not supported,unanimous
+178,methotrexate,BCL2 (BCL2 apoptosis regulator),36422565,yes,yes,yes,yes,supported,unanimous
+178,methotrexate,BCL2 (BCL2 apoptosis regulator),33273169,no,no,no,no,not supported,unanimous
+179,vilaprisan,PGR (progesterone receptor),34569009,yes,yes,yes,yes,supported,unanimous
+179,vilaprisan,PGR (progesterone receptor),35968602,yes,yes,yes,yes,supported,unanimous
+180,methotrexate,"FOS (Fos proto-oncogene, AP-1 transcription factor subunit)",24444433,yes,yes,yes,yes,supported,unanimous
+181,liquiritigenin,BCL2 (BCL2 apoptosis regulator),24738081,yes,yes,yes,yes,supported,unanimous
+181,liquiritigenin,BCL2 (BCL2 apoptosis regulator),29499409,yes,yes,yes,yes,supported,unanimous
+182,palmitoylethanolamide,"RAF1 (Raf-1 proto-oncogene, serine/threonine kinase)",34799468,yes,yes,yes,no,supported,adjudicate
+183,interferon-gamma,EGFR (epidermal growth factor receptor),22069319,yes,yes,yes,yes,supported,unanimous
+183,interferon-gamma,EGFR (epidermal growth factor receptor),9639405,yes,yes,yes,yes,supported,unanimous
+183,interferon-gamma,EGFR (epidermal growth factor receptor),12223352,yes,yes,yes,yes,supported,unanimous
+184,tissue kallikrein,NOS3 (nitric oxide synthase 3),34511968,yes,yes,yes,yes,supported,unanimous
+185,dexamethasone,MMP2 (matrix metallopeptidase 2),24722316,yes,yes,yes,yes,supported,unanimous
+185,dexamethasone,MMP2 (matrix metallopeptidase 2),39172877,yes,yes,yes,yes,supported,unanimous
+185,dexamethasone,MMP2 (matrix metallopeptidase 2),17241522,yes,yes,yes,yes,supported,unanimous
+186,celecoxib,MMP2 (matrix metallopeptidase 2),21365830,yes,yes,yes,yes,supported,unanimous
+186,celecoxib,MMP2 (matrix metallopeptidase 2),27430377,yes,yes,yes,yes,supported,unanimous
+186,celecoxib,MMP2 (matrix metallopeptidase 2),15546138,no,no,no,no,not supported,unanimous
+187,vicenin-2,BCL2 (BCL2 apoptosis regulator),29849451,yes,yes,yes,yes,supported,unanimous
+188,go6976,BCL2 (BCL2 apoptosis regulator),26041886,yes,yes,yes,yes,supported,unanimous
+188,go6976,BCL2 (BCL2 apoptosis regulator),10521802,no,no,no,no,not supported,unanimous
+189,indicaxanthin,ESR1 (estrogen receptor 1),26439130,yes,yes,yes,yes,supported,unanimous
+190,imatinib,"HRAS (HRas proto-oncogene, GTPase)",30882001,yes,yes,yes,yes,supported,unanimous
+191,genistein,"HRAS (HRas proto-oncogene, GTPase)",15611796,no,no,no,no,not supported,unanimous
+191,genistein,"HRAS (HRas proto-oncogene, GTPase)",28720470,no,no,no,no,not supported,unanimous
+191,genistein,"HRAS (HRas proto-oncogene, GTPase)",21573546,no,no,no,no,not supported,unanimous
+192,pd98059,BCL2 (BCL2 apoptosis regulator),17161815,yes,yes,yes,yes,supported,unanimous
+192,pd98059,BCL2 (BCL2 apoptosis regulator),10400418,no,yes,no,no,not supported,adjudicate
+192,pd98059,BCL2 (BCL2 apoptosis regulator),23706691,yes,yes,yes,yes,supported,unanimous
+193,rapamycin,MMP2 (matrix metallopeptidase 2),26940200,yes,yes,yes,yes,supported,unanimous
+194,geldanamycin,ESR1 (estrogen receptor 1),11718999,yes,yes,yes,yes,supported,unanimous
+194,geldanamycin,ESR1 (estrogen receptor 1),16037132,yes,yes,yes,yes,supported,unanimous
+195,deta nonoate,NOS3 (nitric oxide synthase 3),15530883,no,no,no,no,not supported,unanimous
+195,deta nonoate,NOS3 (nitric oxide synthase 3),15023566,yes,yes,yes,yes,supported,unanimous
+195,deta nonoate,NOS3 (nitric oxide synthase 3),17892503,yes,yes,yes,yes,supported,unanimous
+196,sodium butyrate,GABBR1 (gamma-aminobutyric acid type B receptor subunit 1),33343343,missing,no,no,missing,undecided,adjudicate
+197,genistein,GPER1 (G protein-coupled estrogen receptor 1),35640778,yes,yes,yes,yes,supported,unanimous
+197,genistein,GPER1 (G protein-coupled estrogen receptor 1),29747742,yes,yes,yes,yes,supported,unanimous
+197,genistein,GPER1 (G protein-coupled estrogen receptor 1),29535608,yes,yes,yes,yes,supported,unanimous
+198,"3,3'-diindolylmethane",BCL2 (BCL2 apoptosis regulator),11931841,yes,yes,yes,yes,supported,unanimous
+198,"3,3'-diindolylmethane",BCL2 (BCL2 apoptosis regulator),17182797,yes,yes,yes,yes,supported,unanimous
+198,"3,3'-diindolylmethane",BCL2 (BCL2 apoptosis regulator),25706292,yes,yes,yes,yes,supported,unanimous
+199,ibuprofen,NOS3 (nitric oxide synthase 3),10644584,yes,yes,yes,yes,supported,unanimous
+199,ibuprofen,NOS3 (nitric oxide synthase 3),11457795,no,no,no,no,not supported,unanimous

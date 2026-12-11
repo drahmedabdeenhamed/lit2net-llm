@@ -101,11 +101,8 @@ def inference_settings():
     vl = open("docs/running-a-vllm-model.txt").read() if os.path.exists("docs/running-a-vllm-model.txt") else ""
     tp = re.search(r"--tensor-parallel-size\s+(\d+)", vl)
     if tp: s.append(f"vLLM tensor parallel size {tp.group(1)}")
-    src, _ = nb_text("code/er+_drug-protein-interaction.ipynb")
-    s.append("RAG extraction (Ollama): " + ("temperature set in code" if "temperature" in src else "sampling options not set, so Ollama defaults apply"))
-    src, _ = nb_text("code/nct-prompt-engineering-combo-extraction.ipynb")
-    t = re.search(r"temperature\s*=\s*([\d.]+)", src)
-    s.append(f"trial extraction (Phi-3.5-mini-instruct): temperature {t.group(1) if t else '?'}")
+    for f in sorted(glob.glob("outs_drugprot/drug_targets_*_development.meta.json"))[:1]:   # DrugProt benchmark runs (Ollama)
+        m = json.load(open(f)); s.append(f"DrugProt benchmark (Ollama): temperature {m.get('temperature')}, max_tokens {m.get('max_tokens')}")
     vs = open("code/cleanup/vote_sample.py").read()
     t = re.search(r'"?temperature"?\s*[:=]\s*([\d.]+)', vs); m = re.search(r'"?max_tokens"?\s*[:=]\s*(\d+)', vs)
     s.append(f"judges: temperature {t.group(1) if t else '?'}, max_tokens {m.group(1) if m else '?'}")
@@ -122,12 +119,7 @@ def run_dates():
         if not any(m.lower() in f.lower() for m in SIX): continue
         m = re.search(r"_(\d{2})(\d{2})(\d{4})\.json$", f)
         if m: ds.append(f"{m.group(3)}-{m.group(1)}-{m.group(2)}")
-    rag = sorted(os.path.getmtime(f) for f in glob.glob("rag/*.pkl"))
-    import datetime as dt
-    d = lambda t: dt.date.fromtimestamp(t).isoformat()
-    s = f"bulk outputs dated {min(ds)} to {max(ds)} ({len(ds)} models)" if ds else ""
-    if rag: s += f"; RAG outputs {d(rag[0])} to {d(rag[-1])}"
-    return s
+    return f"bulk outputs dated {min(ds)} to {max(ds)} ({len(ds)} models)" if ds else ""
 
 def fleiss(rows, cats=("yes", "no", "unsure")):
     n = 3; N = len(rows)
@@ -166,29 +158,29 @@ ITEMS = [
  ("3a", "Introduction", "Context, use case and rationale, with existing approaches", A, A, [L(r".", "Introduction")]),
  ("3b", "Introduction", "Target population, intended use and intended users", "E H", A, [L(r"expert review|experimental testing")]),
  ("4", "Introduction", "Objectives, including development, tuning or evaluation stages", A, A, [L(r"Here we present", "Introduction")]),
- ("5a", "Methods: data", "Data sources for each stage and rationale", A, A, [L(r"Literature corpus"), L(r"Clinical trial corpus"), L(r"10,000 ER")]),
+ ("5a", "Methods: data", "Data sources for each stage and rationale", A, A, [L(r"Literature corpus"), L(r"development split of DrugProt"), L(r"PrimeKG v2\\cite"), L(r"DrugCombDB\\cite")]),
  ("5b", "Methods: data", "Data points and their distribution", A, A, [L(r"\\nRecords\{\} MEDLINE"), L(r"tab:evidence|table1_evidence")]),
  ("5c", "Methods: data", "Dates of the oldest and newest text used", A, A, [L(r"(oldest|newest|published (between|from)|publication years?)", "Methods"), ("fact", corpus_dates), ("fact", run_dates)]),
  ("5d", "Methods: data", "Preprocessing and quality checks", A, A, [L(r"8,000 characters"), L(r"Entity validation: drug names")]),
  ("5e", "Methods: data", "Missing or imbalanced data; reasons for exclusions", A, A, [L(r"Only records with an abstract"), L(r"unmapped names|set aside")]),
  ("6a", "Methods: analytical", "LLM name, version and last training date", A, A, [L(r"Llama-3\.1-8B-Instruct"), L(r"training (cut-?off|date)|knowledge cut-?off")]),
  ("6b", "Methods: analytical", "LLM development: architecture, training, tuning, alignment", "M D", A, [("propose_na", "pretrained models used as released; no training, fine-tuning or alignment")]),
- ("6c", "Methods: analytical", "Text generation: prompting, output consistency, inference settings", "M D E", A, [L(r"temperature 0"), L(r"Prompt design"), ("fact", inference_settings)]),
+ ("6c", "Methods: analytical", "Text generation: prompting, output consistency, inference settings", "M D E", A, [L(r"temperature 0"), L(r"prompt P4"), ("fact", inference_settings)]),
  ("6d", "Methods: analytical", "Initial and post-processed LLM output", A, A, [L(r"strict JSON"), L(r"Consensus network\.")]),
  ("6e", "Methods: analytical", "Classification rules and thresholds", A, "C OF", [L(r"unanimous votes were final"), L(r"at least two of the six")]),
- ("7a", "Methods: LLM output", "Output quality against a gold standard, with error types", A, "QA IR DG SS MT", [L(r"Entity validation: accuracy"), L(r"Validated mapping to curated references", "Results")]),
- ("7b", "Methods: LLM output", "Relevance of metrics to use; link to human evaluation", "E H", A, [L(r"trial precedent is the benchmark")]),
- ("7c", "Methods: LLM output", "Outcome definition and computation; inference dates for closed-source LLMs", "E H", A, [L(r"had trial precedent when"), ("note", "all models open-weight; no closed-source inference dates")]),
+ ("7a", "Methods: LLM output", "Output quality against a gold standard, with error types", A, "QA IR DG SS MT", [L(r"Entity validation: accuracy"), L(r"judged correct", "Results")]),
+ ("7b", "Methods: LLM output", "Relevance of metrics to use; link to human evaluation", "E H", A, [L(r"development split of DrugProt"), L(r"PrimeKG v2\\cite")]),
+ ("7c", "Methods: LLM output", "Outcome definition and computation; inference dates for closed-source LLMs", "E H", A, [L(r"Testable combination selection|selection protocol"), L(r"run on Dec 9, 2026")]),
  ("7d", "Methods: LLM output", "Assessors, instructions and inter-assessor agreement", A, A, [L(r"three LLMs not used for extraction"), L(r"(kappa|inter-?(rater|assessor|annotator) agreement)"), ("fact", judge_agreement)]),
- ("7e", "Methods: LLM output", "Comparison with other LLMs, humans or benchmarks", A, A, [L(r"Borda"), L(r"each model alone")]),
+ ("7e", "Methods: LLM output", "Comparison with other LLMs, humans or benchmarks", A, A, [L(r"compared with those of each individual model"), L(r"five commercial models")]),
  ("8a", "Methods: annotation", "Labeling method and guidelines", A, A, [L(r"judged with prompt P6"), L(r"P6: Validation of Name Mapping", "supp")]),
  ("8b", "Methods: annotation", "Number of annotators, share double-annotated, agreement", A, A, [L(r"200 drug and 200 target"), ("fact", judge_agreement)]),
  ("8c", "Methods: annotation", "Annotator background or labeling-model characteristics", A, A, [L(r"gpt-oss-120b")]),
- ("9a", "Methods: prompting", "Prompt design, curation and selection", A, A, [L(r"Prompt design\."), L(r"prompt templates", "supp")]),
+ ("9a", "Methods: prompting", "Prompt design, curation and selection", A, A, [L(r"prompt P4"), L(r"prompt templates", "supp")]),
  ("9b", "Methods: prompting", "Data used to develop prompts", A, A, [("author", "prompt_development_data")]),
  ("10", "Methods: summarization", "Preprocessing before summarization", A, "SS", []),
  ("11", "Methods: instruction tuning", "Instructions, data and evaluators for tuning or alignment", "M D", A, [("propose_na", "no instruction tuning or alignment was done")]),
- ("12", "Methods: compute", "Compute used (hardware, time, cost)", "M D E", A, [L(r"(GPU|Google Cloud|Explorer cluster|V100)"), ("author", "compute_bulk"), ("author", "compute_rag_trial"), ("fact", gpu)]),
+ ("12", "Methods: compute", "Compute used (hardware, time, cost)", "M D E", A, [L(r"(GPU|Google Cloud|National Research Platform)"), ("author", "compute_bulk"), ("author", "compute_benchmark")]),
  ("13", "Ethics", "Ethics approval and consent or waiver", A, A, [("author", "ethics")]),
  ("14a", "Open science", "Funding and funder role", A, A, [L(r"supported in part by|funded by")]),
  ("14b", "Open science", "Conflicts of interest", A, A, [L(r".", "Competing interests")]),
@@ -200,7 +192,7 @@ ITEMS = [
  ("16a", "Results: data", "Flow of data and counts", "E H", A, [L(r"fig:workflow", "Results")]),
  ("16b", "Results: data", "Characteristics overall and per source", "E H", A, [L(r"tab:evidence", "Results")]),
  ("16c", "Results: data", "Development versus evaluation data compared", "E H", A, [("propose_na", "no development/evaluation split of patient data; no clinical variables")]),
- ("16d", "Results: data", "Counts per analysis", "E H", A, [L(r"tab:pathway|tab:pairs|tab:ranking", "Results")]),
+ ("16d", "Results: data", "Counts per analysis", "E H", A, [L(r"tab:pathway|tab:pairs|fig:gates", "Results")]),
  ("17", "Results: performance", "Performance on pre-specified metrics or human evaluation", A, A, [L(r"precision", "Results"), L(r"91\.0|\\pctDrugCorrect|correct", "Results")]),
  ("18", "Results: updating", "LLM updating and resulting performance", A, A, [("propose_na", "models were not updated during the study")]),
  ("19a", "Discussion", "Interpretation against objectives and prior work", A, A, [L(r".", "Discussion")]),
@@ -211,15 +203,15 @@ ITEMS = [
  ("19f", "Discussion", "User interaction requirements and expertise needed", "E H", A, [L(r"(expertise|expert) (is|are)? ?(needed|required)|requires? (domain )?expert")]),
  ("19g", "Discussion", "Next steps for applicability and generalizability", A, A, [L(r"other diseases|future|experimental testing|would need", "Discussion")]),
  ("2a", "Abstract", "LLM study, task, population, outcome", A, A, [L(r"large language model", "Abstract")]),
- ("2b", "Abstract", "Context, use case, rationale", "E H", A, [L(r"Network medicine needs", "Abstract")]),
+ ("2b", "Abstract", "Context, use case, rationale", "E H", A, [L(r"testable drug combinations", "Abstract")]),
  ("2c", "Abstract", "Objectives", A, A, [L(r"We present Lit2Net", "Abstract")]),
  ("2d", "Abstract", "Key elements of the setting", A, A, [L(r"PubMed abstracts", "Abstract")]),
  ("2e", "Abstract", "Data used and any selective use", "M D E", A, [L(r"\\nAbstracts\{\}", "Abstract")]),
  ("2f", "Abstract", "Names and versions of the LLMs", A, A, [L(r"Llama|Qwen|Gemma|Mistral", "Abstract")]),
  ("2g", "Abstract", "LLM-building steps (tuning, alignment)", "M D", A, [("propose_na", "no LLM was built or tuned")]),
- ("2h", "Abstract", "Tasks the LLMs performed, inputs and outputs", A, A, [L(r"drug--target relationships", "Abstract")]),
- ("2i", "Abstract", "Evaluation data, endpoint, measures", A, A, [L(r"trial precedent|validated", "Abstract")]),
- ("2j", "Abstract", "Main results", A, A, [L(r"odds ratio|\\nConsensusEdges", "Abstract")]),
+ ("2h", "Abstract", "Tasks the LLMs performed, inputs and outputs", A, A, [L(r"drug--target edges", "Abstract")]),
+ ("2i", "Abstract", "Evaluation data, endpoint, measures", A, A, [L(r"validated|DrugProt", "Abstract")]),
+ ("2j", "Abstract", "Main results", A, A, [L(r"\\dpFoneTwo|\\nConsensusEdges", "Abstract")]),
  ("2k", "Abstract", "Broader implications", A, A, [L(r"transfer|other diseases|prioriti", "Abstract")]),
  ("2l", "Abstract", "Registration number", "H", A, []),
 ]

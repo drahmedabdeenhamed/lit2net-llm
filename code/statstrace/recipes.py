@@ -691,3 +691,181 @@ PW = "manuscript/prior_work_search/counts_2026-11-13.tsv"
 def g_prior():
     c = {r["query"]: int(r["count"]) for r in csv.DictReader(open(PW), delimiter="\t")}
     return {"prior:A": (str(c["A"]), c["A"]), "prior:D": (str(c["D"]), c["D"])}
+
+# ================================================================ 10. journal version: link validation, gates, DrugCombDB (Dec 10, 2026)
+# Each recipe recomputes from the row-level output where one exists (CSV), and otherwise from the counts the
+# check script saved; percentages, Wilson intervals and Fisher's exact tests are recomputed here.
+DPP = "outs_v2/checks/drugprot_development_published.json"
+DPG = "outs_v2/checks/drugprot_development_gemma-4-31B.json"
+DPC = "outs_v2/checks/drugprot_development_commercial.json"
+PKC = "outs_v2/checks/primekg_links_consensus.csv"; PKJ = "outs_v2/checks/primekg_agreement.json"
+JDC = "outs_v2/cleanup/edge_vote_summary_consensus.json"; JDP = "outs_v2/cleanup/edge_vote_summary_pathway.json"
+B2S = "outs_v2/cleanup/b2_summary.json"
+def _prf(v):
+    tp, fp, fn = v["tp"], v["fp"], v["fn"]; p = tp / (tp + fp); r = tp / (tp + fn); return 100 * p, 100 * r, 2 * p * r / (p + r)
+def _wil(k, n, z=1.959963984540054):
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return 100 * (c - h), 100 * (c + h)
+_W5 = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+@group("current_validation", [DPP, DPG, DPC, PKC, PKJ, JDC, JDP, B2S],
+       note="DrugProt counts are from code/checks/drugprot_benchmark.py (published panel, all relation classes, names mapped); "
+            "PrimeKG rows from code/checks/primekg_agreement.py; judge votes summarized by the link-review script.")
+@meta({**{f"dpPrec{w}": (f"{DPP}: all_relation_classes.mapped, k={k}: tp, fp", ["precision = tp / (tp + fp)", "x 100, one decimal"]) for k, w in _W5.items()},
+       "dpRecTwo": (f"{DPP}: k=2: tp, fn", ["recall = tp / (tp + fn)", "x 100, one decimal"]),
+       "dpFoneTwo": (f"{DPP}: k=2: tp, fp, fn", ["F1 = 2PR / (P + R)", "three decimals"]),
+       "dpFoneBest": (f"{DPP}: each single model: tp, fp, fn", ["F1 of each model", "largest, three decimals"]),
+       "dpPredSix": (f"{DPP}: k=6: tp, fp", ["predicted links = tp + fp"]),
+       "dpPrecSixLo": (f"{DPP}: k=6", ["Wilson 95% interval of tp / (tp + fp)", "lower bound, one decimal"]),
+       "dpPrecSixHi": (f"{DPP}: k=6", ["Wilson 95% interval of tp / (tp + fp)", "upper bound, one decimal"]),
+       "dpFoneLarge": (f"{DPG}: gemma-4-31B", ["F1 from tp, fp, fn", "three decimals"]),
+       "dpFoneComMin": (f"{DPC}: each commercial model", ["F1 from tp, fp, fn", "smallest, three decimals"]),
+       "dpFoneComMax": (f"{DPC}: each commercial model", ["F1 from tp, fp, fn", "largest, three decimals"]),
+       "pkTestable": (f"{PKC}: column testable", ["count rows with testable = True"]),
+       "pkPct": (f"{PKC}: columns testable, in_primekg", ["rows in PrimeKG / testable rows", "x 100, one decimal"]),
+       "pkPctTwo": (f"{PKC}: testable rows with model_count = 2", ["share in PrimeKG", "x 100, one decimal"]),
+       "pkPctSix": (f"{PKC}: testable rows with model_count = 6", ["share in PrimeKG", "x 100, one decimal"]),
+       "pkChance": (f"{PKJ}: consensus.chance_pct_median (median of 20 target shuffles, seed 20261209)", ["read the value", "two decimals"]),
+       **{f"jd{w}{x}": (f"{f}: supported, links_judged", st_) for w, f in (("Cons", JDC), ("Path", JDP)) for x, st_ in (
+           ("N", ["read links_judged"]), ("Pct", ["supported / links_judged x 100, one decimal"]),
+           ("Lo", ["Wilson 95% interval", "lower bound, one decimal"]), ("Hi", ["Wilson 95% interval", "upper bound, one decimal"]))},
+       "nConsensusEdgesMapped": (f"{B2S}: v2_consensus_edges", ["read the value"]),
+       "dpTitleOnly": (f"{DPP}: note (share of gold relations whose entities appear only in the title, computed by drugprot_benchmark.py)", ["read the percentage"])})
+def g_current_validation():
+    out = {}; dp = json.load(open(DPP))["all_relation_classes"]["mapped"]
+    for k, w in _W5.items(): p = _prf(dp[f"k={k}"])[0]; out[f"dpPrec{w}"] = (f"{p:.1f}", p)
+    p, r, f = _prf(dp["k=2"]); out["dpRecTwo"] = (f"{r:.1f}", r); out["dpFoneTwo"] = (f"{f:.3f}", f)
+    b = max(_prf(v)[2] for m, v in dp.items() if not m.startswith("k=")); out["dpFoneBest"] = (f"{b:.3f}", b)
+    t6, n6 = dp["k=6"]["tp"], dp["k=6"]["tp"] + dp["k=6"]["fp"]; lo, hi = _wil(t6, n6)
+    out.update(dpPredSix=(str(n6), n6), dpPrecSixLo=(f"{lo:.1f}", lo), dpPrecSixHi=(f"{hi:.1f}", hi))
+    g = _prf(json.load(open(DPG))["all_relation_classes"]["mapped"]["gemma-4-31B"])[2]; out["dpFoneLarge"] = (f"{g:.3f}", g)
+    c = [_prf(v)[2] for m, v in json.load(open(DPC))["all_relation_classes"]["mapped"].items() if not m.startswith("k=")]
+    out["dpFoneComMin"] = (f"{min(c):.3f}", min(c)); out["dpFoneComMax"] = (f"{max(c):.3f}", max(c))
+    T = [r for r in rows(PKC) if r["testable"] == "True"]; h = sum(r["in_primekg"] == "True" for r in T)
+    out["pkTestable"] = (fmt(len(T)), len(T)); out["pkPct"] = (pct(h, len(T)), 100 * h / len(T))
+    for k, w in ((2, "Two"), (6, "Six")):
+        S = [r for r in T if int(r["model_count"]) == k]; hh = sum(r["in_primekg"] == "True" for r in S)
+        out[f"pkPct{w}"] = (pct(hh, len(S)), 100 * hh / len(S))
+    ch = json.load(open(PKJ))["consensus"]["chance_pct_median"]; out["pkChance"] = (f"{ch:.2f}", ch)
+    for w, f_ in (("Cons", JDC), ("Path", JDP)):
+        v = json.load(open(f_)); k, n = v["supported"], v["links_judged"]; lo, hi = _wil(k, n)
+        out.update({f"jd{w}N": (str(n), n), f"jd{w}Pct": (pct(k, n), 100 * k / n), f"jd{w}Lo": (f"{lo:.1f}", lo), f"jd{w}Hi": (f"{hi:.1f}", hi)})
+    e = json.load(open(B2S))["v2_consensus_edges"]; out["nConsensusEdgesMapped"] = (fmt(e), e)
+    t = int(re.search(r"(\d+)% of gold", json.load(open(DPP))["note"]).group(1)); out["dpTitleOnly"] = (str(t), t)
+    return out
+
+TRI = "outs_v2/overlay/overlay_triples.csv"; PKP = "outs_v2/checks/primekg_links_pathway.csv"
+FDA = "outs_v2/cleanup/drug_fda_flags.csv"; CSUM = "outs_v2/contract/contract_summary.json"; CPAIRS = "outs_v2/contract/contract_pairs.csv"
+CALL = "outs_v2/combinations_all/stats.json"
+_GW = (("One", 1), ("Two", 2), ("Three", 3))
+@group("current_gates", [TRI, PKP, FDA, CSUM, CPAIRS, CALL],
+       note="Gates of COMBO_CONTRACT.md, counted again from the overlay links; gate 4 (complementarity) is read from the "
+            "contract run (contract_summary.json) and its pair list.")
+@meta({**{f"gate{w}Links": (f"{TRI} after gate {i}", [["model_count = 6"], ["and (drug, target) curated in " + PKP], ["and drug FDA-approved in " + FDA]][i - 1] + ["count distinct (drug, target)"]) for w, i in _GW},
+       **{f"gate{w}Drugs": (f"{TRI} after gate {i}", ["as for the links", "count distinct drugs"]) for w, i in _GW},
+       "gateThreeDrugsLess": (f"{TRI} after gate 3", ["distinct drugs minus one"]),
+       "gateCandPairs": (f"{TRI} after gate 3", ["n drugs", "n (n - 1) / 2"]),
+       "gateComp": (f"{CSUM}: K=6.complementary_on_contract_links", ["read the value"]),
+       "nTestable": (f"{CPAIRS}", ["count rows"]),
+       "pctTestable": (f"{CPAIRS} and {CALL}: n_pairs", ["testable pairs / all complementary pairs x 100", "two decimals"])})
+def g_current_gates():
+    pk = {(r["drug"], r["target"]) for r in rows(PKP) if r["in_primekg"] == "True"}
+    fda = {r["drug"] for r in rows(FDA) if r["fda_approved"] in ("1", "True", "true")}
+    s = [r for r in rows(TRI) if int(float(r["model_count"])) >= 6]; stages = [s]
+    s = [r for r in s if (r["drug"], r["target"]) in pk]; stages.append(s)
+    s = [r for r in s if r["drug"] in fda]; stages.append(s)
+    out = {}
+    for (w, _), S in zip(_GW, stages):
+        l = len({(r["drug"], r["target"]) for r in S}); d = len({r["drug"] for r in S})
+        out[f"gate{w}Links"] = (fmt(l), l); out[f"gate{w}Drugs"] = (fmt(d), d)
+    d3 = out["gateThreeDrugs"][1]; out["gateThreeDrugsLess"] = (str(d3 - 1), d3 - 1)
+    out["gateCandPairs"] = (fmt(d3 * (d3 - 1) // 2), d3 * (d3 - 1) // 2)
+    c = json.load(open(CSUM))["K=6"]["complementary_on_contract_links"]; out["gateComp"] = (fmt(c), c)
+    n = sum(1 for _ in rows(CPAIRS)); N = json.load(open(CALL))["n_pairs"]
+    out["nTestable"] = (fmt(n), n); out["pctTestable"] = (f"{100 * n / N:.2f}", 100 * n / N)
+    return out
+
+DCC = "outs_v2/checks/drugcombdb_pairs_contract.csv"; DCA = "outs_v2/checks/drugcombdb_pairs_all.csv"
+DCJ = "outs_v2/checks/drugcombdb_overlap_contract.json"
+_DCK = (("screen", "Scr"), ("antagonism", "Ant"), ("screen_syn", "Syn"), ("screen_er", "Er"))
+@group("current_drugcombdb", [DCC, DCA, DCJ],
+       note="Pair-level flags from code/checks/drugcombdb_overlap.py (--cand contract and all). A pair is new when it was "
+            "never screened together and never reported as a combination. Denominators (pairs testable against a source, "
+            "both drugs present in it) are read from the saved summary; the pair CSV holds the hits.")
+@meta({"dcBothScreened": (f"{DCJ}: complementary.screen.testable", ["read the value"]),
+       "dcTogether": (f"{DCC}: column screen", ["count rows with screen = 1"]),
+       "dcNotTogether": (f"{DCJ} and {DCC}", ["testable against screens - rows with screen = 1"]),
+       "dcUnscreened": (f"{DCC} and {DCJ}", ["all rows - testable against screens"]),
+       "dcNew": (f"{DCC}: columns screen, reported", ["count rows with screen = 0 and reported = 0"]),
+       "pctNew": (f"{DCC}", ["new / all rows x 100, one decimal"]), "pctNewRound": (f"{DCC}", ["new / all rows x 100, no decimals"]),
+       "pctNewLo": (f"{DCC}", ["Wilson 95% interval of new / all rows", "lower bound, one decimal"]),
+       "pctNewHi": (f"{DCC}", ["Wilson 95% interval of new / all rows", "upper bound, one decimal"]),
+       "dcNewAll": (f"{DCA}: columns screen, reported", ["count rows with screen = 0 and reported = 0"]),
+       "pctNewAll": (f"{DCA}", ["new / all rows x 100, one decimal"]),
+       **{f"dc{w}{g}{x}": (f"{DCJ}: {'complementary' if g == 'Sel' else 'non_complementary_same_drugs'}.{k}", st_)
+          for k, w in _DCK for g in ("Sel", "Rest") for x, st_ in (("", ["in_source / testable x 100, one decimal"]),
+              ("Lo", ["Wilson 95% interval", "lower bound, one decimal"]), ("Hi", ["Wilson 95% interval", "upper bound, one decimal"]))},
+       **{f"dc{w}P": (f"{DCJ}: {k} in both groups", ["2 x 2 table: in source / not, selected / non-complementary",
+                                                     "Fisher's exact test, two-sided", "three decimals below 0.1, else two"]) for k, w in _DCK}})
+def g_current_drugcombdb():
+    from scipy.stats import fisher_exact
+    j = json.load(open(DCJ)); sel, rest = j["complementary"], j["non_complementary_same_drugs"]
+    R = list(rows(DCC)); n = len(R); tog = sum(r["screen"] == "1" for r in R); bs = sel["screen"]["testable"]
+    assert tog == sel["screen"]["in_source"]
+    new = sum(r["screen"] == "0" and r["reported"] == "0" for r in R); lo, hi = _wil(new, n)
+    out = {"dcBothScreened": (str(bs), bs), "dcTogether": (str(tog), tog), "dcNotTogether": (str(bs - tog), bs - tog),
+           "dcUnscreened": (str(n - bs), n - bs), "dcNew": (str(new), new), "pctNew": (pct(new, n), 100 * new / n),
+           "pctNewRound": (pct(new, n, 0), 100 * new / n), "pctNewLo": (f"{lo:.1f}", lo), "pctNewHi": (f"{hi:.1f}", hi)}
+    na = tot = 0
+    for r in rows(DCA):
+        tot += 1; na += r["screen"] == "0" and r["reported"] == "0"
+    out["dcNewAll"] = (fmt(na), na); out["pctNewAll"] = (pct(na, tot), 100 * na / tot)
+    for k, w in _DCK:
+        assert sum(r[k] == "1" for r in R) == sel[k]["in_source"]
+        for grp, g in ((sel[k], "Sel"), (rest[k], "Rest")):
+            a, b = grp["in_source"], grp["testable"]; lo, hi = _wil(a, b)
+            out[f"dc{w}{g}"] = (pct(a, b), 100 * a / b); out[f"dc{w}{g}Lo"] = (f"{lo:.1f}", lo); out[f"dc{w}{g}Hi"] = (f"{hi:.1f}", hi)
+        a, b = sel[k], rest[k]
+        p = fisher_exact([[a["in_source"], a["testable"] - a["in_source"]], [b["in_source"], b["testable"] - b["in_source"]]])[1]
+        out[f"dc{w}P"] = (f"{p:.3f}" if p < 0.1 else f"{p:.2f}", p)
+    return out
+
+# Current manuscript only: complementary pairs over ALL drugs (no top-500 cutoff). Registered unless STATSTRACE_PAPER=earlier,
+# replacing the journal (top-500) recipes of the same names.
+CPA = "outs_v2/combinations_all/complementary_pairs_all.csv"; BRA = "outs/er_branches/er_branches_all.csv"
+if os.environ.get("STATSTRACE_PAPER", "manuscript") == "manuscript":
+    _ARM6 = ["Genomic/Nuclear", "EGFR/MAPK", "PKA/cAMP", "PI3K/AKT", "PLCβ/PKC", "Other"]
+    @group("current_pairs_all", [TRI, BRA, CPA],
+           note="Recomputed from the overlay links (model count at least 2) by enumerating every drug pair; drugs with "
+                "identical branch and target sets are grouped. The pair count is also checked against the saved pair list.")
+    @meta({"nTopDrugs": (f"{TRI}: rows with model_count >= 2", ["count distinct drugs"]),
+           "nCandPairs": (f"{TRI}", ["n drugs", "n (n - 1) / 2 possible pairs"]),
+           "nPairs": (f"{TRI} and {CPA}", ["pairs in which each drug reaches a branch the other does not", "check: equals the rows of the pair list"]),
+           "pctPairs": (f"{TRI}", ["complementary / possible pairs x 100, one decimal"]),
+           "pctGenEgfr": (f"{TRI} and {BRA}: arm of each branch", ["pairs whose unique branches join the Genomic/Nuclear and EGFR/MAPK arms", "/ complementary pairs x 100, no decimals"]),
+           "pctPIthreeK": (f"{TRI} and {BRA}", ["pairs with a unique branch of either drug in PI3K/AKT", "/ complementary pairs x 100, no decimals"]),
+           "pctPLC": (f"{TRI} and {BRA}", ["pairs with a unique branch of either drug in PLCβ/PKC", "/ complementary pairs x 100, one decimal"]),
+           "pctEgfr": (f"{TRI}: column target", ["pairs with EGFR among either drug's targets", "/ complementary pairs x 100, no decimals"]),
+           "topTargetPair": (f"{TRI}: column target", ["for each pair, the target combinations with one target from each drug", "most frequent combination"]),
+           "pctTopTargetPair": (f"{TRI}: column target", ["pairs containing the most frequent target combination", "/ complementary pairs x 100, no decimals"])})
+    def g_current_pairs_all():
+        arm = {b["path"]: b["arm"] for b in rows(BRA)}; br = collections.defaultdict(set); tg = collections.defaultdict(set)
+        for r in rows(TRI):
+            if int(r["model_count"]) >= 2: br[r["drug"]].add(r["branch"]); tg[r["drug"]].add(r["target"])
+        P = list(collections.Counter((frozenset(br[d]), frozenset(tg[d])) for d in br).items())
+        nd = len(br); poss = nd * (nd - 1) // 2; n = egfr = 0; cell = collections.Counter(); armc = collections.Counter(); tp = collections.Counter()
+        for i, ((A, ta), ca) in enumerate(P):
+            for (B, tb), cb in P[i + 1:]:
+                if not (A - B) or not (B - A): continue
+                w = ca * cb; n += w
+                ua = {arm[p] for p in A - B}; ub = {arm[p] for p in B - A}
+                cs = {tuple(sorted((a, b), key=_ARM6.index)) for a in ua for b in ub}
+                for c_ in cs: cell[c_] += w
+                for a in {a for c_ in cs for a in c_}: armc[a] += w
+                for k in {tuple(sorted((x, y))) for x in ta for y in tb if x != y}: tp[k] += w
+                if "EGFR" in (ta | tb): egfr += w
+        assert n == sum(1 for _ in rows(CPA)), "pair count differs from the saved pair list"
+        (tk, tv), = tp.most_common(1)
+        return {"nTopDrugs": (fmt(nd), nd), "nCandPairs": (fmt(poss), poss), "nPairs": (fmt(n), n), "pctPairs": (pct(n, poss), 100 * n / poss),
+                "pctGenEgfr": (f"{100*cell[('Genomic/Nuclear', 'EGFR/MAPK')]/n:.0f}", None), "pctPIthreeK": (f"{100*armc['PI3K/AKT']/n:.0f}", None),
+                "pctPLC": (f"{100*armc['PLCβ/PKC']/n:.1f}", None), "pctEgfr": (f"{100*egfr/n:.0f}", None),
+                "topTargetPair": ("--".join(tk), None), "pctTopTargetPair": (f"{100*tv/n:.0f}", None)}

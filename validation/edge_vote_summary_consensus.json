@@ -1,0 +1,41 @@
+{
+ "pool": "consensus",
+ "seed": 20261111,
+ "judges": [
+  "glm-5",
+  "deepseek-v4-flash",
+  "gemma",
+  "qwen3-small"
+ ],
+ "served_by": {
+  "glm-5": [
+   "Inferact/GLM-5.3-NVFP4"
+  ],
+  "deepseek-v4-flash": [
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  ],
+  "gemma": [
+   "google/gemma-4-31B-it-qat-w4a16-ct"
+  ],
+  "qwen3-small": [
+   "Qwen/Qwen3.8-27B-FP8"
+  ]
+ },
+ "rule": "supported when more than half of the judges say yes; a link is supported when at least one of its abstracts is",
+ "date": "2026-12-09",
+ "links_sampled": 200,
+ "links_judged": 200,
+ "supported": 179,
+ "not_supported": 16,
+ "undecided": 5,
+ "precision_pct": 89.5,
+ "ci95_pct": [
+  84.5,
+  93.0
+ ],
+ "abstract_items": 282,
+ "abstract_items_supported": 230,
+ "abstract_items_to_adjudicate": 27,
+ "calls_failed_this_run": 0,
+ "votes_missing": 1
+}

@@ -12,16 +12,21 @@ Run from hamed-litmine/:  python3 code/statstrace/scan_pairs.py [--out report.ts
 --max-mb N   read at most the first N MB of each file (default 64; 0 = whole file). Files larger than that are
              marked "first N MB" in the report.
 --root DIR   scan DIR instead of hamed-litmine/ (for example the release folder)
+--protect-rank N  block only the pairs named in PROTECTED_PAIRS.txt and every pair ranked N or better in any run,
+             instead of every candidate pair. This is the release policy agreed on 2026-12-09: the patented
+             combination and the top 10 are withheld, the rest of the ranking may be published so that the
+             ranking and its evaluation can be reproduced. Without this flag the scan blocks every pair, as before.
 --budget S --state F   stop after S seconds and continue from state file F on the next run (for short shells).
 """
-import collections, csv, fnmatch, glob, io, os, subprocess, sys, zipfile
+import collections, csv, fnmatch, glob, io, os, re, subprocess, sys, zipfile
 import ahocorasick
 csv.field_size_limit(10**9)
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(os.path.dirname(os.path.dirname(HERE))); sys.path.insert(0, HERE)
 
-WITHHELD = {l.strip() for l in open("WITHHELD_FILES.txt") if l.strip() and not l.startswith("#")}
+WITHHELD = {l.strip() for l in open("WITHHELD_FILES.txt") if l.strip() and not l.startswith("#")} if os.path.exists("WITHHELD_FILES.txt") else set()   # not in the public copy
 PAIRS = {}            # frozenset(a, b) -> (best rank over runs, precedent)
-for f in sorted(glob.glob("outs*/comborank/comborank_all_pairs.csv")):
+for f in sorted(glob.glob("outs*/comborank/comborank_all_pairs.csv") +
+                glob.glob("outs_ablation/*/comborank/comborank_all_pairs.csv")):   # ablation configs rank pairs too
     for r in csv.DictReader(open(f)):
         k = frozenset((r["drug_a"].lower().strip(), r["drug_b"].lower().strip()))
         rk = float(r["comborank_rank"]); prec = r["verified"] == "True"
@@ -29,6 +34,16 @@ for f in sorted(glob.glob("outs*/comborank/comborank_all_pairs.csv")):
 import recipes                                   # v2 pairs rebuilt from the overlay triples (works without withheld files)
 for a, b in recipes.pair_list()[1]:
     PAIRS.setdefault(frozenset((a.lower(), b.lower())), (1e18, False))
+PROTECT = int(next((sys.argv[i + 1] for i, x in enumerate(sys.argv) if x == "--protect-rank"), 0))
+PROTECTED = set()                                 # pairs blocked whatever their rank (the patented combination)
+if os.path.exists("PROTECTED_PAIRS.txt"):
+    for l in open("PROTECTED_PAIRS.txt", encoding="utf-8"):
+        q = [x.strip().lower() for x in re.split(r"\t|,|\s{2,}", l.split("#")[0].strip()) if x.strip()]
+        if len(q) == 2: PROTECTED.add(frozenset(q))
+if PROTECT:                                       # release policy: block only the protected pairs and the top N
+    for k in PROTECTED: PAIRS.setdefault(k, (1e18, False))
+    PAIRS = {k: v for k, v in PAIRS.items() if v[0] <= PROTECT or k in PROTECTED}
+    if not PROTECTED: print("WARNING: --protect-rank given but PROTECTED_PAIRS.txt holds no pair", file=sys.stderr)
 NAMES = {n for k in PAIRS for n in k if len(n) >= 3}
 A = ahocorasick.Automaton()
 for n in NAMES: A.add_word(n, n)
@@ -104,7 +119,8 @@ def main():
     global ONLY
     ONLY = set(open(arg("--only")).read().split("\n")) - {""} if arg("--only") else None
     done = set(st["done"]); rows = [tuple(r) for r in st["rows"]]; images = st["images"]; skipped = st["skipped"]
-    print(f"pairs: {len(PAIRS):,} across runs; drug names: {len(NAMES):,}", flush=True)
+    print(f"pairs: {len(PAIRS):,} " + (f"(protected: {len(PROTECTED)} named, plus every pair ranked {PROTECT} or better)"
+          if PROTECT else "across runs (every candidate pair)") + f"; drug names: {len(NAMES):,}", flush=True)
     for root, dirs, files in os.walk(arg("--root", ".")):
         dirs[:] = [d for d in dirs if d not in (".git",)]
         for fn in files:

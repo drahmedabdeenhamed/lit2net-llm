@@ -1,0 +1,283 @@
+link,drug,target,n_models,n_pmids,pmid,models_citing_pmid,in_medline,drug_written,target_written
+0,Retinoic acid (RA),Keratins K6 and K16,2,1,15644206,2,True,retinoic acid (ra),keratins k6 and k16
+1,OPC31260,V2 receptors (V2R),3,1,17507604,3,True,opc31260,v2 receptors (v2r)
+2,Debio-1452-NH3,FabI,3,1,31740764,3,True,debio-1452-nh3,fabi
+3,Chartreusin,EGFRvIII,4,1,21584184,4,True,chartreusin,egfrviii
+4,Dexmedetomidine,ERK,2,1,26865131,2,True,dexmedetomidine,erk
+5,Compound 7h,ROR1,3,1,39591876,3,True,compound 7h,ror1
+6,Ripretinib,VEGFR2,2,1,32578014,2,True,ripretinib,vegfr2
+7,Withaferin A (WA),Hsp32,2,1,24718901,2,True,withaferin a (wa),hsp32
+8,Propranolol,cyclic AMP-dependent protein kinase,4,1,3001743,4,True,propranolol,cyclic amp-dependent protein kinase
+9,ICI 118551,beta2-adrenoceptor,3,4,9690863,2,True,ici 118551,beta2-adrenoceptor
+9,ICI 118551,beta2-adrenoceptor,3,4,10685868,2,True,ici 118551,beta2-adrenoceptor
+9,ICI 118551,beta2-adrenoceptor,3,4,32217769,2,True,ici 118551,beta2-adrenoceptor
+10,SB590885,B-Raf,5,1,24492844,5,True,sb590885,b-raf
+11,Nitidine chloride,Bcl-2,5,3,26847477,4,True,nitidine chloride,bcl-2
+11,Nitidine chloride,Bcl-2,5,3,31563649,3,True,nitidine chloride,bcl-2
+11,Nitidine chloride,Bcl-2,5,3,27485415,1,True,nitidine chloride,bcl-2
+12,Rutin,SREBP1,2,1,38394735,2,True,rutin,srebp1
+13,Compound 7,aldose reductase,2,1,1908522,2,True,compound 7,aldose reductase
+14,Ethynylestradiol (EE),16 alpha-hydroxylase,3,1,2913405,3,True,ethynylestradiol (ee),16 alpha-hydroxylase
+15,STI 571,PDGF receptor,4,2,10918610,2,True,sti 571,pdgf receptor
+15,STI 571,PDGF receptor,4,2,12390311,2,True,sti 571,pdgf receptor
+16,Leukotriene-receptor inhibitors,Leukotriene receptor,3,2,15988348,2,True,leukotriene-receptor inhibitors,leukotriene receptor
+16,Leukotriene-receptor inhibitors,Leukotriene receptor,3,2,16334197,1,True,leukotriene-receptor inhibitors,leukotriene receptor
+17,Calcium channel blockers,calcium channels (protein),2,3,8862977,1,True,calcium channel blockers,calcium channels (protein)
+17,Calcium channel blockers,calcium channels (protein),2,3,16298269,1,True,calcium channel blockers,calcium channels (protein)
+17,Calcium channel blockers,calcium channels (protein),2,3,15769809,1,True,calcium channel blockers,calcium channels (protein)
+18,Ribavirin,guanine biosynthesis,4,1,21507975,4,True,ribavirin,guanine biosynthesis
+19,PEC-60,"Na,K-ATPase",2,1,8194590,2,True,pec-60,"na,k-atpase"
+20,LSN335984,P-glycoprotein (P-gp),2,1,22447116,2,True,lsn335984,p-glycoprotein (p-gp)
+21,CPR 1006,protein kinase C (PKC),3,1,10495357,3,True,cpr 1006,protein kinase c (pkc)
+22,TV3279,epsilon PKC isozyme,2,1,15147504,2,True,tv3279,epsilon pkc isozyme
+23,L-isoleucine,L-threonine dehydratase,3,2,6428467,2,True,l-isoleucine,l-threonine dehydratase
+23,L-isoleucine,L-threonine dehydratase,3,2,7292620,2,True,l-isoleucine,l-threonine dehydratase
+24,Didymin,TLR4,5,1,33182043,5,True,didymin,tlr4
+25,Glucagon-like peptide-1 receptor agonists (GLP-1RAs),Afferent arteriole,2,1,37273240,2,True,glucagon-like peptide-1 receptor agonists (glp-1ras),afferent arteriole
+26,RP67580,Neurokinin 1 receptor (NK1R),3,2,24448713,3,True,rp67580,neurokinin 1 receptor (nk1r)
+26,RP67580,Neurokinin 1 receptor (NK1R),3,2,32517655,1,True,rp67580,neurokinin 1 receptor (nk1r)
+27,HY041004,JOSD2,5,1,41351298,5,True,hy041004,josd2
+28,Revacept,Glycoprotein VI (GPVI),5,2,36807826,4,True,revacept,glycoprotein vi (gpvi)
+28,Revacept,Glycoprotein VI (GPVI),5,2,38453424,2,True,revacept,glycoprotein vi (gpvi)
+29,moxonidine,Akt,2,1,25036265,2,True,moxonidine,akt
+30,"1,25-dihydroxy vitamin D3 (VD3)",RB (retinoblastoma) tumor suppressor protein,2,1,7775593,2,True,"1,25-dihydroxy vitamin d3 (vd3)",rb (retinoblastoma) tumor suppressor protein
+31,Anti-PD-1 receptor antibodies,PD-1,2,1,27521108,2,True,anti-pd-1 receptor antibodies,pd-1
+32,LY3009120,PPAR-gamma,3,1,30272260,3,True,ly3009120,ppar-gamma
+33,Pepstatin,Pepsin,4,5,8068640,4,True,pepstatin,pepsin
+33,Pepstatin,Pepsin,4,5,7153500,2,True,pepstatin,pepsin
+33,Pepstatin,Pepsin,4,5,7663352,1,True,pepstatin,pepsin
+34,7E3 antibody,GPIIb/IIIa receptor,4,2,9546919,4,True,7e3 antibody,gpiib/iiia receptor
+34,7E3 antibody,GPIIb/IIIa receptor,4,2,11290593,1,True,7e3 antibody,gpiib/iiia receptor
+35,Hepatocyte growth factor (HGF),plasminogen activator inhibitor-1 (PAI-1),2,2,20001204,2,True,hepatocyte growth factor (hgf),plasminogen activator inhibitor-1 (pai-1)
+35,Hepatocyte growth factor (HGF),plasminogen activator inhibitor-1 (PAI-1),2,2,16902162,1,True,hepatocyte growth factor (hgf),plasminogen activator inhibitor-1 (pai-1)
+36,alpha-chlorohydrin,Spermatogenesis,2,1,410636,2,True,alpha-chlorohydrin,spermatogenesis
+37,Dihexa,Synaptic connectivity,2,1,25455861,2,True,dihexa,synaptic connectivity
+38,Sertraline,Akt/mTOR pathway,3,1,33675613,3,True,sertraline,akt/mtor pathway
+39,Piperine,Binding immunoglobulin protein,3,1,24819444,3,True,piperine,binding immunoglobulin protein
+40,Pinosylvin,inducible nitric oxide synthase (iNOS),3,1,21471724,3,True,pinosylvin,inducible nitric oxide synthase (inos)
+41,Inverse BZR agonists,GABAA receptor,2,1,2459921,2,True,inverse bzr agonists,gabaa receptor
+42,Cerivastatin,fibronectin,2,1,12191973,2,True,cerivastatin,fibronectin
+43,fungicides,Estrogen receptor (ER),2,1,33711575,2,True,fungicides,estrogen receptor (er)
+44,Exemestane,aromatase (estrogen synthetase),2,1,11929341,2,True,exemestane,aromatase (estrogen synthetase)
+45,OX(2) receptor antiserum,OX(2) receptor,2,1,17916408,2,True,ox(2) receptor antiserum,ox(2) receptor
+46,Tiagabine (TGB),GABA-reuptake system (GAT-1),4,1,11780594,4,True,tiagabine (tgb),gaba-reuptake system (gat-1)
+47,"Pyrrolo-1,5-benzoxazepine (PBOX)-15",c-Kit receptor tyrosine kinase,2,1,26885657,2,True,"pyrrolo-1,5-benzoxazepine (pbox)-15",c-kit receptor tyrosine kinase
+48,Cytotoxic T-lymphocyte antigen 4 (CTLA4) inhibitors,cytotoxic T-lymphocyte antigen 4 (CTLA4),2,1,30937824,2,True,cytotoxic t-lymphocyte antigen 4 (ctla4) inhibitors,cytotoxic t-lymphocyte antigen 4 (ctla4)
+49,Shipi Shugan Decoction,NLRP3 inflammasome,2,1,36106027,2,True,shipi shugan decoction,nlrp3 inflammasome
+50,PAR1 antagonist,PAR1,3,2,36670151,2,True,par1 antagonist,par1
+50,PAR1 antagonist,PAR1,3,2,39190381,2,True,par1 antagonist,par1
+51,Arketamine,Macrophage migration inhibitory factor (MIF),4,1,37513925,4,True,arketamine,macrophage migration inhibitory factor (mif)
+52,Guggulutiktaka ghritam extract (GTG),12-lipoxygenase,4,1,30638916,4,True,guggulutiktaka ghritam extract (gtg),12-lipoxygenase
+53,Auranofin,Azurophilic granules (myeloperoxidase),2,1,2548834,2,True,auranofin,azurophilic granules (myeloperoxidase)
+54,TNF-alpha,IkappaB,2,3,16361577,2,True,tnf-alpha,ikappab
+54,TNF-alpha,IkappaB,2,3,15090228,1,True,tnf-alpha,ikappab
+54,TNF-alpha,IkappaB,2,3,22962066,1,True,tnf-alpha,ikappab
+55,Galanin,Insulin release,3,3,2468668,3,True,galanin,insulin release
+55,Galanin,Insulin release,3,3,7681407,1,True,galanin,insulin release
+55,Galanin,Insulin release,3,3,2460348,1,True,galanin,insulin release
+56,Calcium channel inhibitors,Not specified,2,2,37098986,1,True,calcium channel inhibitors,not specified
+56,Calcium channel inhibitors,Not specified,2,2,14603709,1,True,calcium channel inhibitors,not specified
+57,Chrysin,CDK6,2,2,22172011,1,True,chrysin,cdk6
+57,Chrysin,CDK6,2,2,35780240,1,True,chrysin,cdk6
+58,AZD0530,Src family kinase,3,3,19117998,2,True,azd0530,src family kinase
+58,AZD0530,Src family kinase,3,3,18679417,2,True,azd0530,src family kinase
+58,AZD0530,Src family kinase,3,3,17918184,1,True,azd0530,src family kinase
+59,2-[4-(cyclobutylmethyl)piperazin-1-yl]-6-nitroquinoline hydrochloride (AB22),cAMP pathway,2,1,30347827,2,True,2-[4-(cyclobutylmethyl)piperazin-1-yl]-6-nitroquinoline hydrochloride (ab22),camp pathway
+60,ACE inhibitors,bradykinin generation,2,2,8141183,1,True,ace inhibitors,bradykinin generation
+60,ACE inhibitors,bradykinin generation,2,2,8863778,1,True,ace inhibitors,bradykinin generation
+61,GSDMD inhibitors,LRRK2 G2019S,2,1,38607004,2,True,gsdmd inhibitors,lrrk2 g2019s
+62,oophorectomy,Ovaries,3,2,15590318,2,True,oophorectomy,ovaries
+62,oophorectomy,Ovaries,3,2,11850215,1,True,oophorectomy,ovaries
+63,capivasertib,PIK3CA,5,10,38547898,2,True,capivasertib,pik3ca
+63,capivasertib,PIK3CA,5,10,39283299,2,True,capivasertib,pik3ca
+63,capivasertib,PIK3CA,5,10,40525530,2,True,capivasertib,pik3ca
+64,Gadolinium chloride,stretch-activated calcium channels,4,1,9359874,4,True,gadolinium chloride,stretch-activated calcium channels
+65,SGLT2 inhibitors,miRNA expression,2,1,40724919,2,True,sglt2 inhibitors,mirna expression
+66,NOR3,gastrin-induced histamine release,3,1,16527266,3,True,nor3,gastrin-induced histamine release
+67,Cyclosporine A,Parkin,2,1,32116062,2,True,cyclosporine a,parkin
+68,Cocaine,DA autoreceptors,2,1,23054599,2,True,cocaine,da autoreceptors
+69,NPC 31145,p38 MAPK pathway,4,1,12538734,4,True,npc 31145,p38 mapk pathway
+70,Propylthiouracil,Type I deiodinase (D1),4,1,9737986,4,True,propylthiouracil,type i deiodinase (d1)
+71,BMP-6,BMP-RII,3,1,14676131,3,True,bmp-6,bmp-rii
+72,Cyclosporin A (CsA),mitochondrial permeability transition pore (mPTP),5,11,24297180,4,True,cyclosporin a (csa),mitochondrial permeability transition pore (mptp)
+72,Cyclosporin A (CsA),mitochondrial permeability transition pore (mPTP),5,11,32215175,3,True,cyclosporin a (csa),mitochondrial permeability transition pore (mptp)
+72,Cyclosporin A (CsA),mitochondrial permeability transition pore (mPTP),5,11,25050879,2,True,cyclosporin a (csa),mitochondrial permeability transition pore (mptp)
+73,HSP72,FAK,2,1,12611892,2,True,hsp72,fak
+74,trimethoprim,THTR-2,2,1,27803021,2,True,trimethoprim,thtr-2
+75,Forbesione,activated caspase-12,2,1,28101220,2,True,forbesione,activated caspase-12
+76,Cycas thouarsii n-butanol fraction (CTBF),Forkhead box O1,2,1,36182739,2,True,cycas thouarsii n-butanol fraction (ctbf),forkhead box o1
+77,"2-acetamido-1,4-imino-1,2,4-trideoxy-L-arabinitol (LABNAc)",beta-N-acetylhexosaminidase,2,1,19145603,2,True,"2-acetamido-1,4-imino-1,2,4-trideoxy-l-arabinitol (labnac)",beta-n-acetylhexosaminidase
+78,N-cyclopentyladenosine (CPA),adenosine A(1)-receptor (A(1)-receptor),5,1,11815380,5,True,n-cyclopentyladenosine (cpa),adenosine a(1)-receptor (a(1)-receptor)
+79,BI 764198,TRPC6,3,1,37024277,3,True,bi 764198,trpc6
+80,Epigallocatechin-3-gallate (EGCG),AP-1,2,2,33689882,1,True,epigallocatechin-3-gallate (egcg),ap-1
+80,Epigallocatechin-3-gallate (EGCG),AP-1,2,2,12507586,1,True,epigallocatechin-3-gallate (egcg),ap-1
+81,opioid receptors inhibitors,opioid receptors,2,2,29141871,1,True,opioid receptors inhibitors,opioid receptors
+81,opioid receptors inhibitors,opioid receptors,2,2,31264549,1,True,opioid receptors inhibitors,opioid receptors
+82,FAD,P2Y-purinoceptors,3,1,17666921,3,True,fad,p2y-purinoceptors
+83,Coptisine,Endothelium,2,1,22419425,2,True,coptisine,endothelium
+84,Captopril,plasminogen activator inhibitor (PAI),3,3,9152782,2,True,captopril,plasminogen activator inhibitor (pai)
+84,Captopril,plasminogen activator inhibitor (PAI),3,3,9894621,1,True,captopril,plasminogen activator inhibitor (pai)
+84,Captopril,plasminogen activator inhibitor (PAI),3,3,7661384,1,True,captopril,plasminogen activator inhibitor (pai)
+85,Omeprazole,CYP2C19 and CYP3A4 enzymes,2,2,40143036,1,True,omeprazole,cyp2c19 and cyp3a4 enzymes
+85,Omeprazole,CYP2C19 and CYP3A4 enzymes,2,2,37619481,1,True,omeprazole,cyp2c19 and cyp3a4 enzymes
+86,"24R,28S and 24S,28R-epoxy-24-ethylcholesterol (5)",human recombinant aldose reductase,3,1,28956835,3,True,"24r,28s and 24s,28r-epoxy-24-ethylcholesterol (5)",human recombinant aldose reductase
+87,risperidone,human acetylcholinesterase,2,1,21459311,2,True,risperidone,human acetylcholinesterase
+88,Captopril,Systemic arterial pressure,2,1,2163422,2,True,captopril,systemic arterial pressure
+89,Quercetin-3-rhamnoside,Xanthine oxidase (XO),2,1,36204384,2,True,quercetin-3-rhamnoside,xanthine oxidase (xo)
+90,liraglutide,Glucose,3,2,36992825,2,True,liraglutide,glucose
+90,liraglutide,Glucose,3,2,36129996,1,True,liraglutide,glucose
+91,Melarsoprol (MEL),cGAS-STING pathway,2,1,40528981,2,True,melarsoprol (mel),cgas-sting pathway
+92,phenformin,CCAAT-enhancer-binding proteins-alpha/beta,3,1,29589999,3,True,phenformin,ccaat-enhancer-binding proteins-alpha/beta
+93,BMS-777607,MET kinase,6,3,24239626,6,True,bms-777607,met kinase
+93,BMS-777607,MET kinase,6,3,35587009,3,True,bms-777607,met kinase
+93,BMS-777607,MET kinase,6,3,31229873,1,True,bms-777607,met kinase
+94,5'-N-ethylcarboxamide adenosine (NECA),adenosine receptors,3,2,2395111,2,True,5'-n-ethylcarboxamide adenosine (neca),adenosine receptors
+94,5'-N-ethylcarboxamide adenosine (NECA),adenosine receptors,3,2,6280984,1,True,5'-n-ethylcarboxamide adenosine (neca),adenosine receptors
+95,mutant BRCA1,BRCA1,3,1,34224374,3,True,mutant brca1,brca1
+96,"4-amino-5-(4-chlorophenyl)-7-(t-butyl)pyrazolo[3,4-d]pyrimidine (PP2)",CF-BtkB,2,1,25998248,2,True,"4-amino-5-(4-chlorophenyl)-7-(t-butyl)pyrazolo[3,4-d]pyrimidine (pp2)",cf-btkb
+97,ETYA,12-lipoxygenase,2,1,2567595,2,True,etya,12-lipoxygenase
+98,U0126,mitogen-activated protein kinase kinase --> ERK,3,1,11086108,3,True,u0126,mitogen-activated protein kinase kinase --> erk
+99,Proton pump inhibitors,H+/K+ ATPase,6,29,36142643,2,True,proton pump inhibitors,h+/k+ atpase
+99,Proton pump inhibitors,H+/K+ ATPase,6,29,17873465,1,True,proton pump inhibitors,h+/k+ atpase
+99,Proton pump inhibitors,H+/K+ ATPase,6,29,30834583,1,True,proton pump inhibitors,h+/k+ atpase
+100,raffinose sulfate (RS),RBD-ACE2 complex,2,1,37473891,2,True,raffinose sulfate (rs),rbd-ace2 complex
+101,Cycloheximide,messenger RNA translation,3,1,11108255,3,True,cycloheximide,messenger rna translation
+102,Ifit1,Human parainfluenza virus type 3 (PIV3),2,1,27707917,2,True,ifit1,human parainfluenza virus type 3 (piv3)
+103,T26,Pim-3,4,1,21981263,4,True,t26,pim-3
+104,Skim milk powder,GM1 receptor,2,1,19919285,2,True,skim milk powder,gm1 receptor
+105,Nifedipine,Calcium ion channels,2,2,11353803,1,True,nifedipine,calcium ion channels
+105,Nifedipine,Calcium ion channels,2,2,3018802,1,True,nifedipine,calcium ion channels
+106,Docetaxel,Not specified in the abstract,3,83,10952435,2,True,docetaxel,not specified in the abstract
+106,Docetaxel,Not specified in the abstract,3,83,31897602,2,True,docetaxel,not specified in the abstract
+106,Docetaxel,Not specified in the abstract,3,83,35229000,2,True,docetaxel,not specified in the abstract
+107,PKA inhibitor 14-22,protein kinase A (PKA),2,1,25832920,2,True,pka inhibitor 14-22,protein kinase a (pka)
+108,mefanamic acid,COX-1,2,1,18608741,2,True,mefanamic acid,cox-1
+109,Frondoside A,critical signaling cascades,2,1,39177837,2,True,frondoside a,critical signaling cascades
+110,"2-(3-thienyl)-5,6-dihydroxypyrimidine-4-carboxylic acid inhibitors",HCV NS5B polymerase enzyme,2,1,19800789,2,True,"2-(3-thienyl)-5,6-dihydroxypyrimidine-4-carboxylic acid inhibitors",hcv ns5b polymerase enzyme
+111,sorafenib (SOR),vascular endothelial growth factor receptor (VEGFR),3,2,25176394,2,True,sorafenib (sor),vascular endothelial growth factor receptor (vegfr)
+111,sorafenib (SOR),vascular endothelial growth factor receptor (VEGFR),3,2,24549815,1,True,sorafenib (sor),vascular endothelial growth factor receptor (vegfr)
+112,cisplatin,"Autophagy-related proteins (Beclin1, LC3 II/I)",4,1,32802451,4,True,cisplatin,"autophagy-related proteins (beclin1, lc3 ii/i)"
+113,Adenosine,Ca2+ channels,2,2,1338459,1,True,adenosine,ca2+ channels
+113,Adenosine,Ca2+ channels,2,2,8308743,1,True,adenosine,ca2+ channels
+114,Glucocorticoid (GC),Adrenocorticotropic hormone (ACTH),2,1,39214423,2,True,glucocorticoid (gc),adrenocorticotropic hormone (acth)
+115,scopoletin,NQO1,3,1,30584780,3,True,scopoletin,nqo1
+116,denileukin diftitox,unknown,3,3,22010182,1,True,denileukin diftitox,unknown
+116,denileukin diftitox,unknown,3,3,15314509,1,True,denileukin diftitox,unknown
+116,denileukin diftitox,unknown,3,3,24779222,1,True,denileukin diftitox,unknown
+117,L10 (gamma 402-411),GPIIb-IIIa,2,1,3805026,2,True,l10 (gamma 402-411),gpiib-iiia
+118,FK506,progesterone receptor form B (hPR-B),2,1,7521210,2,True,fk506,progesterone receptor form b (hpr-b)
+119,Compound 19,Topoisomerase,5,1,39873887,5,True,compound 19,topoisomerase
+120,chlorantraniliprole,UGT2B17,5,1,27786405,5,True,chlorantraniliprole,ugt2b17
+121,Caulerpa lentillifera extract,alpha-glucosidase,2,1,25183280,2,True,caulerpa lentillifera extract,alpha-glucosidase
+122,Doxantrazole,Mast cell,4,6,8536848,1,True,doxantrazole,mast cell
+122,Doxantrazole,Mast cell,4,6,3929866,1,True,doxantrazole,mast cell
+122,Doxantrazole,Mast cell,4,6,18480553,1,True,doxantrazole,mast cell
+123,miR-27a-3p antagomir,Grb2,3,1,32084559,3,True,mir-27a-3p antagomir,grb2
+124,Vericiguat,soluble guanylyl cyclase (sGC),2,2,34777580,1,True,vericiguat,soluble guanylyl cyclase (sgc)
+124,Vericiguat,soluble guanylyl cyclase (sGC),2,2,35413307,1,True,vericiguat,soluble guanylyl cyclase (sgc)
+125,Nelfinavir,PI3K(p110alpha),2,1,28252027,2,True,nelfinavir,pi3k(p110alpha)
+126,GT-2331,Histamine H3 receptor,6,1,9721022,6,True,gt-2331,histamine h3 receptor
+127,HOE 140,bradykinin type 2 receptor (BK(2)),4,1,14726629,4,True,hoe 140,bradykinin type 2 receptor (bk(2))
+128,Monoclonal antibodies against nectin-4,Heavily pretreated metastatic urothelial carcinoma,2,1,30595755,2,True,monoclonal antibodies against nectin-4,heavily pretreated metastatic urothelial carcinoma
+129,2aw,"STE20/GCK-IV kinase family members including HGK, TNIK and MINK1 kinases",2,1,31877541,2,True,2aw,"ste20/gck-iv kinase family members including hgk, tnik and mink1 kinases"
+130,Trastuzumab,full-length HER2 receptor,3,1,17440164,3,True,trastuzumab,full-length her2 receptor
+131,Tetramethylpyrazine (TMP),phosphatidylinositol 3-kinase (PI3K),4,2,26614511,4,True,tetramethylpyrazine (tmp),phosphatidylinositol 3-kinase (pi3k)
+131,Tetramethylpyrazine (TMP),phosphatidylinositol 3-kinase (PI3K),4,2,20371283,1,True,tetramethylpyrazine (tmp),phosphatidylinositol 3-kinase (pi3k)
+132,Atomoxetine,Noradrenergic reuptake,3,5,38965013,2,True,atomoxetine,noradrenergic reuptake
+132,Atomoxetine,Noradrenergic reuptake,3,5,24965900,1,True,atomoxetine,noradrenergic reuptake
+132,Atomoxetine,Noradrenergic reuptake,3,5,26148114,1,True,atomoxetine,noradrenergic reuptake
+133,Fluconazole,C. neoformans,2,2,15951247,1,True,fluconazole,c. neoformans
+133,Fluconazole,C. neoformans,2,2,22975303,1,True,fluconazole,c. neoformans
+134,cSNX1.3,EGFR,4,1,36253541,4,True,csnx1.3,egfr
+135,N(G)-monomethyl-L-arginine,Total nitric oxide synthase (tNOS),2,1,34251979,2,True,n(g)-monomethyl-l-arginine,total nitric oxide synthase (tnos)
+136,Compound 3,cAMP pathway,3,1,26723175,3,True,compound 3,camp pathway
+137,Laquinimod,CYP3A4,5,1,15764719,5,True,laquinimod,cyp3a4
+138,SB203582,p38 mitogen-activated protein kinase (MAPK),2,1,28365714,2,True,sb203582,p38 mitogen-activated protein kinase (mapk)
+139,Pantoprazole,PKM2,2,1,26870273,2,True,pantoprazole,pkm2
+140,Lianmei Qiwu Decoction (LMQWD),AMP-activated protein kinase (AMPK),2,1,37282948,2,True,lianmei qiwu decoction (lmqwd),amp-activated protein kinase (ampk)
+141,FGF21,ERK1/2,3,4,28949374,3,True,fgf21,erk1/2
+141,FGF21,ERK1/2,3,4,26040473,2,True,fgf21,erk1/2
+141,FGF21,ERK1/2,3,4,32328611,1,True,fgf21,erk1/2
+142,L-canavanine,p21/WAF1,2,1,10076567,2,True,l-canavanine,p21/waf1
+143,cetuximab,PI(3)K/Akt,2,1,19276677,2,True,cetuximab,pi(3)k/akt
+144,ribozymes,receptor tyrosine kinase ras-ERK signalling pathway,3,1,11873574,3,True,ribozymes,receptor tyrosine kinase ras-erk signalling pathway
+145,5Z-7-oxozeaenol,Akt,3,1,41295383,3,True,5z-7-oxozeaenol,akt
+146,Fluticasone,CD38,3,1,16291871,3,True,fluticasone,cd38
+147,everolimus,S6 kinase 1,4,2,15542040,4,True,everolimus,s6 kinase 1
+147,everolimus,S6 kinase 1,4,2,18332470,1,True,everolimus,s6 kinase 1
+148,Proadifen,nicotinic acetylcholine receptor (nAChR),2,1,19754159,2,True,proadifen,nicotinic acetylcholine receptor (nachr)
+149,Ubenimex,leucine aminopeptidase 3 (LAP3),2,1,30880317,2,True,ubenimex,leucine aminopeptidase 3 (lap3)
+150,GA3,Glyoxalase-I,2,1,16028114,2,True,ga3,glyoxalase-i
+151,mu opioid receptor agonist,presynaptic mu opioid receptors,2,1,39141819,2,True,mu opioid receptor agonist,presynaptic mu opioid receptors
+152,Inhibitor 2,HIV reverse transcriptase (HIV-RT),2,1,23673016,2,True,inhibitor 2,hiv reverse transcriptase (hiv-rt)
+153,ACEIs (Angiotensin-converting enzyme inhibitors),Renin-angiotensin system,3,7,18443258,2,True,aceis (angiotensin-converting enzyme inhibitors),renin-angiotensin system
+153,ACEIs (Angiotensin-converting enzyme inhibitors),Renin-angiotensin system,3,7,10694829,1,True,aceis (angiotensin-converting enzyme inhibitors),renin-angiotensin system
+153,ACEIs (Angiotensin-converting enzyme inhibitors),Renin-angiotensin system,3,7,21798417,1,True,aceis (angiotensin-converting enzyme inhibitors),renin-angiotensin system
+154,Rp-8-Br-PET-cGMPS,PDE6alpha,3,1,36989379,3,True,rp-8-br-pet-cgmps,pde6alpha
+155,RP-6306,"Protein kinase, membrane-associated tyrosine/threonine 1 (PKMYT1)",3,1,37345529,3,True,rp-6306,"protein kinase, membrane-associated tyrosine/threonine 1 (pkmyt1)"
+156,U0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (MAPK/ERK),3,3,34244422,1,True,u0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (mapk/erk)
+156,U0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (MAPK/ERK),3,3,17016644,1,True,u0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (mapk/erk)
+156,U0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (MAPK/ERK),3,3,11502738,1,True,u0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (mapk/erk)
+157,Dieldrin,heteromeric GABA(A)R channel,3,1,30580138,3,True,dieldrin,heteromeric gaba(a)r channel
+158,indatraline,muscle AChRs,2,1,11526465,2,True,indatraline,muscle achrs
+159,2-acetyl furanonaphthoquinone (FNQ),Mcl-1,2,1,18458532,2,True,2-acetyl furanonaphthoquinone (fnq),mcl-1
+160,Chalcone,receptor-binding domain (RBD) of SARS-CoV-2 spike (S) protein,3,1,33818470,3,True,chalcone,receptor-binding domain (rbd) of sars-cov-2 spike (s) protein
+161,Metoclopramide,Prolactin secretion,3,2,7069345,2,True,metoclopramide,prolactin secretion
+161,Metoclopramide,Prolactin secretion,3,2,2301647,1,True,metoclopramide,prolactin secretion
+162,2PP7-Pep2-KLAK VLPs,EZH2,3,1,32175029,3,True,2pp7-pep2-klak vlps,ezh2
+163,AM-630,CB(2) receptor,5,3,15249429,5,True,am-630,cb(2) receptor
+163,AM-630,CB(2) receptor,5,3,24304686,4,True,am-630,cb(2) receptor
+163,AM-630,CB(2) receptor,5,3,29285308,2,True,am-630,cb(2) receptor
+164,Diazoxide (DZ),mitochondrial ATP-sensitive potassium (mitoK(ATP)) channel,2,2,21256120,2,True,diazoxide (dz),mitochondrial atp-sensitive potassium (mitok(atp)) channel
+164,Diazoxide (DZ),mitochondrial ATP-sensitive potassium (mitoK(ATP)) channel,2,2,21440599,1,True,diazoxide (dz),mitochondrial atp-sensitive potassium (mitok(atp)) channel
+165,Bisphenol A,c-Fos,2,2,22552965,1,True,bisphenol a,c-fos
+165,Bisphenol A,c-Fos,2,2,33621883,1,True,bisphenol a,c-fos
+166,Bisindolylmaleimide I hydrochloride,protein kinase C,5,3,22846799,5,True,bisindolylmaleimide i hydrochloride,protein kinase c
+166,Bisindolylmaleimide I hydrochloride,protein kinase C,5,3,18414230,2,True,bisindolylmaleimide i hydrochloride,protein kinase c
+166,Bisindolylmaleimide I hydrochloride,protein kinase C,5,3,9124348,1,True,bisindolylmaleimide i hydrochloride,protein kinase c
+167,DRIs,Renin,3,5,19491538,2,True,dris,renin
+167,DRIs,Renin,3,5,22147122,1,True,dris,renin
+167,DRIs,Renin,3,5,27126389,1,True,dris,renin
+168,Bethanechol,protein kinase C,3,2,1353500,2,True,bethanechol,protein kinase c
+168,Bethanechol,protein kinase C,3,2,10734158,1,True,bethanechol,protein kinase c
+169,Hydrocortisone,IRP-1,2,1,21359952,2,True,hydrocortisone,irp-1
+170,Selective estrogen receptor modulators (SERMs),Estrogen receptor (ERalpha),2,1,28112739,2,True,selective estrogen receptor modulators (serms),estrogen receptor (eralpha)
+171,Benganoic acid,acetylcholinesterase,2,1,23106601,2,True,benganoic acid,acetylcholinesterase
+172,Interleukin-2 (IL-2),IL-2 receptor,5,17,6611347,3,True,interleukin-2 (il-2),il-2 receptor
+172,Interleukin-2 (IL-2),IL-2 receptor,5,17,16020508,2,True,interleukin-2 (il-2),il-2 receptor
+172,Interleukin-2 (IL-2),IL-2 receptor,5,17,8099324,2,True,interleukin-2 (il-2),il-2 receptor
+173,Acazicolcept,ICOS,2,1,36862144,2,True,acazicolcept,icos
+174,Mannich bases,thioredoxin reductase (TrxR),3,1,14609342,3,True,mannich bases,thioredoxin reductase (trxr)
+175,ODC1 inhibitor,ornithine decarboxylase (Odc1),4,1,28637295,4,True,odc1 inhibitor,ornithine decarboxylase (odc1)
+176,Rosmarinic acid (RA),Monocyte chemoattractant protein-1 (MCP-1),2,1,28659738,2,True,rosmarinic acid (ra),monocyte chemoattractant protein-1 (mcp-1)
+177,afatinib (AFA),EGFR,2,2,41114264,1,True,afatinib (afa),egfr
+177,afatinib (AFA),EGFR,2,2,36145507,1,True,afatinib (afa),egfr
+178,Proton pump inhibitors (PPIs),Transient receptor potential melastatin cation channels TRPM6 and TRPM7,2,1,39279305,2,True,proton pump inhibitors (ppis),transient receptor potential melastatin cation channels trpm6 and trpm7
+179,bevacizumab,tumor vasculature,2,2,25806286,1,True,bevacizumab,tumor vasculature
+179,bevacizumab,tumor vasculature,2,2,23307858,1,True,bevacizumab,tumor vasculature
+180,Hispidulin,NFATc1,5,1,23791609,5,True,hispidulin,nfatc1
+181,GABA,alpha1beta2gamma2s GABA(A) receptors,2,1,14660012,2,True,gaba,alpha1beta2gamma2s gaba(a) receptors
+182,bisamide compounds,Hedgehog pathway,3,2,22704236,2,True,bisamide compounds,hedgehog pathway
+182,bisamide compounds,Hedgehog pathway,3,2,27186130,1,True,bisamide compounds,hedgehog pathway
+183,Elafibranor (EFN),PPARdelta,2,1,39091710,2,True,elafibranor (efn),ppardelta
+184,NS-398,MKP-3,3,1,15240129,3,True,ns-398,mkp-3
+185,Dihydroergocryptine,alpha receptor,3,1,6261286,3,True,dihydroergocryptine,alpha receptor
+186,aplaviroc (GW-873140),CCR5,6,1,16306033,6,True,aplaviroc (gw-873140),ccr5
+187,Small-molecule inhibitors targeting the VEGF receptor,VEGF receptor,2,1,19362948,2,True,small-molecule inhibitors targeting the vegf receptor,vegf receptor
+188,Clavulanate-type inhibitors,class C beta-lactamases,2,1,8248237,2,True,clavulanate-type inhibitors,class c beta-lactamases
+189,bevacizumab,Epidermal growth factor receptor (EGFR),5,25,37854677,3,True,bevacizumab,epidermal growth factor receptor (egfr)
+189,bevacizumab,Epidermal growth factor receptor (EGFR),5,25,36439491,2,True,bevacizumab,epidermal growth factor receptor (egfr)
+189,bevacizumab,Epidermal growth factor receptor (EGFR),5,25,34859599,2,True,bevacizumab,epidermal growth factor receptor (egfr)
+190,p-ERK inhibitor,ERK cascade,2,1,30460641,2,True,p-erk inhibitor,erk cascade
+191,Ramipril,Smad2/3,3,2,30153328,2,True,ramipril,smad2/3
+191,Ramipril,Smad2/3,3,2,29463869,1,True,ramipril,smad2/3
+192,N-methyl-D-aspartate receptors for glutamate,N-methyl-D-aspartate receptors,2,1,21793014,2,True,n-methyl-d-aspartate receptors for glutamate,n-methyl-d-aspartate receptors
+193,Stearic acid,Trichomonas vaginalis carbamate kinase,3,1,26310620,3,True,stearic acid,trichomonas vaginalis carbamate kinase
+194,Triptolide,Mcl-1,4,5,20878065,4,True,triptolide,mcl-1
+194,Triptolide,Mcl-1,4,5,22033489,3,True,triptolide,mcl-1
+194,Triptolide,Mcl-1,4,5,30395230,3,True,triptolide,mcl-1
+195,4-Cl-d-Phe6Leu17-VIP,VIP receptor,2,1,10334881,2,True,4-cl-d-phe6leu17-vip,vip receptor
+196,Nox2 NADPH oxidase inhibitor,Nox2 NADPH oxidase,2,1,27920123,2,True,nox2 nadph oxidase inhibitor,nox2 nadph oxidase
+197,"[D-Ala2,Met5]enkephalinamide (DAMA)",opioid delta-receptors,3,1,2482149,3,True,"[d-ala2,met5]enkephalinamide (dama)",opioid delta-receptors
+198,cisplatin (DDP),TRPA1,2,1,34790784,2,True,cisplatin (ddp),trpa1
+199,Prostacyclins,Pulmonary hemodynamics,2,1,16547439,2,True,prostacyclins,pulmonary hemodynamics

@@ -1,0 +1,283 @@
+link,drug,target,pmid,glm-5,deepseek-v4-flash,gemma,qwen3-small,majority,agreement
+0,Retinoic acid (RA),Keratins K6 and K16,15644206,yes,yes,yes,yes,supported,unanimous
+1,OPC31260,V2 receptors (V2R),17507604,yes,yes,yes,yes,supported,unanimous
+2,Debio-1452-NH3,FabI,31740764,yes,yes,yes,yes,supported,unanimous
+3,Chartreusin,EGFRvIII,21584184,yes,yes,yes,yes,supported,unanimous
+4,Dexmedetomidine,ERK,26865131,yes,yes,yes,yes,supported,unanimous
+5,Compound 7h,ROR1,39591876,yes,yes,yes,yes,supported,unanimous
+6,Ripretinib,VEGFR2,32578014,yes,yes,yes,yes,supported,unanimous
+7,Withaferin A (WA),Hsp32,24718901,yes,yes,yes,yes,supported,unanimous
+8,Propranolol,cyclic AMP-dependent protein kinase,3001743,no,yes,no,no,not supported,adjudicate
+9,ICI 118551,beta2-adrenoceptor,9690863,yes,yes,yes,yes,supported,unanimous
+9,ICI 118551,beta2-adrenoceptor,10685868,yes,yes,yes,yes,supported,unanimous
+9,ICI 118551,beta2-adrenoceptor,32217769,yes,yes,yes,yes,supported,unanimous
+10,SB590885,B-Raf,24492844,yes,yes,yes,yes,supported,unanimous
+11,Nitidine chloride,Bcl-2,26847477,yes,yes,yes,yes,supported,unanimous
+11,Nitidine chloride,Bcl-2,31563649,yes,yes,yes,yes,supported,unanimous
+11,Nitidine chloride,Bcl-2,27485415,yes,yes,yes,yes,supported,unanimous
+12,Rutin,SREBP1,38394735,yes,yes,yes,no,supported,adjudicate
+13,Compound 7,aldose reductase,1908522,yes,yes,yes,yes,supported,unanimous
+14,Ethynylestradiol (EE),16 alpha-hydroxylase,2913405,yes,yes,yes,yes,supported,unanimous
+15,STI 571,PDGF receptor,10918610,yes,yes,yes,yes,supported,unanimous
+15,STI 571,PDGF receptor,12390311,yes,yes,yes,yes,supported,unanimous
+16,Leukotriene-receptor inhibitors,Leukotriene receptor,15988348,yes,yes,yes,yes,supported,unanimous
+16,Leukotriene-receptor inhibitors,Leukotriene receptor,16334197,yes,yes,no,yes,supported,adjudicate
+17,Calcium channel blockers,calcium channels (protein),8862977,no,no,no,no,not supported,unanimous
+17,Calcium channel blockers,calcium channels (protein),16298269,no,no,no,no,not supported,unanimous
+17,Calcium channel blockers,calcium channels (protein),15769809,no,no,no,no,not supported,unanimous
+18,Ribavirin,guanine biosynthesis,21507975,yes,yes,yes,yes,supported,unanimous
+19,PEC-60,"Na,K-ATPase",8194590,yes,yes,yes,yes,supported,unanimous
+20,LSN335984,P-glycoprotein (P-gp),22447116,yes,yes,yes,yes,supported,unanimous
+21,CPR 1006,protein kinase C (PKC),10495357,yes,yes,yes,yes,supported,unanimous
+22,TV3279,epsilon PKC isozyme,15147504,yes,no,yes,no,undecided,adjudicate
+23,L-isoleucine,L-threonine dehydratase,6428467,yes,yes,yes,yes,supported,unanimous
+23,L-isoleucine,L-threonine dehydratase,7292620,yes,yes,yes,yes,supported,unanimous
+24,Didymin,TLR4,33182043,yes,yes,yes,yes,supported,unanimous
+25,Glucagon-like peptide-1 receptor agonists (GLP-1RAs),Afferent arteriole,37273240,yes,yes,yes,yes,supported,unanimous
+26,RP67580,Neurokinin 1 receptor (NK1R),24448713,yes,yes,yes,yes,supported,unanimous
+26,RP67580,Neurokinin 1 receptor (NK1R),32517655,yes,yes,yes,yes,supported,unanimous
+27,HY041004,JOSD2,41351298,yes,yes,yes,yes,supported,unanimous
+28,Revacept,Glycoprotein VI (GPVI),36807826,yes,yes,yes,yes,supported,unanimous
+28,Revacept,Glycoprotein VI (GPVI),38453424,yes,yes,yes,yes,supported,unanimous
+29,moxonidine,Akt,25036265,yes,yes,yes,yes,supported,unanimous
+30,"1,25-dihydroxy vitamin D3 (VD3)",RB (retinoblastoma) tumor suppressor protein,7775593,yes,yes,yes,yes,supported,unanimous
+31,Anti-PD-1 receptor antibodies,PD-1,27521108,yes,yes,yes,yes,supported,unanimous
+32,LY3009120,PPAR-gamma,30272260,yes,yes,yes,yes,supported,unanimous
+33,Pepstatin,Pepsin,8068640,yes,yes,yes,yes,supported,unanimous
+33,Pepstatin,Pepsin,7153500,yes,yes,yes,yes,supported,unanimous
+33,Pepstatin,Pepsin,7663352,yes,yes,yes,yes,supported,unanimous
+34,7E3 antibody,GPIIb/IIIa receptor,9546919,yes,yes,yes,yes,supported,unanimous
+34,7E3 antibody,GPIIb/IIIa receptor,11290593,yes,yes,yes,yes,supported,unanimous
+35,Hepatocyte growth factor (HGF),plasminogen activator inhibitor-1 (PAI-1),20001204,yes,yes,yes,yes,supported,unanimous
+35,Hepatocyte growth factor (HGF),plasminogen activator inhibitor-1 (PAI-1),16902162,yes,yes,yes,yes,supported,unanimous
+36,alpha-chlorohydrin,Spermatogenesis,410636,yes,yes,yes,yes,supported,unanimous
+37,Dihexa,Synaptic connectivity,25455861,yes,yes,yes,yes,supported,unanimous
+38,Sertraline,Akt/mTOR pathway,33675613,yes,yes,yes,yes,supported,unanimous
+39,Piperine,Binding immunoglobulin protein,24819444,yes,yes,yes,yes,supported,unanimous
+40,Pinosylvin,inducible nitric oxide synthase (iNOS),21471724,yes,yes,yes,yes,supported,unanimous
+41,Inverse BZR agonists,GABAA receptor,2459921,yes,yes,yes,yes,supported,unanimous
+42,Cerivastatin,fibronectin,12191973,yes,yes,yes,yes,supported,unanimous
+43,fungicides,Estrogen receptor (ER),33711575,yes,yes,yes,yes,supported,unanimous
+44,Exemestane,aromatase (estrogen synthetase),11929341,yes,yes,yes,yes,supported,unanimous
+45,OX(2) receptor antiserum,OX(2) receptor,17916408,yes,yes,yes,yes,supported,unanimous
+46,Tiagabine (TGB),GABA-reuptake system (GAT-1),11780594,yes,yes,yes,yes,supported,unanimous
+47,"Pyrrolo-1,5-benzoxazepine (PBOX)-15",c-Kit receptor tyrosine kinase,26885657,yes,yes,yes,no,supported,adjudicate
+48,Cytotoxic T-lymphocyte antigen 4 (CTLA4) inhibitors,cytotoxic T-lymphocyte antigen 4 (CTLA4),30937824,no,no,no,no,not supported,unanimous
+49,Shipi Shugan Decoction,NLRP3 inflammasome,36106027,yes,yes,yes,yes,supported,unanimous
+50,PAR1 antagonist,PAR1,36670151,yes,yes,yes,yes,supported,unanimous
+50,PAR1 antagonist,PAR1,39190381,yes,yes,yes,yes,supported,unanimous
+51,Arketamine,Macrophage migration inhibitory factor (MIF),37513925,yes,yes,yes,yes,supported,unanimous
+52,Guggulutiktaka ghritam extract (GTG),12-lipoxygenase,30638916,yes,yes,yes,yes,supported,unanimous
+53,Auranofin,Azurophilic granules (myeloperoxidase),2548834,yes,yes,yes,yes,supported,unanimous
+54,TNF-alpha,IkappaB,16361577,yes,yes,yes,yes,supported,unanimous
+54,TNF-alpha,IkappaB,15090228,yes,yes,yes,yes,supported,unanimous
+54,TNF-alpha,IkappaB,22962066,no,no,yes,no,not supported,adjudicate
+55,Galanin,Insulin release,2468668,yes,yes,yes,yes,supported,unanimous
+55,Galanin,Insulin release,7681407,yes,yes,yes,yes,supported,unanimous
+55,Galanin,Insulin release,2460348,yes,yes,yes,yes,supported,unanimous
+56,Calcium channel inhibitors,Not specified,37098986,no,no,no,no,not supported,unanimous
+56,Calcium channel inhibitors,Not specified,14603709,no,no,no,no,not supported,unanimous
+57,Chrysin,CDK6,22172011,yes,yes,yes,yes,supported,unanimous
+57,Chrysin,CDK6,35780240,yes,yes,yes,yes,supported,unanimous
+58,AZD0530,Src family kinase,19117998,yes,yes,yes,yes,supported,unanimous
+58,AZD0530,Src family kinase,18679417,yes,yes,yes,yes,supported,unanimous
+58,AZD0530,Src family kinase,17918184,yes,no,yes,yes,supported,adjudicate
+59,2-[4-(cyclobutylmethyl)piperazin-1-yl]-6-nitroquinoline hydrochloride (AB22),cAMP pathway,30347827,yes,yes,yes,yes,supported,unanimous
+60,ACE inhibitors,bradykinin generation,8141183,yes,no,yes,no,undecided,adjudicate
+60,ACE inhibitors,bradykinin generation,8863778,no,no,no,no,not supported,unanimous
+61,GSDMD inhibitors,LRRK2 G2019S,38607004,no,no,no,no,not supported,unanimous
+62,oophorectomy,Ovaries,15590318,yes,yes,yes,yes,supported,unanimous
+62,oophorectomy,Ovaries,11850215,no,no,no,no,not supported,unanimous
+63,capivasertib,PIK3CA,38547898,no,no,no,no,not supported,unanimous
+63,capivasertib,PIK3CA,39283299,no,no,no,no,not supported,unanimous
+63,capivasertib,PIK3CA,40525530,no,no,yes,no,not supported,adjudicate
+64,Gadolinium chloride,stretch-activated calcium channels,9359874,yes,yes,yes,yes,supported,unanimous
+65,SGLT2 inhibitors,miRNA expression,40724919,yes,yes,yes,yes,supported,unanimous
+66,NOR3,gastrin-induced histamine release,16527266,yes,yes,yes,yes,supported,unanimous
+67,Cyclosporine A,Parkin,32116062,yes,yes,yes,yes,supported,unanimous
+68,Cocaine,DA autoreceptors,23054599,no,no,no,no,not supported,unanimous
+69,NPC 31145,p38 MAPK pathway,12538734,yes,yes,yes,yes,supported,unanimous
+70,Propylthiouracil,Type I deiodinase (D1),9737986,yes,yes,yes,yes,supported,unanimous
+71,BMP-6,BMP-RII,14676131,yes,yes,yes,yes,supported,unanimous
+72,Cyclosporin A (CsA),mitochondrial permeability transition pore (mPTP),24297180,yes,yes,yes,yes,supported,unanimous
+72,Cyclosporin A (CsA),mitochondrial permeability transition pore (mPTP),32215175,yes,yes,yes,yes,supported,unanimous
+72,Cyclosporin A (CsA),mitochondrial permeability transition pore (mPTP),25050879,yes,yes,yes,yes,supported,unanimous
+73,HSP72,FAK,12611892,yes,yes,yes,yes,supported,unanimous
+74,trimethoprim,THTR-2,27803021,yes,yes,yes,yes,supported,unanimous
+75,Forbesione,activated caspase-12,28101220,yes,yes,yes,yes,supported,unanimous
+76,Cycas thouarsii n-butanol fraction (CTBF),Forkhead box O1,36182739,yes,yes,yes,yes,supported,unanimous
+77,"2-acetamido-1,4-imino-1,2,4-trideoxy-L-arabinitol (LABNAc)",beta-N-acetylhexosaminidase,19145603,yes,yes,yes,yes,supported,unanimous
+78,N-cyclopentyladenosine (CPA),adenosine A(1)-receptor (A(1)-receptor),11815380,yes,yes,yes,yes,supported,unanimous
+79,BI 764198,TRPC6,37024277,yes,yes,yes,yes,supported,unanimous
+80,Epigallocatechin-3-gallate (EGCG),AP-1,33689882,yes,yes,yes,yes,supported,unanimous
+80,Epigallocatechin-3-gallate (EGCG),AP-1,12507586,yes,yes,yes,yes,supported,unanimous
+81,opioid receptors inhibitors,opioid receptors,29141871,yes,no,no,no,not supported,adjudicate
+81,opioid receptors inhibitors,opioid receptors,31264549,yes,no,no,no,not supported,adjudicate
+82,FAD,P2Y-purinoceptors,17666921,yes,yes,yes,yes,supported,unanimous
+83,Coptisine,Endothelium,22419425,yes,yes,yes,yes,supported,unanimous
+84,Captopril,plasminogen activator inhibitor (PAI),9152782,yes,yes,yes,yes,supported,unanimous
+84,Captopril,plasminogen activator inhibitor (PAI),9894621,yes,yes,yes,yes,supported,unanimous
+84,Captopril,plasminogen activator inhibitor (PAI),7661384,no,yes,no,no,not supported,adjudicate
+85,Omeprazole,CYP2C19 and CYP3A4 enzymes,40143036,yes,yes,yes,yes,supported,unanimous
+85,Omeprazole,CYP2C19 and CYP3A4 enzymes,37619481,yes,yes,yes,yes,supported,unanimous
+86,"24R,28S and 24S,28R-epoxy-24-ethylcholesterol (5)",human recombinant aldose reductase,28956835,yes,yes,yes,yes,supported,unanimous
+87,risperidone,human acetylcholinesterase,21459311,yes,no,yes,unsure,undecided,adjudicate
+88,Captopril,Systemic arterial pressure,2163422,yes,yes,yes,yes,supported,unanimous
+89,Quercetin-3-rhamnoside,Xanthine oxidase (XO),36204384,yes,yes,yes,yes,supported,unanimous
+90,liraglutide,Glucose,36992825,yes,yes,yes,yes,supported,unanimous
+90,liraglutide,Glucose,36129996,yes,no,yes,yes,supported,adjudicate
+91,Melarsoprol (MEL),cGAS-STING pathway,40528981,yes,yes,yes,yes,supported,unanimous
+92,phenformin,CCAAT-enhancer-binding proteins-alpha/beta,29589999,yes,yes,yes,yes,supported,unanimous
+93,BMS-777607,MET kinase,24239626,yes,yes,yes,yes,supported,unanimous
+93,BMS-777607,MET kinase,35587009,yes,yes,yes,yes,supported,unanimous
+93,BMS-777607,MET kinase,31229873,yes,yes,yes,yes,supported,unanimous
+94,5'-N-ethylcarboxamide adenosine (NECA),adenosine receptors,2395111,yes,yes,yes,yes,supported,unanimous
+94,5'-N-ethylcarboxamide adenosine (NECA),adenosine receptors,6280984,yes,yes,yes,yes,supported,unanimous
+95,mutant BRCA1,BRCA1,34224374,no,no,no,no,not supported,unanimous
+96,"4-amino-5-(4-chlorophenyl)-7-(t-butyl)pyrazolo[3,4-d]pyrimidine (PP2)",CF-BtkB,25998248,yes,yes,yes,yes,supported,unanimous
+97,ETYA,12-lipoxygenase,2567595,yes,yes,yes,yes,supported,unanimous
+98,U0126,mitogen-activated protein kinase kinase --> ERK,11086108,yes,yes,yes,yes,supported,unanimous
+99,Proton pump inhibitors,H+/K+ ATPase,36142643,yes,yes,yes,yes,supported,unanimous
+99,Proton pump inhibitors,H+/K+ ATPase,17873465,no,no,no,no,not supported,unanimous
+99,Proton pump inhibitors,H+/K+ ATPase,30834583,no,no,no,no,not supported,unanimous
+100,raffinose sulfate (RS),RBD-ACE2 complex,37473891,yes,yes,yes,yes,supported,unanimous
+101,Cycloheximide,messenger RNA translation,11108255,yes,yes,yes,yes,supported,unanimous
+102,Ifit1,Human parainfluenza virus type 3 (PIV3),27707917,yes,yes,yes,yes,supported,unanimous
+103,T26,Pim-3,21981263,yes,yes,yes,yes,supported,unanimous
+104,Skim milk powder,GM1 receptor,19919285,no,yes,yes,yes,supported,adjudicate
+105,Nifedipine,Calcium ion channels,11353803,yes,yes,yes,yes,supported,unanimous
+105,Nifedipine,Calcium ion channels,3018802,yes,yes,yes,yes,supported,unanimous
+106,Docetaxel,Not specified in the abstract,10952435,no,no,no,no,not supported,unanimous
+106,Docetaxel,Not specified in the abstract,31897602,no,no,no,no,not supported,unanimous
+106,Docetaxel,Not specified in the abstract,35229000,no,no,no,no,not supported,unanimous
+107,PKA inhibitor 14-22,protein kinase A (PKA),25832920,yes,yes,yes,yes,supported,unanimous
+108,mefanamic acid,COX-1,18608741,no,no,no,no,not supported,unanimous
+109,Frondoside A,critical signaling cascades,39177837,yes,yes,yes,yes,supported,unanimous
+110,"2-(3-thienyl)-5,6-dihydroxypyrimidine-4-carboxylic acid inhibitors",HCV NS5B polymerase enzyme,19800789,yes,yes,yes,yes,supported,unanimous
+111,sorafenib (SOR),vascular endothelial growth factor receptor (VEGFR),25176394,yes,yes,yes,yes,supported,unanimous
+111,sorafenib (SOR),vascular endothelial growth factor receptor (VEGFR),24549815,yes,yes,yes,yes,supported,unanimous
+112,cisplatin,"Autophagy-related proteins (Beclin1, LC3 II/I)",32802451,yes,yes,yes,yes,supported,unanimous
+113,Adenosine,Ca2+ channels,1338459,no,no,no,no,not supported,unanimous
+113,Adenosine,Ca2+ channels,8308743,yes,yes,yes,yes,supported,unanimous
+114,Glucocorticoid (GC),Adrenocorticotropic hormone (ACTH),39214423,yes,yes,yes,yes,supported,unanimous
+115,scopoletin,NQO1,30584780,yes,yes,yes,yes,supported,unanimous
+116,denileukin diftitox,unknown,22010182,no,no,no,no,not supported,unanimous
+116,denileukin diftitox,unknown,15314509,no,no,no,no,not supported,unanimous
+116,denileukin diftitox,unknown,24779222,no,no,no,no,not supported,unanimous
+117,L10 (gamma 402-411),GPIIb-IIIa,3805026,yes,yes,yes,yes,supported,unanimous
+118,FK506,progesterone receptor form B (hPR-B),7521210,yes,yes,yes,yes,supported,unanimous
+119,Compound 19,Topoisomerase,39873887,yes,yes,yes,yes,supported,unanimous
+120,chlorantraniliprole,UGT2B17,27786405,yes,yes,yes,yes,supported,unanimous
+121,Caulerpa lentillifera extract,alpha-glucosidase,25183280,yes,yes,yes,yes,supported,unanimous
+122,Doxantrazole,Mast cell,8536848,yes,yes,yes,yes,supported,unanimous
+122,Doxantrazole,Mast cell,3929866,no,no,no,no,not supported,unanimous
+122,Doxantrazole,Mast cell,18480553,yes,yes,yes,yes,supported,unanimous
+123,miR-27a-3p antagomir,Grb2,32084559,yes,yes,yes,yes,supported,unanimous
+124,Vericiguat,soluble guanylyl cyclase (sGC),34777580,no,no,no,no,not supported,unanimous
+124,Vericiguat,soluble guanylyl cyclase (sGC),35413307,yes,yes,yes,yes,supported,unanimous
+125,Nelfinavir,PI3K(p110alpha),28252027,yes,no,yes,yes,supported,adjudicate
+126,GT-2331,Histamine H3 receptor,9721022,yes,yes,yes,yes,supported,unanimous
+127,HOE 140,bradykinin type 2 receptor (BK(2)),14726629,yes,no,yes,no,undecided,adjudicate
+128,Monoclonal antibodies against nectin-4,Heavily pretreated metastatic urothelial carcinoma,30595755,yes,no,no,yes,undecided,adjudicate
+129,2aw,"STE20/GCK-IV kinase family members including HGK, TNIK and MINK1 kinases",31877541,yes,yes,yes,yes,supported,unanimous
+130,Trastuzumab,full-length HER2 receptor,17440164,yes,yes,yes,yes,supported,unanimous
+131,Tetramethylpyrazine (TMP),phosphatidylinositol 3-kinase (PI3K),26614511,yes,yes,yes,yes,supported,unanimous
+131,Tetramethylpyrazine (TMP),phosphatidylinositol 3-kinase (PI3K),20371283,no,no,no,no,not supported,unanimous
+132,Atomoxetine,Noradrenergic reuptake,38965013,yes,yes,yes,yes,supported,unanimous
+132,Atomoxetine,Noradrenergic reuptake,24965900,yes,yes,yes,yes,supported,unanimous
+132,Atomoxetine,Noradrenergic reuptake,26148114,yes,yes,yes,yes,supported,unanimous
+133,Fluconazole,C. neoformans,15951247,yes,yes,yes,yes,supported,unanimous
+133,Fluconazole,C. neoformans,22975303,yes,yes,yes,yes,supported,unanimous
+134,cSNX1.3,EGFR,36253541,yes,yes,yes,yes,supported,unanimous
+135,N(G)-monomethyl-L-arginine,Total nitric oxide synthase (tNOS),34251979,yes,yes,yes,yes,supported,unanimous
+136,Compound 3,cAMP pathway,26723175,yes,yes,yes,yes,supported,unanimous
+137,Laquinimod,CYP3A4,15764719,yes,yes,yes,yes,supported,unanimous
+138,SB203582,p38 mitogen-activated protein kinase (MAPK),28365714,yes,yes,yes,yes,supported,unanimous
+139,Pantoprazole,PKM2,26870273,yes,yes,yes,yes,supported,unanimous
+140,Lianmei Qiwu Decoction (LMQWD),AMP-activated protein kinase (AMPK),37282948,yes,yes,yes,yes,supported,unanimous
+141,FGF21,ERK1/2,28949374,yes,yes,yes,yes,supported,unanimous
+141,FGF21,ERK1/2,26040473,yes,yes,yes,yes,supported,unanimous
+141,FGF21,ERK1/2,32328611,yes,yes,yes,yes,supported,unanimous
+142,L-canavanine,p21/WAF1,10076567,yes,yes,yes,yes,supported,unanimous
+143,cetuximab,PI(3)K/Akt,19276677,no,no,no,no,not supported,unanimous
+144,ribozymes,receptor tyrosine kinase ras-ERK signalling pathway,11873574,yes,yes,yes,yes,supported,unanimous
+145,5Z-7-oxozeaenol,Akt,41295383,yes,yes,yes,yes,supported,unanimous
+146,Fluticasone,CD38,16291871,yes,yes,yes,yes,supported,unanimous
+147,everolimus,S6 kinase 1,15542040,yes,yes,yes,yes,supported,unanimous
+147,everolimus,S6 kinase 1,18332470,yes,yes,yes,yes,supported,unanimous
+148,Proadifen,nicotinic acetylcholine receptor (nAChR),19754159,yes,yes,yes,yes,supported,unanimous
+149,Ubenimex,leucine aminopeptidase 3 (LAP3),30880317,yes,yes,yes,yes,supported,unanimous
+150,GA3,Glyoxalase-I,16028114,yes,yes,yes,yes,supported,unanimous
+151,mu opioid receptor agonist,presynaptic mu opioid receptors,39141819,yes,yes,yes,yes,supported,unanimous
+152,Inhibitor 2,HIV reverse transcriptase (HIV-RT),23673016,yes,yes,yes,yes,supported,unanimous
+153,ACEIs (Angiotensin-converting enzyme inhibitors),Renin-angiotensin system,18443258,yes,yes,yes,yes,supported,unanimous
+153,ACEIs (Angiotensin-converting enzyme inhibitors),Renin-angiotensin system,10694829,no,no,yes,no,not supported,adjudicate
+153,ACEIs (Angiotensin-converting enzyme inhibitors),Renin-angiotensin system,21798417,yes,yes,yes,yes,supported,unanimous
+154,Rp-8-Br-PET-cGMPS,PDE6alpha,36989379,yes,yes,yes,yes,supported,unanimous
+155,RP-6306,"Protein kinase, membrane-associated tyrosine/threonine 1 (PKMYT1)",37345529,yes,yes,yes,yes,supported,unanimous
+156,U0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (MAPK/ERK),34244422,yes,no,yes,no,undecided,adjudicate
+156,U0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (MAPK/ERK),17016644,yes,yes,yes,yes,supported,unanimous
+156,U0126,mitogen-activated protein kinase/extracellular signal-regulated kinase (MAPK/ERK),11502738,missing,no,no,no,not supported,adjudicate
+157,Dieldrin,heteromeric GABA(A)R channel,30580138,yes,yes,yes,yes,supported,unanimous
+158,indatraline,muscle AChRs,11526465,yes,yes,yes,yes,supported,unanimous
+159,2-acetyl furanonaphthoquinone (FNQ),Mcl-1,18458532,yes,yes,yes,yes,supported,unanimous
+160,Chalcone,receptor-binding domain (RBD) of SARS-CoV-2 spike (S) protein,33818470,yes,yes,yes,yes,supported,unanimous
+161,Metoclopramide,Prolactin secretion,7069345,yes,yes,yes,yes,supported,unanimous
+161,Metoclopramide,Prolactin secretion,2301647,yes,yes,yes,yes,supported,unanimous
+162,2PP7-Pep2-KLAK VLPs,EZH2,32175029,yes,yes,yes,yes,supported,unanimous
+163,AM-630,CB(2) receptor,15249429,yes,yes,yes,yes,supported,unanimous
+163,AM-630,CB(2) receptor,24304686,yes,yes,yes,yes,supported,unanimous
+163,AM-630,CB(2) receptor,29285308,yes,yes,yes,yes,supported,unanimous
+164,Diazoxide (DZ),mitochondrial ATP-sensitive potassium (mitoK(ATP)) channel,21256120,yes,yes,yes,yes,supported,unanimous
+164,Diazoxide (DZ),mitochondrial ATP-sensitive potassium (mitoK(ATP)) channel,21440599,yes,yes,yes,yes,supported,unanimous
+165,Bisphenol A,c-Fos,22552965,yes,yes,yes,yes,supported,unanimous
+165,Bisphenol A,c-Fos,33621883,no,no,no,no,not supported,unanimous
+166,Bisindolylmaleimide I hydrochloride,protein kinase C,22846799,yes,yes,yes,yes,supported,unanimous
+166,Bisindolylmaleimide I hydrochloride,protein kinase C,18414230,yes,yes,yes,yes,supported,unanimous
+166,Bisindolylmaleimide I hydrochloride,protein kinase C,9124348,yes,yes,yes,yes,supported,unanimous
+167,DRIs,Renin,19491538,yes,yes,yes,yes,supported,unanimous
+167,DRIs,Renin,22147122,yes,yes,yes,yes,supported,unanimous
+167,DRIs,Renin,27126389,yes,yes,yes,yes,supported,unanimous
+168,Bethanechol,protein kinase C,1353500,yes,yes,yes,yes,supported,unanimous
+168,Bethanechol,protein kinase C,10734158,yes,no,yes,no,undecided,adjudicate
+169,Hydrocortisone,IRP-1,21359952,yes,yes,yes,yes,supported,unanimous
+170,Selective estrogen receptor modulators (SERMs),Estrogen receptor (ERalpha),28112739,no,no,no,no,not supported,unanimous
+171,Benganoic acid,acetylcholinesterase,23106601,yes,yes,yes,yes,supported,unanimous
+172,Interleukin-2 (IL-2),IL-2 receptor,6611347,no,no,no,no,not supported,unanimous
+172,Interleukin-2 (IL-2),IL-2 receptor,16020508,yes,no,no,no,not supported,adjudicate
+172,Interleukin-2 (IL-2),IL-2 receptor,8099324,yes,yes,yes,yes,supported,unanimous
+173,Acazicolcept,ICOS,36862144,yes,yes,yes,yes,supported,unanimous
+174,Mannich bases,thioredoxin reductase (TrxR),14609342,yes,yes,yes,yes,supported,unanimous
+175,ODC1 inhibitor,ornithine decarboxylase (Odc1),28637295,yes,yes,yes,yes,supported,unanimous
+176,Rosmarinic acid (RA),Monocyte chemoattractant protein-1 (MCP-1),28659738,yes,yes,yes,yes,supported,unanimous
+177,afatinib (AFA),EGFR,41114264,yes,yes,yes,yes,supported,unanimous
+177,afatinib (AFA),EGFR,36145507,yes,yes,yes,yes,supported,unanimous
+178,Proton pump inhibitors (PPIs),Transient receptor potential melastatin cation channels TRPM6 and TRPM7,39279305,yes,yes,yes,no,supported,adjudicate
+179,bevacizumab,tumor vasculature,25806286,no,no,no,no,not supported,unanimous
+179,bevacizumab,tumor vasculature,23307858,yes,yes,yes,yes,supported,unanimous
+180,Hispidulin,NFATc1,23791609,yes,yes,yes,yes,supported,unanimous
+181,GABA,alpha1beta2gamma2s GABA(A) receptors,14660012,yes,yes,yes,yes,supported,unanimous
+182,bisamide compounds,Hedgehog pathway,22704236,yes,yes,yes,yes,supported,unanimous
+182,bisamide compounds,Hedgehog pathway,27186130,unsure,no,yes,no,undecided,adjudicate
+183,Elafibranor (EFN),PPARdelta,39091710,yes,yes,yes,yes,supported,unanimous
+184,NS-398,MKP-3,15240129,yes,yes,yes,yes,supported,unanimous
+185,Dihydroergocryptine,alpha receptor,6261286,yes,yes,yes,yes,supported,unanimous
+186,aplaviroc (GW-873140),CCR5,16306033,yes,yes,yes,yes,supported,unanimous
+187,Small-molecule inhibitors targeting the VEGF receptor,VEGF receptor,19362948,yes,yes,yes,yes,supported,unanimous
+188,Clavulanate-type inhibitors,class C beta-lactamases,8248237,no,yes,yes,yes,supported,adjudicate
+189,bevacizumab,Epidermal growth factor receptor (EGFR),37854677,no,no,no,no,not supported,unanimous
+189,bevacizumab,Epidermal growth factor receptor (EGFR),36439491,no,no,no,no,not supported,unanimous
+189,bevacizumab,Epidermal growth factor receptor (EGFR),34859599,no,no,no,no,not supported,unanimous
+190,p-ERK inhibitor,ERK cascade,30460641,yes,yes,yes,yes,supported,unanimous
+191,Ramipril,Smad2/3,30153328,yes,yes,yes,yes,supported,unanimous
+191,Ramipril,Smad2/3,29463869,yes,yes,yes,yes,supported,unanimous
+192,N-methyl-D-aspartate receptors for glutamate,N-methyl-D-aspartate receptors,21793014,no,no,no,no,not supported,unanimous
+193,Stearic acid,Trichomonas vaginalis carbamate kinase,26310620,yes,yes,no,yes,supported,adjudicate
+194,Triptolide,Mcl-1,20878065,yes,yes,yes,yes,supported,unanimous
+194,Triptolide,Mcl-1,22033489,yes,yes,yes,yes,supported,unanimous
+194,Triptolide,Mcl-1,30395230,yes,yes,yes,yes,supported,unanimous
+195,4-Cl-d-Phe6Leu17-VIP,VIP receptor,10334881,yes,yes,yes,yes,supported,unanimous
+196,Nox2 NADPH oxidase inhibitor,Nox2 NADPH oxidase,27920123,yes,yes,yes,yes,supported,unanimous
+197,"[D-Ala2,Met5]enkephalinamide (DAMA)",opioid delta-receptors,2482149,yes,yes,yes,yes,supported,unanimous
+198,cisplatin (DDP),TRPA1,34790784,yes,yes,yes,yes,supported,unanimous
+199,Prostacyclins,Pulmonary hemodynamics,16547439,yes,yes,yes,yes,supported,unanimous

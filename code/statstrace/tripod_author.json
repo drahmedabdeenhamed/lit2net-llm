@@ -1,10 +1,9 @@
 {
  "_note": "Facts only the authors can supply; tripod.py prints them as 'author statement'. Edit here, not in the generated checklist.",
  "compute_bulk": "Six-model extraction (February 2026) ran on Google Cloud Platform; the GPU type was not recorded and is no longer retrievable.",
- "compute_rag_trial": "Trial-guided RAG and trial extraction (April 2025) ran on the Explorer cluster, Northeastern University.",
  "vllm_version": "not recorded",
- "ethics": "Not applicable: no human participants, human data or animals; public PubMed abstracts and ClinicalTrials.gov records only.",
- "prompt_development_data": "Trial prompts (P1-P3) were developed on five ClinicalTrials.gov records, at least one of which is in the analyzed trial set; the abstract prompts were developed on a small set of PubMed abstracts. No held-out set was used.",
+ "ethics": "Not applicable: no human participants, human data or animals; public PubMed abstracts and public databases only.",
+ "prompt_development_data": "The abstract prompt (P4) was developed on a small set of PubMed abstracts. No held-out set was used.",
  "na_confirmed": [
   "6b",
   "11",
@@ -12,9 +11,10 @@
   "18",
   "2g"
  ],
- "_decisions": "2026-12-06: author confirmed items 6b, 11, 16c, 18, 2g as not applicable (models used as released; no tuning, updating or patient data). 2026-12-06: GPU type for the February 2026 Google Cloud runs not recorded; the V100 applies only to the April 2025 Explorer RAG run. 2026-12-06: author chose not to name the models in the abstract (item 2f). 2026-12-06: author chose not to add the publication-year range (item 5c); approved fixes for 6a, 7d, 19f. 2026-12-06: author approved the 9b statement and the TRIPOD-LLM Methods sentence.",
+ "_decisions": "2026-12-06: author confirmed items 6b, 11, 16c, 18, 2g as not applicable (models used as released; no tuning, updating or patient data). 2026-12-06: GPU type for the February 2026 Google Cloud runs not recorded; the V100 applies only to the April 2025 Explorer RAG run. 2026-12-06: author chose not to name the models in the abstract (item 2f). 2026-12-06: author chose not to add the publication-year range (item 5c); approved fixes for 6a, 7d, 19f. 2026-12-06: author approved the 9b statement and the TRIPOD-LLM Methods sentence. 2026-12-10: RAG and trial runs removed from the paper; their compute and prompt statements dropped (trial prompts P1-P3 no longer used). 2026-12-10: author confirmed the compute statement for the benchmark and judge runs; 2f reason no longer cites a word limit; author asked to restore sentences for 7d (judge agreement) and 19f (expertise).",
  "gap_reasons": {
-  "2f": "models are named in Methods; not named in the abstract because of the 150-word limit",
+  "2f": "models are named in Methods; the abstract names the panel only",
   "5c": "publication-year range not reported (author decision)"
- }
+ },
+ "compute_benchmark": "The DrugProt benchmark (December 2026) ran locally on a MacBook Pro with Ollama; the commercial models were run through their command-line tools; the judge LLMs were served on the National Research Platform."
 }

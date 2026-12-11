@@ -78,7 +78,11 @@ def split_entity(name):   # identical to drug-comb-verifications.ipynb
     parts = re.split(r'[/+,]|\band\b|\bwith\b|\bplus\b|\bor\b|&', name, flags=re.IGNORECASE)
     out = [p.strip().strip('()') for p in parts if len(p.strip().strip('()')) >= 2]
     return out or [name]
-nct = pickle.load(open("data/processed-nct-2496.pkl", "rb")); nct2 = []; trial_names = collections.Counter()
+# Trial records are not part of the current manuscript and are not released; without them this step is skipped and
+# only the network's names go into the dictionaries (the network, its mapping and every later step are unchanged).
+TRIALS = "data/processed-nct-2496.pkl"
+nct = pickle.load(open(TRIALS, "rb")) if os.path.exists(TRIALS) else []; nct2 = []; trial_names = collections.Counter()
+if not nct: print("trial records not found: skipped (not used in the current manuscript)")
 for rec in nct:
     if rec is None: nct2.append(None); continue
     raw = [str(x) for x in (rec.get("entities") or []) if isinstance(rec.get("entities"), list)]
@@ -94,7 +98,7 @@ for rec in nct:
         if r["canonical"]: canon.append(canonical(n))
         elif r["type"] == "combination": canon += [canonical(p) or p for p in r["parts"]]
     nct2.append({"entities": list(dict.fromkeys(canon)), "relationships": []})
-pickle.dump(nct2, open(O + "/inputs/processed-nct-2496_v2.pkl", "wb"))
+if nct: pickle.dump(nct2, open(O + "/inputs/processed-nct-2496_v2.pkl", "wb"))
 # dictionaries
 def dump(path, counter, fn, cols):
     with open(path, "w", newline="", encoding="utf-8") as f:

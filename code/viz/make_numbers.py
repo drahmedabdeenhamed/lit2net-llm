@@ -52,19 +52,20 @@ cov = sorted(csv.DictReader(open(O + "overlay/overlay_drug_coverage.csv")),
 for i, r in enumerate(cov[:10], 1):          # names are checked by hand in the text
     L_ = "ABCDEFGHIJ"[i-1]; put(f"covDrug{L_}", r["drug"]); put(f"covBr{L_}", int(r["n_branches_hit"]))
 
-# --- Complementary pairs (fig4) -------------------------------------------
-f4 = J("combinations/fig4v2_data.json"); 
-n, k = f4["n_pairs"], f4["n_precedent"]
-put("nTopDrugs", 500); put("nCandPairs", fmt(500*499//2), 500*499//2)
-put("nPairs", fmt(n), n); put("pctPairs", pct(n, 500*499//2))
-put("nPrecedent", k); put("pctPrecedent", pct(k, n, 2))
-put("nRestPairs", fmt(n-k), n-k)
-am = f4["arm_matrix"]
+# --- Complementary pairs: ALL drugs, no top-N cutoff (code/checks/complementary_all_stats.py) ---
+f4 = J("combinations/fig4v2_data.json")   # still used below for the trial-precedent statistics
+ca = json.load(open("outs_v2/combinations_all/stats.json"))
+n, k = ca["n_pairs"], f4["n_precedent"]
+put("nTopDrugs", fmt(ca["n_drugs"]), ca["n_drugs"]); put("nCandPairs", fmt(ca["n_pairs_checked"]), ca["n_pairs_checked"])
+put("nPairs", fmt(n), n); put("pctPairs", pct(n, ca["n_pairs_checked"]))
+put("nPrecedent", k); put("pctPrecedent", pct(k, f4["n_pairs"], 2))
+put("nRestPairs", fmt(f4["n_pairs"]-k), f4["n_pairs"]-k)
+am = ca["arm_matrix"]
 put("pctGenEgfr", f"{100*am['Genomic/Nuclear||EGFR/MAPK']/n:.0f}")
-ap = f4["arm_pairs"]   # pairs whose complementary branches reach each arm (each pair once)
+ap = ca["arm_pairs"]
 put("pctPIthreeK", f"{100*ap['PI3K/AKT']/n:.0f}"); put("pctPLC", f"{100*ap['PLCβ/PKC']/n:.1f}")
-put("pctEgfr", f"{100*f4['egfr_pairs']/n:.0f}")
-tp = f4["target_pairs"][0]; put("topTargetPair", "--".join(tp[0])); put("pctTopTargetPair", f"{100*tp[1]/n:.0f}")
+put("pctEgfr", f"{100*ca['egfr_pairs']/n:.0f}")
+tp = ca["target_pairs"][0]; put("topTargetPair", "--".join(tp[0])); put("pctTopTargetPair", f"{100*tp[1]/n:.0f}")
 allu = f4["stats"]["ver"]["union"] + f4["stats"]["rest"]["union"]; allt = f4["stats"]["ver"]["tu"] + f4["stats"]["rest"]["tu"]
 put("maxBranchUnion", max(allu)); put("maxTargetUnion", max(allt))
 s = f4["stats"]
@@ -219,6 +220,74 @@ put("nFisherUniverse", fmt(fu), fu)
 # Layer-2 odds ratio before name cleanup (v1 outputs in outs/), for the before/after comparison in the Discussion
 v1cv = json.load(open(B + "crossvalidation/crossval_summary.json"))
 put("layerTwoORpre", f"{v1cv['layer2']['odds_ratio']:.1f}", v1cv["layer2"]["odds_ratio"])
+
+
+# --- journal version: link validation, selection gates and DrugCombDB check (added 2026-12-10) -----------------
+# Each value is read from the output written by its own script; percentages and intervals are recomputed here.
+import math as _m
+def wilson(k, n, z=1.959963984540054):
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * _m.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return 100 * (c - h), 100 * (c + h)
+def p3(x): return f"{x:.3f}" if x < 0.1 else f"{x:.2f}"
+_CURRENT = ["outs_v2/checks/drugprot_development_published.json", "outs_v2/checks/drugprot_development_gemma-4-31B.json",
+        "outs_v2/checks/drugprot_development_commercial.json", "outs_v2/checks/primekg_agreement.json",
+        "outs_v2/cleanup/edge_vote_summary_consensus.json", "outs_v2/cleanup/edge_vote_summary_pathway.json",
+        "outs_v2/cleanup/b2_summary.json", "outs_v2/contract/contract_summary.json",
+        "outs_v2/checks/drugcombdb_overlap_contract.json", "outs_v2/checks/drugcombdb_overlap_all.json"]
+if not missing(*_CURRENT):
+    # DrugProt (code/checks/drugprot_benchmark.py): published panel, all relation classes, after name mapping
+    dp = json.load(open(_CURRENT[0]))["all_relation_classes"]["mapped"]
+    W1 = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
+    for k, w in W1.items(): put("dpPrec" + w, f"{dp[f'k={k}']['precision_pct']:.1f}", dp[f"k={k}"]["precision_pct"])
+    put("dpRecTwo", f"{dp['k=2']['recall_pct']:.1f}", dp["k=2"]["recall_pct"]); put("dpFoneTwo", f"{dp['k=2']['f1']:.3f}", dp["k=2"]["f1"])
+    _single = {m: v["f1"] for m, v in dp.items() if not m.startswith("k=")}
+    put("dpFoneBest", f"{max(_single.values()):.3f}", max(_single.values()))
+    _t6, _n6 = dp["k=6"]["tp"], dp["k=6"]["tp"] + dp["k=6"]["fp"]; _lo, _hi = wilson(_t6, _n6)
+    put("dpPredSix", _n6); put("dpPrecSixLo", f"{_lo:.1f}", _lo); put("dpPrecSixHi", f"{_hi:.1f}", _hi)
+    _g = json.load(open(_CURRENT[1]))["all_relation_classes"]["mapped"]["gemma-4-31B"]["f1"]; put("dpFoneLarge", f"{_g:.3f}", _g)
+    _c = [v["f1"] for m, v in json.load(open(_CURRENT[2]))["all_relation_classes"]["mapped"].items() if not m.startswith("k=")]
+    put("dpFoneComMin", f"{min(_c):.3f}", min(_c)); put("dpFoneComMax", f"{max(_c):.3f}", max(_c))
+    # PrimeKG v2 (code/checks/primekg_agreement.py)
+    pk = json.load(open(_CURRENT[3]))["consensus"]
+    put("pkTestable", fmt(pk["testable"]), pk["testable"]); put("pkPct", pct(pk["in_primekg"], pk["testable"]), pk["in_primekg"] / pk["testable"])
+    put("pkChance", f"{pk['chance_pct_median']:.2f}", pk["chance_pct_median"])
+    for k, w in ((2, "Two"), (6, "Six")):
+        b = pk["by_model_count"][str(k)]; put("pkPct" + w, pct(b["in_primekg"], b["testable"]), b["in_primekg"] / b["testable"])
+    # Source-abstract review by four judge LLMs (outs_v2/cleanup/edge_vote_summary_*.json)
+    for f_, w in ((_CURRENT[4], "Cons"), (_CURRENT[5], "Path")):
+        v = json.load(open(f_)); lo, hi = wilson(v["supported"], v["links_judged"])
+        put("jd" + w + "N", v["links_judged"]); put("jd" + w + "Pct", pct(v["supported"], v["links_judged"]))
+        put("jd" + w + "Lo", f"{lo:.1f}", lo); put("jd" + w + "Hi", f"{hi:.1f}", hi)
+    # Consensus edges after name mapping
+    _b2 = json.load(open(_CURRENT[6])); put("nConsensusEdgesMapped", fmt(_b2["v2_consensus_edges"]), _b2["v2_consensus_edges"])
+    # Selection gates (same counting as code/viz/gen_fig_gates.py)
+    sys.path.insert(0, "code/viz"); from gen_fig_gates import counts as _gates
+    g = _gates(); _nall = ca["n_pairs"]
+    for a, w in (("1", "One"), ("2", "Two"), ("3", "Three")):
+        put(f"gate{w}Links", fmt(g["l" + a]), g["l" + a]); put(f"gate{w}Drugs", fmt(g["d" + a]), g["d" + a])
+    put("gateCandPairs", fmt(g["pairs"]), g["pairs"]); put("gateThreeDrugsLess", g["d3"] - 1); assert g["pairs"] == g["d3"] * (g["d3"] - 1) // 2; put("gateComp", fmt(g["comp"]), g["comp"])
+    put("nTestable", fmt(g["final"]), g["final"]); put("pctTestable", f"{100 * g['final'] / _nall:.2f}", g["final"] / _nall)
+    # DrugCombDB (code/checks/drugcombdb_overlap.py --cand contract / all)
+    dc = json.load(open(_CURRENT[8])); da = json.load(open(_CURRENT[9]))
+    sel, rest = dc["complementary"], dc["non_complementary_same_drugs"]; assert sel["pairs"] == g["final"]
+    put("dcBothScreened", sel["screen"]["testable"]); put("dcTogether", sel["screen"]["in_source"])
+    put("dcNotTogether", sel["screen"]["testable"] - sel["screen"]["in_source"])
+    put("dcUnscreened", sel["pairs"] - sel["screen"]["testable"])
+    _nw = dc["novel"]["never_screened_nor_reported"]; lo, hi = wilson(_nw, sel["pairs"])
+    put("dcNew", _nw); put("pctNew", pct(_nw, sel["pairs"])); put("pctNewRound", pct(_nw, sel["pairs"], 0))
+    put("pctNewLo", f"{lo:.1f}", lo); put("pctNewHi", f"{hi:.1f}", hi)
+    _na = da["novel"]["never_screened_nor_reported"]; assert da["complementary"]["pairs"] == _nall
+    put("dcNewAll", fmt(_na), _na); put("pctNewAll", pct(_na, _nall))
+    from scipy.stats import fisher_exact
+    for key, w in (("screen", "Scr"), ("antagonism", "Ant"), ("screen_syn", "Syn"), ("screen_er", "Er")):
+        a, b = sel[key], rest[key]
+        for grp, gw in ((a, "Sel"), (b, "Rest")):
+            lo, hi = wilson(grp["in_source"], grp["testable"])
+            put(f"dc{w}{gw}", pct(grp["in_source"], grp["testable"])); put(f"dc{w}{gw}Lo", f"{lo:.1f}", lo); put(f"dc{w}{gw}Hi", f"{hi:.1f}", hi)
+        _p = fisher_exact([[a["in_source"], a["testable"] - a["in_source"]], [b["in_source"], b["testable"] - b["in_source"]]])[1]
+        put(f"dc{w}P", p3(_p), _p)
+else:
+    keep([m for m in json.load(open(COMMITTED + ".json")) if m[:2] in ("dp", "pk", "jd", "dc") or m.startswith("gate") or m in ("nTestable", "pctTestable", "pctNew", "pctNewRound", "pctNewLo", "pctNewHi", "pctNewAll", "nConsensusEdgesMapped")], _CURRENT)
 
 # --- write ----------------------------------------------------------------
 with open(DEST + ".tex", "w") as f:

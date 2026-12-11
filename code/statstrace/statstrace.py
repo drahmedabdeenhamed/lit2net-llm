@@ -11,6 +11,7 @@ Run from hamed-litmine/:
   python3 code/statstrace/statstrace.py "Table 4"       a table (also "Table S2")
   python3 code/statstrace/statstrace.py "Figure 3"      the numbers in a figure legend
   python3 code/statstrace/statstrace.py --all           every number and table
+  python3 code/statstrace/statstrace.py --paper earlier ...  the earlier version (default: the current manuscript)
   python3 code/statstrace/statstrace.py --tripod        TRIPOD-LLM checklist (manuscript/tables/tripod_llm_checklist.tex)
 Options: --no-script  skip rerunning the paper's own scripts (faster)
 Figures are not drawn or re-derived; only the numbers in their legends are checked.
@@ -21,10 +22,14 @@ numbers that need them are reported as "requires withheld files (available on re
 import json, os, re, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 os.chdir(ROOT); sys.path.insert(0, HERE)
+for _x in sys.argv[1:]:          # --paper earlier | --paper=earlier (default: the current manuscript)
+    if _x.startswith("--paper="): os.environ["STATSTRACE_PAPER"] = _x.split("=", 1)[1]
+if "--paper" in sys.argv:
+    _i = sys.argv.index("--paper"); os.environ["STATSTRACE_PAPER"] = sys.argv[_i + 1]; del sys.argv[_i:_i + 2]
 import recipes, build_registry as BR
 
 PY = sys.executable
-REG = "code/statstrace/registry.json"
+REG = BR.OUT
 # Files withheld from the public release (drug-pair names); see WITHHELD_FILES.txt
 WITHHELD = [l.strip() for l in open("WITHHELD_FILES.txt") if l.strip() and not l.startswith("#")] if os.path.exists("WITHHELD_FILES.txt") else []
 WMSG = "requires withheld files (available on request)"
@@ -82,7 +87,7 @@ def paper_script_numbers():
     """Rerun code/viz/make_numbers.py (OUTS=outs_v2) into a temporary folder; return its macros."""
     if "n" not in _SCRIPT:
         d = tempfile.mkdtemp(prefix="statstrace_")
-        env = dict(os.environ, OUTS="outs_v2", NUMBERS_OUT=os.path.join(d, "numbers"))
+        env = dict(os.environ, OUTS="outs_v2", NUMBERS_OUT=os.path.join(d, "numbers"))   # same script for both papers
         r = subprocess.run([PY, "code/viz/make_numbers.py"], env=env, capture_output=True, text=True)
         _SCRIPT["n"] = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}", open(os.path.join(d, "numbers.tex")).read())) \
             if r.returncode == 0 else {"__error__": r.stderr.strip().splitlines()[-1]}
@@ -106,6 +111,8 @@ def run_table(t):
         out = os.path.join(d, os.path.basename(t["file"]))
         r = subprocess.run(t["command"].format(out=out), shell=True, capture_output=True, text=True)
     if r.returncode: return "NOT RUN", [r.stderr.strip().splitlines()[-1]]
+    if not os.path.exists(t["file"]):   # public repository: the paper's tables are not included; compare by eye
+        return "REGENERATED", [f"the paper's table is not in this repository; regenerated table: {out}"]
     a = open(t["file"]).read().splitlines(); b = open(out).read().splitlines()
     if a == b: return "MATCH", []
     import difflib
@@ -153,20 +160,20 @@ def recipe_block(rid, paper, show=True, use_script=True, macro=None):
 def report_macro(n, use_script=True):
     print(f"Paper:    {n['value']}   (macro \\{n['id']})")
     if not n["in_manuscript"]: print("          defined in numbers.tex but not used in the manuscript")
-    for loc in n["locations"]: print(f"          {where(loc)}: \"...{loc['context']}...\"")
+    for loc in n["locations"]: print(f"          {where(loc)}" + (f": \"...{loc['context']}...\"" if loc.get("context") else ""))   # no text in the public copy
     if not n["recipe"]: print("Result:   no recipe (placeholder macro)"); return "NO RECIPE"
     return recipe_block(n["id"], n["value"], use_script=use_script, macro=n["id"])
 
 def report_typed(t, use_script=True):
     if t.get("file"): print(f"Paper:    {t['value']}   (cell of {t['where']}, {t['file']}, line {t['line']})")
     else: print(f"Paper:    {t['value']}   (typed into the text, not a macro)")
-    print(f"          {where(t) if not t.get('file') else t['where']}: \"...{t['context']}...\"")
+    print(f"          {where(t) if not t.get('file') else t['where']}" + (f": \"...{t['context']}...\"" if t.get("context") else ""))
     if t["kind"] != "data":
         print(f"Kind:     {t['kind']}: {t['reason']}"); print("Result:   not recomputed (not a data count)"); return t["kind"].upper()
     rid = t["recipe"]
     if rid in recipes.GROUPS or rid.split("<")[0] in recipes.RECIPES:
         mac = rid if not rid.startswith(("S1:", "prior:")) and "<" not in rid else None
-        if mac and ("\\newcommand{\\" + mac + "}") in open("manuscript/numbers.tex").read(): print(f"Same number as macro \\{mac}; consider using the macro.")
+        if mac and ("\\newcommand{\\" + mac + "}") in open(BR.NUMS).read(): print(f"Same number as macro \\{mac}; consider using the macro.")
         return recipe_block(rid, t["value"], use_script=use_script, macro=mac)
     return "NO RECIPE"
 
