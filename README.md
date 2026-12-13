@@ -61,7 +61,8 @@ LLM endpoints are read from environment variables (for example `NRP_API_KEY`); n
 **1. Extract with the LLMs.** Either run the `pubmed-*` notebooks (vLLM; needs GPUs), or run prompt P4 through
 any OpenAI-compatible endpoint, including Ollama on a laptop; the SHA-256 of P4 is written beside each run:
 ```
-python3 code/checks/run_extraction.py --input <file.medline> --host http://localhost:11434/v1 --model <model> --tag <name> --out <file.json>
+ollama pull gemma2:9b                    # once, with Ollama running
+python3 code/checks/run_extraction.py --input data/reference/drugprot/drugprot_development.medline     --host http://localhost:11434/v1 --model gemma2:9b --tag gemma-2-9b --out outs/drug_targets_gemma-2-9b.json
 ```
 Then run the `drug-target-network` and `consensus-network` notebooks.
 
