@@ -55,7 +55,7 @@ From the repository root:
 - It starts from the saved LLM outputs; it does not rerun the LLMs.
 
 ## Running
-**Setup.** Python 3.10 or later:  `pip install -r code/viz/requirements.txt`
+**Setup.** Python 3.10 or later:  `pip install -r requirements.txt`
 LLM endpoints are read from environment variables (for example `NRP_API_KEY`); no keys are stored here.
 
 **1. Extract with the LLMs.** Either run the `pubmed-*` notebooks (vLLM; needs GPUs), or run prompt P4 through

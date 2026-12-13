@@ -1,5 +1,5 @@
 # Python packages needed to rebuild the manuscript figures (code/viz) and to run StatsTrace (code/statstrace).
-# Tested with Python 3.10 and 3.13. Install with:  pip install -r code/viz/requirements.txt
+# Tested with Python 3.10 and 3.13. Install with:  pip install -r requirements.txt
 # StatsTrace only:  conda env create -f code/statstrace/environment.yml
 matplotlib==3.11.2   # figures
 numpy==2.5.3         # figures, StatsTrace
