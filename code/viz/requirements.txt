@@ -1,5 +1,5 @@
 # Python packages needed to rebuild the manuscript figures (code/viz) and to run StatsTrace (code/statstrace).
-# Tested with Python 3.13. Install with:  pip install -r code/viz/requirements.txt
+# Tested with Python 3.10 and 3.13. Install with:  pip install -r code/viz/requirements.txt
 # StatsTrace only:  conda env create -f code/statstrace/environment.yml
 matplotlib==3.11.2   # figures
 numpy==2.5.3         # figures, StatsTrace
@@ -7,6 +7,13 @@ scipy==1.18.1        # figures, make_numbers.py, StatsTrace
 networkx==3.7        # Figure 3 plot
 adjustText==1.4.0    # Figure 3 plot (label placement)
 pyahocorasick        # StatsTrace scan_pairs.py (scan for drug-pair names before a release)
+biopython            # extraction (run_extraction.py, pubmed-* notebooks)
+rdkit                # name mapping to ChEBI (code/cleanup)
+openpyxl             # DrugCombDB check (drugcombdb_overlap.py)
+pillow               # Figures 1 and 4
+cairosvg             # Figures 1 and 4 (PDF and PNG from SVG)
+nbformat             # run_rerun_v2.py (runs the pipeline notebooks)
+nbclient             # run_rerun_v2.py
 # Not installable with pip:
 #   - Inter font (https://rsms.me/inter/) — without it, matplotlib uses a substitute font
 #   - Graphviz (`neato`) — only to recompute the Figure 3 layout in derive_fig3_data.py (built with 2.43.0).
